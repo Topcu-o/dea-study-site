@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
-  --bg: #f5f7f5;
+  --bg: #f4f6fb;
   --surface: #fff;
-  --text: #192824;
-  --muted: #4a6058;
-  --border: #c4d2cc;
-  --accent: #006451;
+  --text: #17233a;
+  --muted: #44536b;
+  --border: #bbc8dc;
+  --accent: #204795;
   --accent-text: #fff;
-  --selected: #e2f2eb;
+  --selected: #e9effc;
   --error: #9c3d2c;
   font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
