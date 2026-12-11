@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "exam_id": "morning-2026-12-12",
+  "version": 1,
+  "created_date": "2026-12-11",
+  "scheduled_date": "2026-12-11",
+  "type": "morning",
+  "title": "Adaptive morning review · Fundamentals and S3",
+  "topics": [
+    "Data engineering fundamentals",
+    "Amazon S3"
+  ],
+  "duration_minutes": 17,
+  "questions": [
+    {
+      "id": "morning-2026-12-12-layout",
+      "topic": "Amazon S3",
+      "subtopic": "Athena file layout and partition pruning",
+      "difficulty": "hard",
+      "text": "A smart-meter platform lands compressed JSON in S3, one file per gateway every minute. Athena reports spend longer opening files and scanning data than aggregating. Reports nearly always filter by billing month and read just three of forty fields. Which two changes address both problems? Select TWO.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Store every meter ID in its own partition.",
+          "explanation": "The reports filter by month, not by meter ID. A high-cardinality partition key can multiply small files and planning work."
+        },
+        {
+          "id": "b",
+          "text": "Group the data by billing month and include that partition column in the report filters.",
+          "explanation": "Athena can use these predicates to skip other months before reading their data."
+        },
+        {
+          "id": "c",
+          "text": "Put the analysts in an Athena workgroup with a larger capacity reservation.",
+          "explanation": "This can change compute availability, but does not reduce the number of input files or the amount of data selected by the layout."
+        },
+        {
+          "id": "d",
+          "text": "Compact files within each billing month into appropriately sized Parquet files.",
+          "explanation": "Fewer files reduce per-file overhead, and a columnar layout lets Athena read the projected columns."
+        },
+        {
+          "id": "e",
+          "text": "Use S3 Batch Operations to rewrite the metadata on every existing JSON file.",
+          "explanation": "Rewriting metadata on each object leaves JSON and the number of files unchanged."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Align physical partitions with billing month and write fewer columnar files within each partition. These changes target different costs: data skipped across partitions and data read per partition.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-replication",
+      "topic": "Amazon S3",
+      "subtopic": "Live versus Batch Replication",
+      "difficulty": "medium",
+      "text": "An S3 replication rule will be enabled tomorrow. The destination team needs matching objects newly written after the change and a backfill of eligible objects from last quarter. Which approach covers both without rewriting the source objects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable the rule and wait for its first daily scan to process earlier objects.",
+          "explanation": "A live replication rule does not automatically backfill objects that were already present."
+        },
+        {
+          "id": "b",
+          "text": "Enable S3 Replication Time Control instead of running a backfill.",
+          "explanation": "Time Control addresses replication timing for live replication, not automatic backfill of earlier objects."
+        },
+        {
+          "id": "c",
+          "text": "Enable live replication and run S3 Batch Replication for the eligible existing objects.",
+          "explanation": "This combines ongoing replication with an explicit job for the historical objects."
+        },
+        {
+          "id": "d",
+          "text": "Run a single S3 Batch Replication job that also handles every future write.",
+          "explanation": "A batch job handles the objects in scope for that job. Ongoing replication needs a live rule."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Use live replication for eligible new writes and an on-demand Batch Replication job for eligible objects already present.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-how-setup.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-elt",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "ELT vs ETL",
+      "difficulty": "medium",
+      "text": "A logistics team stores raw carrier manifests in its S3 data lake. Later, Athena runs a query that standardizes the carrier codes and uses CTAS to write a curated table back into the same lake. Relative to the full lake, what happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ELT: the raw manifests reached the lake before the transformation.",
+          "explanation": "The initial landing establishes the load step for the named destination."
+        },
+        {
+          "id": "b",
+          "text": "ETL: Athena runs outside S3, so any transformation it performs occurs before load.",
+          "explanation": "Using separate compute does not change the order in which the named destination receives raw data."
+        },
+        {
+          "id": "c",
+          "text": "Only federation: the query leaves both the raw files and all derived data in place.",
+          "explanation": "The raw files stay, but CTAS materializes new files for the curated table."
+        },
+        {
+          "id": "d",
+          "text": "Only change data capture: the transformation derives fresh columns from existing records.",
+          "explanation": "Deriving new values is a transformation. CDC captures source-level changes."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "The operation order is extract, load the raw manifests to the lake, then transform. The compute service and the data destination can be distinct.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/ctas-considerations-limitations.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-retrieval",
+      "topic": "Amazon S3",
+      "subtopic": "Storage class retrieval",
+      "difficulty": "medium",
+      "text": "A customer portal lets users download completed inspection bundles a few times per month. Bundles are large and kept for years. Recovery from an Availability Zone loss is required, and customers must be able to download immediately without an archive restore step. Which of these classes best fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "Deep Archive requires a restore before retrieval."
+        },
+        {
+          "id": "b",
+          "text": "S3 One Zone-IA",
+          "explanation": "It supports direct access, but a class confined to one Availability Zone cannot satisfy the stated AZ-loss requirement."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Flexible Retrieval",
+          "explanation": "Even its expedited retrieval tier requires a restore first."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard-IA",
+          "explanation": "It supports immediate direct access, multiple Availability Zones, and an infrequent-access workload."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Standard-IA supports direct millisecond access to infrequently accessed objects and spans multiple Availability Zones.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-star",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Star schema",
+      "difficulty": "medium",
+      "text": "A rail operator tracks passenger trips. Analysts need trip-level fare amounts, grouped by origin station region and travel month. They must be able to drill down to an individual trip. Which dimensional model fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One fact row per month and region with a monthly fare total.",
+          "explanation": "The aggregate supports monthly reporting but discards the requested trip-level grain."
+        },
+        {
+          "id": "b",
+          "text": "One fact row per trip with a fare and keys to station and date dimensions.",
+          "explanation": "This preserves each measurement and supports filtering or grouping on the descriptive dimensions."
+        },
+        {
+          "id": "c",
+          "text": "A station dimension with a single mutable fare total per station.",
+          "explanation": "That total has neither the date history nor individual trips."
+        },
+        {
+          "id": "d",
+          "text": "One fact row per station per day with a total and a count.",
+          "explanation": "These are helpful daily aggregates, but cannot recover each individual fare or trip."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "A trip-level fact retains the required detail and its dimension identifiers support grouping by station and date attributes.",
+      "docs": []
+    },
+    {
+      "id": "morning-2026-12-12-billing",
+      "topic": "Amazon S3",
+      "subtopic": "Standard-IA billing",
+      "difficulty": "hard",
+      "text": "A telemetry service writes 48 KB objects directly to S3 Standard-IA and deletes them after ten days. The storage estimate used 48 KB and ten days per object, excluding requests and retrieval. Which two assumptions need to change? Select TWO.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the 128 KB minimum billable size for each object.",
+          "explanation": "The Standard-IA storage calculation charges for at least 128 KB per object."
+        },
+        {
+          "id": "b",
+          "text": "Add a charge for AWS to physically pad each stored object to 128 KB.",
+          "explanation": "The 128 KB rule is a billing floor, not a requirement to add bytes to the stored object."
+        },
+        {
+          "id": "c",
+          "text": "Use a 90-day minimum because all infrequent-access classes share the Glacier minimum.",
+          "explanation": "Standard-IA has a 30-day minimum. A 90-day minimum applies to certain Glacier classes."
+        },
+        {
+          "id": "d",
+          "text": "Assume the first 30 days are billed as S3 Standard.",
+          "explanation": "The service writes directly into Standard-IA. There is no initial S3 Standard period in this setup."
+        },
+        {
+          "id": "e",
+          "text": "Account for the remaining days of the 30-day minimum when the object is deleted.",
+          "explanation": "An early deletion incurs a prorated charge for the remaining minimum-duration days."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "e"
+      ],
+      "explanation": "Direct placement into Standard-IA starts billing in that class. Its minimum billable size and minimum billed storage duration both apply, even when the object is smaller and deleted early.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://aws.amazon.com/s3/pricing/"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-versioning",
+      "topic": "Amazon S3",
+      "subtopic": "Noncurrent version lifecycle",
+      "difficulty": "medium",
+      "text": "A team overwrites the same set of S3 keys each hour in a versioned bucket. It must keep serving the current version and allow rollback for 14 days after each replacement. How should it prevent storage growth from older versions beyond that rollback window?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expire the current version 14 days after creation.",
+          "explanation": "Current-version expiration can add a delete marker and leaves earlier versions retained."
+        },
+        {
+          "id": "b",
+          "text": "Use the expired object delete marker action as the only cleanup policy.",
+          "explanation": "This handles expired delete markers, not the retained noncurrent data versions."
+        },
+        {
+          "id": "c",
+          "text": "Apply noncurrent version expiration 14 days after a version becomes noncurrent.",
+          "explanation": "The rule targets superseded versions after the requested recovery window."
+        },
+        {
+          "id": "d",
+          "text": "Suspend versioning after each successful overwrite.",
+          "explanation": "Suspension does not remove existing versions and undermines predictable future rollback."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Noncurrent version expiration is evaluated from when a version becomes noncurrent and can permanently remove prior versions while leaving the current version accessible.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-lakehouse",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Lakehouse architecture",
+      "difficulty": "medium",
+      "text": "A reporting job reads a sales table in S3 while another engine commits corrected data files. Readers must be able to pin a consistent table snapshot, and future writers need to add columns. The engines support Iceberg. Which component supplies the missing behavior?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Manage the data files as an Apache Iceberg table.",
+          "explanation": "Iceberg coordinates the table view through snapshots and supports schema evolution."
+        },
+        {
+          "id": "b",
+          "text": "Use plain Parquet files and add file-level compression.",
+          "explanation": "Columnar encoding and compression do not coordinate a consistent snapshot spanning many files."
+        },
+        {
+          "id": "c",
+          "text": "Enable S3 versioning and let readers list whichever files are current.",
+          "explanation": "Object-level version histories do not select a coherent table snapshot across commits."
+        },
+        {
+          "id": "d",
+          "text": "Keep daily S3 prefixes and have queries read all prefixes for the table.",
+          "explanation": "Prefixes organize objects but supply no commit metadata or schema-evolution semantics."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Iceberg uses table metadata to define consistent snapshots and evolve schemas. Parquet can still hold the data inside the table.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html",
+        "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-multipart",
+      "topic": "Amazon S3",
+      "subtopic": "Multipart retry and cleanup",
+      "difficulty": "medium",
+      "text": "A satellite imagery uploader resumes a large multipart upload after one part times out. Most parts are already present. The operator also wants to stop paying to retain parts from abandoned uploads. Which two changes are appropriate? Select TWO.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Restart every timed-out upload with a new upload ID.",
+          "explanation": "This repeats successful work and leaves the original upload needing cleanup."
+        },
+        {
+          "id": "b",
+          "text": "Retry the timed-out part using the original upload ID and part number.",
+          "explanation": "The upload can retain previously successful parts and replace the affected part if necessary."
+        },
+        {
+          "id": "c",
+          "text": "Add an expiration rule for completed current objects.",
+          "explanation": "The current-object expiration action does not remove incomplete multipart uploads."
+        },
+        {
+          "id": "d",
+          "text": "Increase the part size so an interrupted part is less expensive to retransmit.",
+          "explanation": "A larger part generally means more bytes to resend when that part fails."
+        },
+        {
+          "id": "e",
+          "text": "Set an AbortIncompleteMultipartUpload lifecycle action after a suitable grace period.",
+          "explanation": "The action removes parts for old unfinished uploads and leaves completed objects alone."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "e"
+      ],
+      "explanation": "Retry the affected part within the multipart upload and use an explicit Lifecycle action to clean up uploads that never complete.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-12-skew",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Data skew and stragglers",
+      "difficulty": "hard",
+      "text": "A distributed job calculates an exact count per customer type. An 'unknown' type represents most records. After a shuffle grouped by type, one task processes far more data than its peers, which finish early. Which change directly addresses the imbalance while preserving exact counts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase the total worker count while keeping the same unmodified grouping key.",
+          "explanation": "The dominant key can still be routed to one task, leaving additional workers underused."
+        },
+        {
+          "id": "b",
+          "text": "Discard a sample of the 'unknown' records before grouping.",
+          "explanation": "That removes real events and no longer yields the requested exact count."
+        },
+        {
+          "id": "c",
+          "text": "Compress input objects without changing the grouping logic.",
+          "explanation": "Compression can reduce input I/O, but it does not redistribute the dominant grouped key."
+        },
+        {
+          "id": "d",
+          "text": "Add temporary buckets to the dominant key, compute partial counts, then sum by the original key.",
+          "explanation": "Salting distributes the hot key and summing disjoint partial counts preserves the exact result."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Split the dominant key into temporary groups so multiple tasks can calculate partial counts, then sum those counts for the original key.",
+      "docs": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html"
+      ]
+    }
+  ]
+}

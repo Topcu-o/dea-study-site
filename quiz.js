@@ -1,0 +1,386 @@
+"use strict";
+
+const view = document.querySelector("#view");
+const notice = document.querySelector("#notice");
+let entries = [];
+let exam;
+let state;
+let busy = false;
+
+function el(tag, text, className) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+
+function button(text, onClick, primary = false) {
+  const item = el("button", text, primary ? "primary" : "");
+  item.type = "button";
+  item.addEventListener("click", onClick);
+  return item;
+}
+
+function message(text, isError = false) {
+  notice.textContent = text;
+  notice.classList.toggle("error", isError);
+  notice.hidden = !text;
+}
+
+function setView(...items) {
+  message("");
+  view.replaceChildren(...items);
+  const title = view.querySelector("h1");
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function key(entry) {
+  return `dea-study:v1:${entry.exam_id}:v${entry.version}`;
+}
+
+function saved(entry) {
+  try {
+    return JSON.parse(localStorage.getItem(key(entry)));
+  } catch {
+    return null;
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(key(exam), JSON.stringify(state));
+    return true;
+  } catch {
+    message("This browser could not save progress. Keep this page open and export your results after submitting.", true);
+    return false;
+  }
+}
+
+function madridDate() {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const get = type => parts.find(part => part.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+async function fetchJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+function dashboard() {
+  const today = madridDate();
+  const groups = new Map([
+    ["morning", "Morning review"], ["new", "New material"], ["evening", "Evening review"],
+    ["previous", "Previous exams"], ["practice", "Practice exams"],
+  ]);
+  const sections = new Map([...groups].map(([key, label]) => {
+    const section = el("section");
+    section.append(el("h2", label));
+    return [key, section];
+  }));
+  const latest = new Map();
+  for (const entry of entries) latest.set(entry.exam_id, Math.max(entry.version, latest.get(entry.exam_id) ?? 0));
+  for (const entry of [...entries].reverse()) {
+    const future = entry.scheduled_date > today;
+    const local = exam?.exam_id === entry.exam_id && exam.version === entry.version ? state : saved(entry);
+    const status = future ? "Future" : local?.result ? "Completed on this device" :
+      local ? "In progress on this device" : "Available";
+    const previous = entry.scheduled_date < today || entry.version !== latest.get(entry.exam_id);
+    const group = entry.type === "practice" ? "practice" : previous ? "previous" :
+      entry.type === "cumulative" ? "morning" : entry.type;
+    const card = el("article", undefined, "card");
+    card.append(
+      el("h3", entry.title),
+      el("p", `${entry.scheduled_date} · ${entry.question_count} questions · About ${entry.duration_minutes} min`, "muted"),
+      el("p", entry.topics.join(" · ")),
+    );
+    const actions = el("div", undefined, "actions");
+    actions.append(el("small", status));
+    if (!future) {
+      const label = local?.result ? "View results" : local ? "Resume" : "Start";
+      actions.append(button(label, () => openExam(entry), true));
+    }
+    card.append(actions);
+    sections.get(group).append(card);
+  }
+  const visible = [...sections.values()].filter(section => section.children.length > 1);
+  setView(
+    el("h1", "Practice exams"),
+    el("p", "Progress is saved in this browser.", "muted"),
+    ...(visible.length ? visible : [el("p", "No exams have been published yet.")]),
+  );
+}
+
+function blankAnswer() {
+  return { selected: [], guessed: false, flagged: false };
+}
+
+function newState() {
+  return {
+    index: 0,
+    answers: Object.fromEntries(exam.questions.map(question => [question.id, blankAnswer()])),
+    comments: "",
+  };
+}
+
+async function openExam(entry) {
+  if (busy) return;
+  busy = true;
+  try {
+    const current = exam?.exam_id === entry.exam_id && exam.version === entry.version ? state : null;
+    const fetched = await fetchJSON(entry.url);
+    if (fetched.schema_version !== 1 || fetched.exam_id !== entry.exam_id || fetched.version !== entry.version) {
+      throw new Error("The exam does not match the dashboard.");
+    }
+    exam = fetched;
+    state = current || saved(entry) || newState();
+    if (state.result) renderResults();
+    else {
+      renderQuestion();
+      save();
+    }
+  } catch {
+    message("Could not open this exam. Refresh and try again.", true);
+  } finally {
+    busy = false;
+  }
+}
+
+function incomplete(question) {
+  return state.answers[question.id].selected.length < question.required_selections;
+}
+
+function toggle(label, checked, onChange) {
+  const field = el("label", undefined, "toggle");
+  const input = el("input");
+  input.type = "checkbox";
+  input.checked = checked;
+  input.addEventListener("change", () => onChange(input.checked));
+  field.append(input, document.createTextNode(label));
+  return field;
+}
+
+function renderQuestion() {
+  const question = exam.questions[state.index];
+  const answer = state.answers[question.id];
+  const title = el("h1", exam.title);
+  const indicator = el("p", undefined, "muted");
+  const progress = el("progress");
+  progress.max = exam.questions.length;
+  progress.setAttribute("aria-label", "Questions answered");
+  function refreshProgress() {
+    progress.value = exam.questions.filter(item => !incomplete(item)).length;
+    indicator.textContent = `Question ${state.index + 1} of ${progress.max} · ${progress.value} answered`;
+  }
+  refreshProgress();
+  const options = el("fieldset");
+  options.append(el("legend", question.text));
+  const multiple = question.selection === "multiple";
+  options.append(el("p", multiple ? `Select ${question.required_selections} answers.` : "Select one answer.", "muted"));
+  const controls = [];
+  function refreshControls() {
+    for (const [option, input, card] of controls) {
+      input.checked = answer.selected.includes(option.id);
+      card.classList.toggle("selected", input.checked);
+    }
+    refreshProgress();
+  }
+  for (const option of question.options) {
+    const card = el("label", undefined, "choice card");
+    const input = el("input");
+    input.type = multiple ? "checkbox" : "radio";
+    input.name = "answer";
+    input.value = option.id;
+    input.addEventListener("change", () => {
+      if (multiple && input.checked && answer.selected.length === question.required_selections) {
+        input.checked = false;
+        message(`Deselect an answer before choosing another. Select ${question.required_selections} in total.`, true);
+        return;
+      }
+      answer.selected = multiple
+        ? input.checked ? [...answer.selected, option.id] : answer.selected.filter(id => id !== option.id)
+        : [option.id];
+      message("");
+      refreshControls();
+      save();
+    });
+    controls.push([option, input, card]);
+    card.append(input, el("span", option.text));
+    options.append(card);
+  }
+  refreshControls();
+  const marks = el("div", undefined, "actions");
+  marks.append(
+    toggle("Guessed or uncertain", answer.guessed, checked => { answer.guessed = checked; save(); }),
+    toggle("Flag for review", answer.flagged, checked => { answer.flagged = checked; save(); }),
+  );
+  function go(index) {
+    state.index = index;
+    renderQuestion();
+    save();
+  }
+  const navigation = el("div", undefined, "actions toolbar");
+  const last = state.index === exam.questions.length - 1;
+  const previous = button("Previous", () => go(state.index - 1));
+  previous.disabled = state.index === 0;
+  navigation.append(previous);
+  if (!last) navigation.append(button("Review", renderSubmit));
+  navigation.append(last ? button("Review & submit", renderSubmit, true) : button("Next", () => go(state.index + 1), true));
+  setView(title, indicator, progress, options, marks, navigation);
+}
+
+function renderSubmit() {
+  const missing = exam.questions.filter(incomplete);
+  const list = el("ol", undefined, "review-links");
+  exam.questions.forEach((question, index) => {
+    const row = el("li");
+    const answer = state.answers[question.id];
+    const labels = [incomplete(question) ? "incomplete" : "answered"];
+    if (answer.flagged) labels.push("flagged");
+    if (answer.guessed) labels.push("uncertain");
+    row.append(button(`Question ${index + 1} · ${labels.join(", ")}`, () => {
+      state.index = index;
+      renderQuestion();
+      save();
+    }));
+    list.append(row);
+  });
+  const commentLabel = el("label", "Comments (optional)");
+  const input = el("textarea");
+  input.value = state.comments;
+  input.addEventListener("input", () => { state.comments = input.value; save(); });
+  commentLabel.append(input);
+  const actions = el("div", undefined, "actions toolbar");
+  actions.append(button("Back to exam", renderQuestion), button("Submit exam", () => {
+    if (missing.length && !window.confirm(`Submit with ${missing.length} incomplete question(s)?`)) return;
+    state.result = {
+      schema_version: 1,
+      exam_id: exam.exam_id,
+      exam_version: exam.version,
+      attempt_id: crypto.randomUUID ? crypto.randomUUID() :
+        Array.from(crypto.getRandomValues(new Uint8Array(16)), value => value.toString(16).padStart(2, "0")).join(""),
+      submitted_at: new Date().toISOString(),
+      answers: state.answers,
+      unanswered: missing.map(question => question.id),
+      comments: state.comments,
+    };
+    renderResults();
+    save();
+  }, true));
+  setView(el("h1", "Review & submit"), el("p", `${exam.questions.length - missing.length} of ${exam.questions.length} answered.`), list, commentLabel, actions);
+}
+
+function gradeQuestion(question, answer) {
+  return answer.selected.length === question.correct_answers.length &&
+    question.correct_answers.every(id => answer.selected.includes(id));
+}
+
+function renderResults() {
+  const result = state.result;
+  const payload = JSON.stringify(result, null, 2);
+  const grades = exam.questions.map(question => gradeQuestion(question, result.answers[question.id]));
+  const correct = grades.filter(Boolean).length;
+  const incompleteCount = result.unanswered.length;
+  const guessed = exam.questions.filter(question => !result.unanswered.includes(question.id) && result.answers[question.id].guessed).length;
+  const total = grades.length;
+  const details = el("details");
+  details.append(el("summary", "Show result JSON"));
+  const fallback = el("textarea");
+  fallback.value = payload;
+  fallback.readOnly = true;
+  fallback.setAttribute("aria-label", "Result JSON");
+  details.append(fallback);
+  const actions = el("div", undefined, "actions");
+  actions.append(button("Copy results", async () => {
+    try {
+      await navigator.clipboard.writeText(payload);
+      message("Results copied.");
+    } catch {
+      details.open = true;
+      fallback.focus();
+      fallback.select();
+      fallback.setSelectionRange(0, payload.length);
+      message("Use your browser’s copy command to copy the selected result JSON.");
+    }
+  }, true));
+  const download = el("a", "Download results JSON", "button");
+  download.download = `${exam.exam_id}-${result.attempt_id}.json`;
+  // A data URL avoids an object URL expiring while Safari handles a download.
+  download.href = `data:application/json;charset=utf-8,${encodeURIComponent(payload)}`;
+  actions.append(download);
+  const topicTable = el("table");
+  const header = topicTable.createTHead().insertRow();
+  header.append(el("th", "Topic"), el("th", "Correct"), el("th", "Guessed"));
+  const body = topicTable.createTBody();
+  for (const topic of exam.topics) {
+    const indices = exam.questions.flatMap((question, index) => question.topic === topic ? [index] : []);
+    if (!indices.length) continue;
+    const count = indices.filter(index => grades[index]).length;
+    const topicGuesses = indices.filter(index => {
+      const id = exam.questions[index].id;
+      return !result.unanswered.includes(id) && result.answers[id].guessed;
+    }).length;
+    body.insertRow().append(el("td", topic), el("td", `${count}/${indices.length}`), el("td", String(topicGuesses)));
+  }
+  const concepts = new Set();
+  const answers = exam.questions.map((question, index) => {
+    const answer = result.answers[question.id];
+    const incompleteAnswer = result.unanswered.includes(question.id);
+    const status = incompleteAnswer ? "Incomplete" : grades[index] ? "Correct" : "Incorrect";
+    if (!grades[index] || answer.guessed || answer.flagged) concepts.add(`${question.topic} / ${question.subtopic}`);
+    const card = el("article", undefined, "card");
+    card.append(
+      el("h3", `${index + 1}. ${status}${answer.guessed ? " · uncertain" : ""}${answer.flagged ? " · flagged" : ""}`),
+      el("p", question.text),
+      el("p", question.explanation),
+    );
+    const list = el("ul");
+    for (const option of question.options) {
+      const labels = [];
+      if (answer.selected.includes(option.id)) labels.push("selected");
+      if (question.correct_answers.includes(option.id)) labels.push("correct");
+      list.append(el("li", `${option.text}${labels.length ? ` (${labels.join(", ")})` : ""} — ${option.explanation}`));
+    }
+    card.append(list);
+    for (const [index, url] of question.docs.entries()) {
+      if (!url.startsWith("https://")) continue;
+      const link = el("a", `Documentation ${index + 1}`);
+      link.href = url;
+      const line = el("p");
+      line.append(link);
+      card.append(line);
+    }
+    return card;
+  });
+  const conceptList = el("ul");
+  for (const concept of concepts) conceptList.append(el("li", concept));
+  setView(
+    el("h1", exam.title),
+    el("p", `${correct}/${total} · ${(100 * correct / total).toFixed(1)}%`, "score"),
+    el("p", `${correct} correct · ${total - correct - incompleteCount} incorrect · ${incompleteCount} incomplete · ${guessed} guessed`),
+    el("p", "Export your results for Codex to import.", "muted"),
+    actions, details,
+    el("h2", "Performance by topic"), topicTable,
+    ...(concepts.size ? [el("h2", "Concepts to review"), conceptList] : []),
+    el("h2", "Answers and explanations"), ...answers,
+  );
+}
+
+document.querySelector("#home").addEventListener("click", event => {
+  if (!entries.length) return;
+  event.preventDefault();
+  dashboard();
+});
+
+fetchJSON("manifest.json").then(manifest => {
+  if (manifest.schema_version !== 1) throw new Error("Unsupported manifest version");
+  entries = manifest.exams;
+  dashboard();
+}).catch(() => {
+  setView(el("h1", "Practice exams"), el("p", "Could not load the exam list. Refresh and try again.", "error"));
+});

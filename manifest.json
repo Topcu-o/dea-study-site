@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "exams": [
+    {
+      "exam_id": "morning-2026-12-12",
+      "version": 1,
+      "title": "Adaptive morning review · Fundamentals and S3",
+      "scheduled_date": "2026-12-11",
+      "type": "morning",
+      "topics": [
+        "Data engineering fundamentals",
+        "Amazon S3"
+      ],
+      "duration_minutes": 17,
+      "question_count": 10,
+      "url": "exams/morning-2026-12-12.v1.json"
+    }
+  ]
+}
