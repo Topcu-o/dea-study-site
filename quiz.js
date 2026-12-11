@@ -280,6 +280,32 @@ function gradeQuestion(question, answer) {
     question.correct_answers.every(id => answer.selected.includes(id));
 }
 
+function reviewOption(option, selected) {
+  const row = el("li", undefined, selected ? "review-option chosen" : "review-option");
+  row.append(el("p", option.text, "review-option-text"));
+  if (selected) row.append(el("span", "Your choice", "review-choice"));
+  row.append(el("p", option.explanation, "review-reason"));
+  return row;
+}
+
+function reviewAnswers(question, answer) {
+  const correct = el("section", undefined, "review-correct");
+  const others = el("section", undefined, "review-others");
+  const correctOptions = el("ul", undefined, "review-options");
+  const otherOptions = el("ul", undefined, "review-options");
+  for (const option of question.options) {
+    const list = question.correct_answers.includes(option.id) ? correctOptions : otherOptions;
+    list.append(reviewOption(option, answer.selected.includes(option.id)));
+  }
+  correct.append(
+    el("h4", question.correct_answers.length > 1 ? "Correct answers" : "Correct answer"),
+    correctOptions,
+    el("p", question.explanation, "review-explanation"),
+  );
+  others.append(el("h4", "Why the other options are wrong"), otherOptions);
+  return [correct, others];
+}
+
 function renderResults() {
   const result = state.result;
   const payload = JSON.stringify(result, null, 2);
@@ -336,17 +362,10 @@ function renderResults() {
     const card = el("article", undefined, "card");
     card.append(
       el("h3", `${index + 1}. ${status}${answer.guessed ? " · uncertain" : ""}${answer.flagged ? " · flagged" : ""}`),
-      el("p", question.text),
-      el("p", question.explanation),
+      el("p", question.text, "review-question"),
+      ...reviewAnswers(question, answer),
     );
-    const list = el("ul");
-    for (const option of question.options) {
-      const labels = [];
-      if (answer.selected.includes(option.id)) labels.push("selected");
-      if (question.correct_answers.includes(option.id)) labels.push("correct");
-      list.append(el("li", `${option.text}${labels.length ? ` (${labels.join(", ")})` : ""} — ${option.explanation}`));
-    }
-    card.append(list);
+    if (!answer.selected.length) card.append(el("p", "You left this question blank.", "muted"));
     for (const [index, url] of question.docs.entries()) {
       if (!url.startsWith("https://")) continue;
       const link = el("a", `Documentation ${index + 1}`);

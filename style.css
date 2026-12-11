@@ -83,5 +83,43 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
 #notice { margin: 0 0 1rem; }
 .score { font-size: 2rem; font-weight: 750; }
 .review-links { padding-left: 1.35rem; }
+.review-question { font-weight: 650; }
+.review-correct, .review-others { margin-block: 1rem; }
+.review-correct {
+  background: var(--selected);
+  border: 1px solid var(--accent);
+  border-radius: .65rem;
+  padding: .8rem;
+}
+.review-correct h4, .review-others h4 { margin: 0 0 .55rem; }
+.review-correct h4 { color: var(--accent); }
+.review-options {
+  display: grid;
+  gap: .55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.review-option {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  padding: .65rem .75rem;
+}
+.review-others .chosen { border-color: var(--error); }
+.review-option-text { font-weight: 650; margin: 0; }
+.review-choice {
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  color: var(--accent);
+  display: inline-block;
+  font-size: .85rem;
+  font-weight: 650;
+  margin-top: .35rem;
+  padding: .05rem .4rem;
+}
+.review-others .review-choice { color: var(--error); }
+.review-reason { color: var(--muted); margin: .35rem 0 0; }
+.review-explanation { margin: .65rem 0 0; }
 table { border-collapse: collapse; width: 100%; }
 td, th { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid var(--border); }
