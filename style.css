@@ -13,14 +13,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111a17;
-    --surface: #1b2622;
-    --text: #eef6ef;
-    --muted: #aec4b9;
-    --border: #53665e;
-    --accent: #8fe1c4;
-    --accent-text: #0c2d22;
-    --selected: #243d35;
+    --bg: #121925;
+    --surface: #1b2535;
+    --text: #f0f4fc;
+    --muted: #bbc9df;
+    --border: #546783;
+    --accent: #a7c7ff;
+    --accent-text: #14274a;
+    --selected: #283d60;
     --error: #ffad9e;
   }
 }
