@@ -66,8 +66,8 @@ function madridDate() {
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
-async function fetchJSON(url) {
-  const response = await fetch(url);
+async function fetchJSON(url, options) {
+  const response = await fetch(url, options);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
@@ -396,7 +396,7 @@ document.querySelector("#home").addEventListener("click", event => {
   dashboard();
 });
 
-fetchJSON("manifest.json").then(manifest => {
+fetchJSON("manifest.json", { cache: "no-cache" }).then(manifest => {
   if (manifest.schema_version !== 1) throw new Error("Unsupported manifest version");
   entries = manifest.exams;
   dashboard();
