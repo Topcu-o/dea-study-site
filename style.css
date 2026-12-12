@@ -94,12 +94,10 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
 }
 @media (prefers-color-scheme: dark) {
   .review-correct {
-    --selected: #dce8ff;
-    --surface: #f2f6ff;
-    --text: #182842;
-    --muted: #354765;
-    --border: #8ea3c7;
-    --accent: #244886;
+    --selected: #2b3c58;
+    --surface: #223149;
+    --border: #526887;
+    border-color: #7796c1;
   }
 }
 .review-correct h4, .review-others h4 { margin: 0 0 .55rem; }
