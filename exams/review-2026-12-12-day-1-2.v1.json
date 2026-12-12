@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "exam_id": "review-2026-12-12-day-1-2",
+  "version": 1,
+  "created_date": "2026-12-12",
+  "scheduled_date": "2026-12-12",
+  "type": "cumulative",
+  "title": "Focused review · Day 1 and Day 2",
+  "topics": [
+    "Data engineering fundamentals",
+    "Amazon S3"
+  ],
+  "duration_minutes": 12,
+  "questions": [
+    {
+      "id": "review-2026-12-12-day-1-2-clean-before-load",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "ELT vs ETL",
+      "difficulty": "medium",
+      "text": "A support team sends ticket data to a reporting warehouse. The warehouse must never receive customer email addresses. Analysts need the ticket ID, the date, and the issue category. Which workflow meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load all fields. Give analysts access only to a view that hides email addresses.",
+          "explanation": "The warehouse still receives the email addresses."
+        },
+        {
+          "id": "b",
+          "text": "Load all fields into a restricted warehouse table. Delete email addresses when a nightly job runs.",
+          "explanation": "Restricting access and deleting the addresses later still allow the warehouse to receive them."
+        },
+        {
+          "id": "c",
+          "text": "Remove email addresses in a processing step. Load only the fields needed for reporting.",
+          "explanation": "The email addresses are gone before the warehouse receives any ticket data."
+        },
+        {
+          "id": "d",
+          "text": "Load email addresses into a second table in the same warehouse. Load the other fields into the reporting table.",
+          "explanation": "Both tables are in the warehouse, so it still receives the email addresses."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Remove email addresses before the data enters the warehouse. This is ETL for the reporting warehouse because the team changes the data before it loads it.",
+      "docs": [
+        "https://aws.amazon.com/compare/the-difference-between-etl-and-elt/"
+      ]
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-fact-measures",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Star schema",
+      "difficulty": "easy",
+      "text": "A bike rental company stores one row for each rental in a star schema. The team reports total revenue and total rental time by bike category and pickup area. Which two fields should it store as measures in the rental fact table? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fee paid for the rental.",
+          "explanation": "Adding the fees gives total rental revenue."
+        },
+        {
+          "id": "b",
+          "text": "The bike category, such as road bike or mountain bike.",
+          "explanation": "The category describes the bike and is used to group rental records."
+        },
+        {
+          "id": "c",
+          "text": "The name of the pickup area.",
+          "explanation": "The area name describes where the rental started and is used to group rental records."
+        },
+        {
+          "id": "d",
+          "text": "The number of minutes the bike was rented.",
+          "explanation": "Adding the minutes gives total rental time."
+        },
+        {
+          "id": "e",
+          "text": "The ID of the pickup station.",
+          "explanation": "The ID identifies a station. Adding station IDs would have no meaning for these reports."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Measures are the values that the reports add up. Here, each rental contributes a fee and a duration. Bike category and pickup area describe how to group those values.",
+      "docs": []
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-billing-combine",
+      "topic": "Amazon S3",
+      "subtopic": "Standard-IA billing",
+      "difficulty": "medium",
+      "text": "A repair company stores many small log files in S3 Standard-IA. It deletes each file after seven days. The files are below the minimum billable size, and seven days is below the minimum billed duration. The team combines each day's logs into one file above the size minimum. It still deletes each combined file after seven days. Which billing effect should the team expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The minimum billed duration stops applying. The minimum billable size still raises the charge for every combined file.",
+          "explanation": "The combined files are above the size minimum. They are still deleted before the minimum billed duration ends."
+        },
+        {
+          "id": "b",
+          "text": "The minimum billable size no longer raises the charge for each combined file. The minimum billed duration still applies.",
+          "explanation": "Each combined file is large enough to avoid the size floor. Seven days is still below the duration minimum."
+        },
+        {
+          "id": "c",
+          "text": "Both billing minimums stop affecting the files.",
+          "explanation": "The combined files still spend only seven days in the storage class."
+        },
+        {
+          "id": "d",
+          "text": "Both billing minimums still affect each combined file in the same way as before.",
+          "explanation": "Each combined file is now above the size minimum, so S3 no longer bills it as a file of that minimum size."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Combining the files changes their size and number. It does not change how long S3 keeps them. Each combined file can avoid the small-file billing minimum, but the minimum billed duration still applies.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-direct-reads",
+      "topic": "Amazon S3",
+      "subtopic": "Storage class retrieval",
+      "difficulty": "medium",
+      "text": "An engineering firm keeps project files for several years and rarely reads them. Staff must be able to open a file without requesting a restore first. The files must also survive the loss of one Availability Zone. Which two storage classes meet both requirements? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 One Zone-IA",
+          "explanation": "Staff can read the files directly, but this class keeps the data in one Availability Zone."
+        },
+        {
+          "id": "b",
+          "text": "S3 Glacier Instant Retrieval",
+          "explanation": "This class allows direct reads and stores data across multiple Availability Zones."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Deep Archive",
+          "explanation": "Staff must restore the file before they can read it."
+        },
+        {
+          "id": "d",
+          "text": "S3 Glacier Flexible Retrieval",
+          "explanation": "Staff must restore the file before they can read it, even when they request faster retrieval."
+        },
+        {
+          "id": "e",
+          "text": "S3 Standard-IA",
+          "explanation": "This class allows direct reads and stores data across multiple Availability Zones."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "e"
+      ],
+      "explanation": "S3 Standard-IA and S3 Glacier Instant Retrieval allow direct reads and store data across multiple Availability Zones.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ]
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-fewer-files",
+      "topic": "Amazon S3",
+      "subtopic": "Athena file layout and partition pruning",
+      "difficulty": "medium",
+      "text": "A utility stores meter readings in S3 as Parquet files. Files are grouped by reading date. Reports already skip dates they do not need, but each date contains thousands of tiny files. The query tool spends much of its time opening files. Which change addresses that problem and keeps the reports able to skip other dates?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split each existing file into smaller files. Keep the date groups.",
+          "explanation": "The query tool would have even more files to open."
+        },
+        {
+          "id": "b",
+          "text": "Compress each file on its own. Keep the date groups and the same number of files.",
+          "explanation": "Compression can reduce the amount of data read, but the query tool still has to open the same number of files."
+        },
+        {
+          "id": "c",
+          "text": "Merge the records for all dates into files that contain several dates. Remove the date groups.",
+          "explanation": "This reduces the file count but removes the layout that lets the query tool skip whole dates."
+        },
+        {
+          "id": "d",
+          "text": "Combine the tiny files into fewer, larger Parquet files within each date.",
+          "explanation": "This reduces the number of files to open and preserves the date groups."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Merge the tiny files within each date. The query tool has fewer files to open and can still skip dates outside the report.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html"
+      ]
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-one-row-per-event",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Star schema",
+      "difficulty": "medium",
+      "text": "A delivery company records one shipping fee for each package. A package can contain several items. A report adds the shipping fees by delivery region. The total is too high because the data has one row per item and repeats the full package fee on each item row. Which change fixes the report and keeps the detail for each package?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a shipping fact table with one row per package and store its full fee once.",
+          "explanation": "The report counts each package fee once and still has a row for each package."
+        },
+        {
+          "id": "b",
+          "text": "Add each distinct fee amount only once per region.",
+          "explanation": "Two different packages can have the same fee. Counting each amount only once would miss some packages."
+        },
+        {
+          "id": "c",
+          "text": "Store only one total fee per region.",
+          "explanation": "The region total can be correct, but it no longer keeps the fee for each package."
+        },
+        {
+          "id": "d",
+          "text": "Keep one row per item and use the highest fee in each region as the region total.",
+          "explanation": "The highest fee represents a single charge. It cannot replace the sum of all package fees."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Record the package fee once at the package level. The report can add those fees by region and still show each package.",
+      "docs": []
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-keep-raw-data",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "ELT vs ETL",
+      "difficulty": "medium",
+      "text": "A finance team wants to keep the original transaction records in its warehouse. If reporting rules change next month, the team wants to rebuild its summary tables without asking the source system to send the same data again. Which approach meets this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep only the current summary tables in the warehouse.",
+          "explanation": "The summaries may omit details that a new reporting rule needs."
+        },
+        {
+          "id": "b",
+          "text": "Convert transactions to daily totals before sending them to the warehouse. Save only the totals there.",
+          "explanation": "The warehouse would lose the transaction-level data needed for some new rules."
+        },
+        {
+          "id": "c",
+          "text": "Load the original records into the warehouse. Keep them there and build separate summary tables.",
+          "explanation": "The team can run new rules on the saved transactions without requesting another copy."
+        },
+        {
+          "id": "d",
+          "text": "Load the original records and build the summaries. Delete the original records after each successful run.",
+          "explanation": "After deleting the originals, the team may need another copy from the source system."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "The warehouse receives and keeps the original records before it builds reports. This is ELT. Keeping the original records lets the team apply new rules later.",
+      "docs": [
+        "https://aws.amazon.com/compare/the-difference-between-etl-and-elt/"
+      ]
+    },
+    {
+      "id": "review-2026-12-12-day-1-2-shared-analysis",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Lakehouse architecture",
+      "difficulty": "medium",
+      "text": "A research team receives raw sensor files every day. Scientists need to work with those files. Analysts need cleaned tables they can query with SQL. The team wants both groups to work from one data store. Which architecture best fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the raw files in a data lake. Copy the cleaned tables to a separate warehouse for reporting.",
+          "explanation": "This can serve both teams, but reporting needs a separate store and a copy of the cleaned tables."
+        },
+        {
+          "id": "b",
+          "text": "Use a data lakehouse that keeps raw files and managed tables in shared storage.",
+          "explanation": "It supports both file-based analysis and SQL reports on managed tables in the same store."
+        },
+        {
+          "id": "c",
+          "text": "Keep only the cleaned tables in a reporting warehouse. Remove the raw files.",
+          "explanation": "Scientists would lose the raw files they need."
+        },
+        {
+          "id": "d",
+          "text": "Keep only the raw files and require analysts to rebuild the cleaned tables for every report.",
+          "explanation": "Analysts would have no stored cleaned tables to query."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "A lakehouse combines flexible file storage with table management for analytics. The scientists and analysts can use the same underlying data store.",
+      "docs": [
+        "https://aws.amazon.com/what-is/data-lakehouse/"
+      ]
+    }
+  ]
+}
