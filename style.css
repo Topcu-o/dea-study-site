@@ -89,7 +89,18 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
   background: var(--selected);
   border: 1px solid var(--accent);
   border-radius: .65rem;
+  color: var(--text);
   padding: .8rem;
+}
+@media (prefers-color-scheme: dark) {
+  .review-correct {
+    --selected: #dce8ff;
+    --surface: #f2f6ff;
+    --text: #182842;
+    --muted: #354765;
+    --border: #8ea3c7;
+    --accent: #244886;
+  }
 }
 .review-correct h4, .review-others h4 { margin: 0 0 .55rem; }
 .review-correct h4 { color: var(--accent); }
