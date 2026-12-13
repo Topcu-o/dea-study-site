@@ -1104,6 +1104,38 @@
         </details>
         <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html">AWS Backup plans</a> · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup restore testing</a></p>
       </section>
+      <section class="study-group">
+        <h2>Extra study</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-3-dynamodb-capacity">
+            <span>DynamoDB capacity calculations (RCU and WCU)</span>
+          </summary>
+          <p class="study-example">In provisioned mode, read capacity units (RCUs) and write capacity units (WCUs) measure how much work the table can handle per second. If a rate is given per minute, divide by 60 first.</p>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Ordinary writes</dt>
+              <dd>Round each item up in 1 KB steps. Multiply the number of steps by writes per second to get WCUs.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Strongly consistent reads</dt>
+              <dd>Round each item up in 4 KB steps. Multiply the number of steps by single-item reads per second to get RCUs.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Eventually consistent reads</dt>
+              <dd>Use the strong read calculation, then divide by 2.</dd>
+            </div>
+          </dl>
+          <figure class="study-example">
+            <figcaption>Worked examples</figcaption>
+            <dl>
+              <div><dt>6 writes/sec · 4.5 KB per item</dt><dd>Round up to five 1 KB steps. <strong>6 × 5 = 30 WCUs.</strong></dd></div>
+              <div><dt>10 reads/sec · 6 KB per item</dt><dd>Round up to two 4 KB steps. <strong>10 × 2 = 20 RCUs</strong> for strong reads. <strong>20 ÷ 2 = 10 RCUs</strong> for eventual reads.</dd></div>
+              <div><dt>120 writes/min · 2 KB per item</dt><dd>120 ÷ 60 = 2 writes/sec. Each item takes two 1 KB steps. <strong>2 × 2 = 4 WCUs.</strong></dd></div>
+            </dl>
+          </figure>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html">AWS provisioned capacity units</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">DynamoDB read and write operations</a></p>
+        </details>
+      </section>
     </div>
   </details>
 </template>
