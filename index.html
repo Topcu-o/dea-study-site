@@ -1493,8 +1493,15 @@
         <summary id="dd-dynamodb-indexes" class="study-video-heading">Primary keys, secondary indexes, and write throttling</summary>
         <article class="deep-dive study-videos" aria-labelledby="dd-dynamodb-indexes">
           <section class="card">
-            <h3>1. Start with the question your application asks</h3>
-            <p>Imagine a game results table with one item per player and game. The <strong>partition key (PK)</strong> is the value DynamoDB uses to locate a group of items. A <code>Query</code> specifies one exact partition key value. The optional <strong>sort key (SK)</strong> orders items within that group. You can use it to pick one value or a range. A <code>GetItem</code> supplies the table's full primary key.</p>
+            <h3>1. Why there are four terms</h3>
+            <p>DynamoDB has two kinds of key fields and two kinds of optional index. A table needs a partition key. Add a sort key when several items need to share a partition key value. Add an index when the application needs another efficient way to find the same data.</p>
+            <dl class="study-concepts">
+              <div class="study-concept"><dt>Partition key (PK)</dt><dd>Which group should DynamoDB search? In the game table, <code>User_ID = U17</code> selects U17's group.</dd></div>
+              <div class="study-concept"><dt>Sort key (SK)</dt><dd>How are the items ordered inside that group? <code>Game_ID</code> orders U17's games. The pair <code>U17</code> and <code>118</code> uniquely identifies one table item.</dd></div>
+              <div class="study-concept"><dt>Local secondary index (LSI)</dt><dd>Keep grouping games by player. Add a way to find one player's games by time. The index uses <code>User_ID</code> as its partition key and <code>Game_TS</code> as its sort key.</dd></div>
+              <div class="study-concept"><dt>Global secondary index (GSI)</dt><dd>Group the results by game so you can find its players. The index uses <code>Game_ID</code> as its partition key and can use <code>Game_TS</code> as its sort key.</dd></div>
+            </dl>
+            <p>The partition key and sort key describe fields. The LSI and GSI are lookup structures DynamoDB maintains from the table's items. Each index has its own key definition. A <code>Query</code> supplies one exact partition key value for the table or index you choose. A <code>GetItem</code> supplies the full primary key of the base table.</p>
             <figure class="dd-figure">
               <figcaption>Three ways to look up game results</figcaption>
               <div class="dd-table" role="region" aria-label="Game result keys and queries" tabindex="0">
@@ -1540,7 +1547,26 @@
           </section>
 
           <section class="card">
-            <h3>3. See how the index can throttle table writes</h3>
+            <h3>3. Compare it with PostgreSQL and S3</h3>
+            <dl class="study-concepts">
+              <div class="study-concept">
+                <dt>PostgreSQL table</dt>
+                <dd>You could declare <code>PRIMARY KEY (user_id, game_id)</code> to identify each result. A B-tree index on <code>(user_id, game_ts)</code> helps with one user's games in a time range. An index on <code>(game_id, game_ts)</code> helps with results for one game. The column order matters to those indexes.</dd>
+              </div>
+              <div class="study-concept">
+                <dt>How a read chooses its path</dt>
+                <dd>In PostgreSQL you write a <code>SELECT</code> with a <code>WHERE</code> condition, and the query planner can choose an index or a scan. In DynamoDB you design keys around frequent requests and choose the table or named index in your <code>Query</code>. DynamoDB can then go directly to the group for the key you supply.</dd>
+              </div>
+              <div class="study-concept">
+                <dt>S3 files queried with Athena</dt>
+                <dd>A date partition such as <code>event_date=2026-12-13/</code> helps Athena skip files for other dates. That fits reports across many games or players. A DynamoDB key is useful when an application frequently needs one item or one key group.</dd>
+              </div>
+            </dl>
+            <p class="study-source study-references"><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">PostgreSQL primary keys</a> · <a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">PostgreSQL multicolumn indexes</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/partitions.html">Athena partitions</a></p>
+          </section>
+
+          <section class="card">
+            <h3>4. See how the index can throttle table writes</h3>
             <p>Your application writes to the base table. DynamoDB then maintains the index entries. If the GSI cannot process its share of the updates, DynamoDB can slow incoming writes to the base table. AWS calls this <strong>GSI back pressure</strong>.</p>
             <figure class="dd-figure">
               <figcaption>Example with provisioned capacity</figcaption>
