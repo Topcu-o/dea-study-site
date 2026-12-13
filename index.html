@@ -1135,6 +1135,51 @@
           </figure>
           <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html">AWS provisioned capacity units</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">DynamoDB read and write operations</a></p>
         </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-3-dynamodb-apis">
+            <span>DynamoDB API calls and the 1 MB query limit</span>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt><code>PutItem</code></dt>
+              <dd>Create an item or replace the entire item with the same primary key. If you leave out an old attribute, the replacement loses it. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html">PutItem</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>UpdateItem</code></dt>
+              <dd>Change selected attributes and keep the others. If the item is missing, the operation can create it. An atomic counter lets you add to or subtract from a number in one update. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html">Updates and atomic counters</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>ConditionExpression</code></dt>
+              <dd>Make a put, update, or delete succeed only if a condition is true. For example, subtract one from stock only if stock is greater than zero. This helps when two requests try to buy the last unit. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Conditional writes</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>GetItem</code></dt>
+              <dd>Read one item using its full primary key. Send the original partition key value (<code>HASH</code>) and the sort key value (<code>RANGE</code>) if the table has one. The default is eventual consistency. Set <code>ConsistentRead=true</code> for a strong read, which uses twice the read capacity. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html">GetItem</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>Query</code> and <code>KeyConditionExpression</code></dt>
+              <dd>Read items with one exact partition key value. You can also narrow the read by sort key using <code>=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>BETWEEN</code>, or <code>begins_with</code> where supported by the key type. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html">Query key conditions</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>FilterExpression</code></dt>
+              <dd>Keep only items that meet a condition on a non-key attribute. DynamoDB applies this after it reads the page, so the discarded items still count toward read capacity. Put partition and sort key conditions in <code>KeyConditionExpression</code>. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html">Query filters</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>ProjectionExpression</code></dt>
+              <dd>Choose which attributes come back from <code>GetItem</code> or <code>Query</code>. For example, return only the order state and total. This reduces the response size. Read capacity is still based on the data DynamoDB read. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html">Projection expressions</a></dd>
+            </div>
+          </dl>
+          <figure class="study-example">
+            <figcaption>Example of one query page</figcaption>
+            <ol>
+              <li>Query orders for customer <code>C17</code> and set <code>Limit=10</code>. DynamoDB reads up to 10 items that match the key condition or up to 1 MB of data, whichever it reaches first.</li>
+              <li>Keep only orders whose state is <code>SHIPPED</code>. If 3 of the 10 items pass the filter, DynamoDB returns 3. It applies the 1 MB limit before filtering or selecting attributes.</li>
+              <li>If the response includes a nonempty <code>LastEvaluatedKey</code>, send it as <code>ExclusiveStartKey</code> in the next request. Continue even if a page returns zero items. Stop when the key is empty or absent.</li>
+            </ol>
+            <p><strong>Two sizes to remember.</strong> 1 MB is the data cap for one query page. 400 KB is the maximum size of one item.</p>
+            <p><a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html">Query limits</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html">Pagination</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html">Item size limit</a></p>
+          </figure>
+        </details>
       </section>
     </div>
   </details>
