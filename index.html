@@ -1104,11 +1104,43 @@
         </details>
         <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html">AWS Backup plans</a> · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup restore testing</a></p>
       </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 4</span>
+      <span class="study-day-title">DynamoDB</span>
+    </summary>
+    <div class="study-videos">
       <section class="study-group">
-        <h2>Extra study</h2>
+        <h2>Keys and capacity</h2>
         <details class="study-video">
-          <summary class="study-video-heading" id="day-3-dynamodb-capacity">
-            <span>DynamoDB capacity calculations (RCU and WCU)</span>
+          <summary class="study-video-heading" id="day-4-dynamodb-keys">
+            <span>Primary keys and routing</span>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Partition key (<code>HASH</code>)</dt>
+              <dd>Send the original value, such as <code>order_id = O42</code>. DynamoDB hashes it internally to locate the item. If this is the whole primary key, each order ID must be unique.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Partition key plus sort key (<code>HASH</code> + <code>RANGE</code>)</dt>
+              <dd>For an orders table, you could use <code>customer_id</code> as the partition key and <code>order_id</code> as the sort key. A customer can have many orders. The pair <code>C17</code> and <code>O42</code> identifies one item.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Hot keys</dt>
+              <dd>If one key draws a large share of requests, its partition can throttle even while the table has spare throughput. Open the DD tab for the illustrated hashing and hot partition walkthrough.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Item access and shared analysis</dt>
+              <dd>Use DynamoDB for fast access to the current state of order <code>O42</code>. Use date-partitioned files in S3 for questions across many orders, such as yesterday's sales by region. Date partitions can keep every record and field while letting Athena skip other dates. <a href="https://docs.aws.amazon.com/athena/latest/ug/partitions.html">Athena date partitions</a></dd>
+            </div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html">DynamoDB primary keys</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-key-range-limit-exceeded-mitigation.html">Hot partitions</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-dynamodb-capacity">
+            <span>Capacity calculations (RCU and WCU)</span>
           </summary>
           <p class="study-example">In provisioned mode, read capacity units (RCUs) and write capacity units (WCUs) measure how much work the table can handle per second. If a rate is given per minute, divide by 60 first.</p>
           <dl class="study-concepts">
@@ -1124,6 +1156,10 @@
               <dt>Eventually consistent reads</dt>
               <dd>Use the strong read calculation, then divide by 2.</dd>
             </div>
+            <div class="study-concept">
+              <dt>Provisioned and on-demand mode</dt>
+              <dd>With provisioned mode, set read and write capacity directly or use auto scaling. With on-demand mode, pay for read and write requests as traffic changes. Hot partitions can throttle in either mode. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableCapacityMode.html">Capacity modes</a></dd>
+            </div>
           </dl>
           <figure class="study-example">
             <figcaption>Worked examples</figcaption>
@@ -1135,23 +1171,14 @@
           </figure>
           <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html">AWS provisioned capacity units</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">DynamoDB read and write operations</a></p>
         </details>
+      </section>
+      <section class="study-group">
+        <h2>Read operations</h2>
         <details class="study-video">
-          <summary class="study-video-heading" id="day-3-dynamodb-apis">
-            <span>DynamoDB API calls and the 1 MB query limit</span>
+          <summary class="study-video-heading" id="day-4-dynamodb-read">
+            <span>GetItem, Query, and Scan</span>
           </summary>
           <dl class="study-concepts">
-            <div class="study-concept">
-              <dt><code>PutItem</code></dt>
-              <dd>Create an item or replace the entire item with the same primary key. If you leave out an old attribute, the replacement loses it. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html">PutItem</a></dd>
-            </div>
-            <div class="study-concept">
-              <dt><code>UpdateItem</code></dt>
-              <dd>Change selected attributes and keep the others. If the item is missing, the operation can create it. An atomic counter lets you add to or subtract from a number in one update. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html">Updates and atomic counters</a></dd>
-            </div>
-            <div class="study-concept">
-              <dt><code>ConditionExpression</code></dt>
-              <dd>Make a put, update, or delete succeed only if a condition is true. For example, subtract one from stock only if stock is greater than zero. This helps when two requests try to buy the last unit. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Conditional writes</a></dd>
-            </div>
             <div class="study-concept">
               <dt><code>GetItem</code></dt>
               <dd>Read one item using its full primary key. Send the original partition key value (<code>HASH</code>) and the sort key value (<code>RANGE</code>) if the table has one. The default is eventual consistency. Set <code>ConsistentRead=true</code> for a strong read, which uses twice the read capacity. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html">GetItem</a></dd>
@@ -1166,9 +1193,19 @@
             </div>
             <div class="study-concept">
               <dt><code>ProjectionExpression</code></dt>
-              <dd>Choose which attributes come back from <code>GetItem</code> or <code>Query</code>. For example, return only the order state and total. This reduces the response size. Read capacity is still based on the data DynamoDB read. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html">Projection expressions</a></dd>
+              <dd>Choose which attributes come back from <code>GetItem</code>, <code>Query</code>, or <code>Scan</code>. For example, return only the order state and total. This reduces the response size. Read capacity is still based on the data DynamoDB read. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html">Projection expressions</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>Scan</code></dt>
+              <dd>Read through an entire table or index, one page at a time. A filter can select shipped orders across all customers. DynamoDB still reads the items that the filter discards. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html">Scan filters and capacity</a></dd>
             </div>
           </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-dynamodb-pagination">
+            <span>The 1 MB page limit and pagination</span>
+          </summary>
+          <p class="study-example">For <code>Query</code> and <code>Scan</code>, one request reads up to 1 MB of data or the number of items specified by <code>Limit</code>, whichever comes first. DynamoDB applies these limits before filtering. The next request resumes from the last evaluated key.</p>
           <figure class="study-example">
             <figcaption>Example of one query page</figcaption>
             <ol>
@@ -1176,8 +1213,61 @@
               <li>Keep only orders whose state is <code>SHIPPED</code>. If 3 of the 10 items pass the filter, DynamoDB returns 3. It applies the 1 MB limit before filtering or selecting attributes.</li>
               <li>If the response includes a nonempty <code>LastEvaluatedKey</code>, send it as <code>ExclusiveStartKey</code> in the next request. Continue even if a page returns zero items. Stop when the key is empty or absent.</li>
             </ol>
-            <p><strong>Two sizes to remember.</strong> 1 MB is the data cap for one query page. 400 KB is the maximum size of one item.</p>
+            <p><strong>Two sizes to remember.</strong> 1 MB is the data cap for one query or scan page. 400 KB is the maximum size of one stored item.</p>
             <p><a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html">Query limits</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html">Pagination</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html">Item size limit</a></p>
+          </figure>
+        </details>
+      </section>
+      <section class="study-group">
+        <h2>Write operations</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-dynamodb-write">
+            <span>PutItem, UpdateItem, and DeleteItem</span>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt><code>PutItem</code></dt>
+              <dd>Create an item or replace the entire item with the same primary key. If you leave out an old attribute, the replacement loses it. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html">PutItem</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>UpdateItem</code></dt>
+              <dd>Change selected attributes and keep the others. If the item is missing, the operation can create it. An atomic counter lets you add to or subtract from a number in one update. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html">Updates and atomic counters</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>DeleteItem</code></dt>
+              <dd>Remove one item using its full primary key. For example, delete order <code>O42</code> for customer <code>C17</code> only if the order is still a draft. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html">DeleteItem</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>ConditionExpression</code></dt>
+              <dd>Make a put, update, or delete succeed only if a condition is true. For example, subtract one from stock only if stock is greater than zero. This helps when two requests try to buy the last unit. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Conditional writes</a></dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+      <section class="study-group">
+        <h2>Batch operations</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-dynamodb-batch">
+            <span>BatchGetItem, BatchWriteItem, and the 16 MB limits</span>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt><code>BatchGetItem</code></dt>
+              <dd>Read items whose full primary keys you already know, from one or more tables. Request up to <strong>100 items</strong> per call and receive up to <strong>16 MB</strong> in the response. You can get a partial result sooner, for example if the request needs more than 1 MB from one partition. Retry the keys in <code>UnprocessedKeys</code>. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html">BatchGetItem limits</a></dd>
+            </div>
+            <div class="study-concept">
+              <dt><code>BatchWriteItem</code></dt>
+              <dd>Submit up to <strong>25 puts or deletes combined</strong> across one or more tables in a request of up to <strong>16 MB</strong>. A put replaces the whole item if the key already exists. Use separate calls for partial updates or conditional writes. Batch writes can succeed in part. Retry the operations in <code>UnprocessedItems</code>. <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html">BatchWriteItem limits</a></dd>
+            </div>
+          </dl>
+          <figure class="study-example">
+            <figcaption>Resume a page or retry a batch</figcaption>
+            <dl>
+              <div><dt>Query or Scan stops at a page boundary</dt><dd>Send <code>LastEvaluatedKey</code> back as <code>ExclusiveStartKey</code> to continue the read.</dd></div>
+              <div><dt>A batch read returns 10 of 12 items and has 2 unprocessed keys</dt><dd>Retry just the 2 keys in <code>UnprocessedKeys</code>.</dd></div>
+              <div><dt>A batch write processes 18 of 25 requests</dt><dd>Retry just the 7 operations in <code>UnprocessedItems</code>.</dd></div>
+            </dl>
+            <p>For batch retries, use exponential backoff so the wait grows between attempts.</p>
           </figure>
         </details>
       </section>
