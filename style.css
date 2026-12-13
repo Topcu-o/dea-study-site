@@ -263,3 +263,62 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
 .review-explanation { margin: .65rem 0 0; }
 table { border-collapse: collapse; width: 100%; }
 td, th { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid var(--border); }
+
+.deep-dive h2 { font-size: clamp(1.45rem, 5vw, 2rem); margin-block: 0 .55rem; }
+.deep-dive > p { margin-block: .55rem 1rem; }
+.deep-dive .card { padding: clamp(.85rem, 3vw, 1.25rem); }
+.dd-figure {
+  margin: .85rem 0;
+  padding: clamp(.65rem, 3vw, 1rem);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+}
+.dd-figure figcaption { color: var(--accent); font-weight: 750; }
+.dd-figure p:last-child { margin-bottom: 0; }
+.dd-table { overflow-x: auto; }
+.dd-table th, .dd-table td { padding-inline: .35rem; }
+.dd-traffic { margin-bottom: 0; }
+.dd-traffic legend { font-size: 1rem; }
+.dd-traffic input {
+  margin: .5rem .3rem .5rem 0;
+  vertical-align: middle;
+}
+.dd-traffic label {
+  display: inline-block;
+  cursor: pointer;
+  padding-block: .45rem;
+  margin-right: .65rem;
+}
+.dd-traffic figure { display: none; }
+#dd-balanced:checked ~ .dd-balanced,
+#dd-hot:checked ~ .dd-hot { display: block; }
+.dd-load { display: grid; gap: .55rem; margin-block: .65rem; }
+.dd-load dt { font-weight: 650; }
+.dd-load dd {
+  display: grid;
+  grid-template-columns: minmax(3rem, 1fr) minmax(8rem, auto);
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.dd-bar {
+  height: .65rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.dd-half { background: linear-gradient(to right, var(--accent) 50%, var(--surface) 50%); }
+.dd-over { background: var(--error); }
+.dd-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  padding: 0;
+  margin: .65rem 0;
+}
+.dd-keys li { background: var(--selected); padding: .25rem .55rem; border-radius: .35rem; }
+.dd-math { padding-inline-start: 1.3rem; }
+.dd-math li + li { margin-top: .45rem; }

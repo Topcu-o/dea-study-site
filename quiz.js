@@ -124,6 +124,9 @@ function dashboard(examListFailed = false) {
   const tabs = [
     ["practice-exams", "Practice exams", examContent],
     ["notes", "Study notes", [notes.content.cloneNode(true)]],
+    ...Array.from(document.querySelectorAll("template[data-dashboard-tab]"), template => [
+      template.id, template.dataset.dashboardTab, [template.content.cloneNode(true)],
+    ]),
   ].map(([id, label, content], index) => {
     const tab = button(label, () => selectTab(index));
     tab.id = `${id}-tab`;
