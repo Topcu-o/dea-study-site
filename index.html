@@ -1271,6 +1271,56 @@
           </figure>
         </details>
       </section>
+      <section class="study-group">
+        <h2>Indexes</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-dynamodb-lsi">
+            <span>Local secondary index (LSI)</span>
+          </summary>
+          <p class="study-example">A local secondary index (LSI) keeps the table's partition key and uses a different sort key. In this example, both use <code>User_ID</code>. The table sorts that user's games by <code>Game_ID</code>. The index sorts them by <code>Game_TS</code>, the time the game was played.</p>
+          <figure class="study-example">
+            <figcaption id="day-4-game-example">Game results table</figcaption>
+            <div class="dd-table" role="region" aria-labelledby="day-4-game-example" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col"><code>User_ID</code><br><small>Partition key</small></th>
+                    <th scope="col"><code>Game_ID</code><br><small>Table sort key</small></th>
+                    <th scope="col"><code>Game_TS</code><br><small>LSI sort key</small></th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>U17</td><td>105</td><td>Mar 15, 15:10</td><td>84</td><td>Win</td></tr>
+                  <tr><td>U17</td><td>118</td><td>Mar 15, 09:20</td><td>71</td><td>Loss</td></tr>
+                  <tr><td>U17</td><td>203</td><td>Mar 15, 13:45</td><td>95</td><td>Win</td></tr>
+                  <tr><td>U28</td><td>140</td><td>Mar 15, 10:50</td><td>78</td><td>Win</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <dl>
+              <div><dt>Find game 105 for U17</dt><dd>Use <code>GetItem</code> on the table with <code>User_ID = U17</code> and <code>Game_ID = 105</code>.</dd></div>
+              <div><dt>List U17's games from 09:00 to 14:00 on March 15</dt><dd>Use <code>Query</code> on the LSI with <code>User_ID = U17</code> and a <code>Game_TS BETWEEN</code> condition. It returns games 118 and 203 in timestamp order.</dd></div>
+            </dl>
+          </figure>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>When to define an LSI</dt>
+              <dd>Define it when you create the table. An LSI supports both eventually consistent and strongly consistent reads.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>What the index stores</dt>
+              <dd>The index contains the table keys and its own sort key. You can also copy fields such as <code>Score</code> and <code>Result</code> into it. If a query asks for a field that was not copied, DynamoDB can fetch it from the table.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>10 GB per partition key value</dt>
+              <dd>For a table with an LSI, the combined size of one user's items in the table and all its LSIs can be up to 10 GB.</dd>
+            </div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html">AWS local secondary indexes</a></p>
+        </details>
+      </section>
     </div>
   </details>
 </template>
