@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Study dashboard for the AWS Certified Data Engineer Associate exam.">
   <title>DEA-C01 Study</title>
-  <link rel="stylesheet" href="style.css?v=deep-dives-1">
+  <link rel="stylesheet" href="style.css?v=deep-dives-2">
   <script defer src="quiz.js?v=deep-dives-1"></script>
 </head>
 <body>
@@ -1109,103 +1109,107 @@
 </template>
 
 <template id="deep-dives" data-dashboard-tab="DD">
-  <article class="deep-dive" aria-labelledby="dd-dynamodb">
-    <h2 id="dd-dynamodb">DynamoDB hashing and hot partitions</h2>
-    <p>A table can have capacity to spare while one partition is too busy. Follow an item from its key to its partition, then change the traffic pattern to see what causes throttling.</p>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <h2 id="dd-dynamodb" class="study-day-title">DynamoDB hashing and hot partitions</h2>
+    </summary>
+    <article class="deep-dive study-videos" aria-labelledby="dd-dynamodb">
+      <p>A table can have capacity to spare while one partition is too busy. Follow an item from its key to its partition, then change the traffic pattern to see what causes throttling.</p>
 
-    <section class="card">
-      <h3>1. Follow the partition key</h3>
-      <p>A <strong>partition</strong> holds part of a table's data. DynamoDB replicates that data for availability. A <strong>hash function</strong> is a rule that turns a partition key value into a number. The same input gives the same hash. DynamoDB uses that number to locate the data.</p>
-      <figure class="dd-figure">
-        <figcaption>Toy example with three partitions</figcaption>
-        <p>Take the number after <code>ID_</code> and find the remainder after dividing by 3. DynamoDB uses its own internal hash function and manages placement as the table grows.</p>
-        <div class="dd-table">
-          <table>
-            <thead><tr><th scope="col">Partition key</th><th scope="col">Toy hash</th><th scope="col">Destination</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><code>ID_13</code></th><td>13 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
-              <tr><th scope="row"><code>ID_14</code></th><td>14 ÷ 3 leaves 2</td><td>Partition 2</td></tr>
-              <tr><th scope="row"><code>ID_15</code></th><td>15 ÷ 3 leaves 0</td><td>Partition 0</td></tr>
-              <tr><th scope="row"><code>ID_16</code></th><td>16 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </figure>
-      <p>Different partition keys can land in the same partition. If the table also has a <strong>sort key</strong>, it identifies and orders items with the same partition key. For example, an order timestamp followed by an order ID can put one customer's orders in time order and tell apart orders with the same timestamp. The partition key is the input to the hash function.</p>
-    </section>
-
-    <section class="card">
-      <h3>2. Send 1,500 writes per second</h3>
-      <p>Each write changes an item of up to 1 KB, so it uses 1 write unit. Assume the three partitions can serve up to 1,000 write units per second each, with enough table throughput for all 1,500 writes.</p>
-      <fieldset class="dd-traffic">
-        <legend>Choose where the writes go</legend>
-        <input type="radio" name="dd-traffic" id="dd-balanced" checked>
-        <label for="dd-balanced">Three active keys</label>
-        <input type="radio" name="dd-traffic" id="dd-hot">
-        <label for="dd-hot">One hot key</label>
-        <figure class="dd-figure dd-balanced">
-          <figcaption>Each key gets 500 writes per second</figcaption>
-          <p>Write units per second used / available</p>
-          <dl class="dd-load">
-            <div><dt>Partition 0 · <code>ID_15</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
-            <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
-            <div><dt>Partition 2 · <code>ID_14</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
-          </dl>
-          <p>All three partitions can handle their share.</p>
+      <section class="card">
+        <h3>1. Follow the partition key</h3>
+        <p>A <strong>partition</strong> holds part of a table's data. DynamoDB replicates that data for availability. A <strong>hash function</strong> is a rule that turns a partition key value into a number. The same input gives the same hash. DynamoDB uses that number to locate the data.</p>
+        <figure class="dd-figure">
+          <figcaption>Toy example with three partitions</figcaption>
+          <p>Take the number after <code>ID_</code> and find the remainder after dividing by 3. DynamoDB uses its own internal hash function and manages placement as the table grows.</p>
+          <div class="dd-table">
+            <table>
+              <thead><tr><th scope="col">Partition key</th><th scope="col">Toy hash</th><th scope="col">Destination</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>ID_13</code></th><td>13 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
+                <tr><th scope="row"><code>ID_14</code></th><td>14 ÷ 3 leaves 2</td><td>Partition 2</td></tr>
+                <tr><th scope="row"><code>ID_15</code></th><td>15 ÷ 3 leaves 0</td><td>Partition 0</td></tr>
+                <tr><th scope="row"><code>ID_16</code></th><td>16 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
+              </tbody>
+            </table>
+          </div>
         </figure>
-        <figure class="dd-figure dd-hot">
-          <figcaption>All 1,500 writes per second update the same item, <code>ID_13</code></figcaption>
-          <p>Write units per second requested / available</p>
-          <dl class="dd-load">
-            <div><dt>Partition 0</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
-            <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-over" aria-hidden="true"></span>1,500 / 1,000 · over limit</dd></div>
-            <div><dt>Partition 2</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
-          </dl>
-          <p><code>ID_13</code> is the <strong>hot key</strong> because it gets most of the requests. Partition 1 is the <strong>hot partition</strong> because it receives that traffic. At this sustained rate, demand exceeds the partition limit by 500 write units per second. DynamoDB can throttle requests, which means it rejects them temporarily. The other partitions still have room.</p>
-        </figure>
-      </fieldset>
-      <p>Adaptive capacity can give a busy partition more throughput within the table and partition limits. A single item can still use at most 1,000 write units per second and 3,000 read units per second.</p>
-    </section>
+        <p>Different partition keys can land in the same partition. If the table also has a <strong>sort key</strong>, it identifies and orders items with the same partition key. For example, an order timestamp followed by an order ID can put one customer's orders in time order and tell apart orders with the same timestamp. The partition key is the input to the hash function.</p>
+      </section>
 
-    <section class="card">
-      <h3>3. Spread writes when the data model allows it</h3>
-      <p>Suppose <code>ID_13</code> is a shop that receives 1,500 new order events per second. Store each order as a separate item. Use its order ID to choose a suffix and include that suffix in the partition key. This is <strong>write sharding</strong>.</p>
-      <figure class="dd-figure">
-        <figcaption>Three possible partition key values for the same shop</figcaption>
-        <ul class="dd-keys">
-          <li><code>ID_13#0</code></li>
-          <li><code>ID_13#1</code></li>
-          <li><code>ID_13#2</code></li>
+      <section class="card">
+        <h3>2. Send 1,500 writes per second</h3>
+        <p>Each write changes an item of up to 1 KB, so it uses 1 write unit. Assume the three partitions can serve up to 1,000 write units per second each, with enough table throughput for all 1,500 writes.</p>
+        <fieldset class="dd-traffic">
+          <legend>Choose where the writes go</legend>
+          <input type="radio" name="dd-traffic" id="dd-balanced" checked>
+          <label for="dd-balanced">Three active keys</label>
+          <input type="radio" name="dd-traffic" id="dd-hot">
+          <label for="dd-hot">One hot key</label>
+          <figure class="dd-figure dd-balanced">
+            <figcaption>Each key gets 500 writes per second</figcaption>
+            <p>Write units per second used / available</p>
+            <dl class="dd-load">
+              <div><dt>Partition 0 · <code>ID_15</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+              <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+              <div><dt>Partition 2 · <code>ID_14</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+            </dl>
+            <p>All three partitions can handle their share.</p>
+          </figure>
+          <figure class="dd-figure dd-hot">
+            <figcaption>All 1,500 writes per second update the same item, <code>ID_13</code></figcaption>
+            <p>Write units per second requested / available</p>
+            <dl class="dd-load">
+              <div><dt>Partition 0</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
+              <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-over" aria-hidden="true"></span>1,500 / 1,000 · over limit</dd></div>
+              <div><dt>Partition 2</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
+            </dl>
+            <p><code>ID_13</code> is the <strong>hot key</strong> because it gets most of the requests. Partition 1 is the <strong>hot partition</strong> because it receives that traffic. At this sustained rate, demand exceeds the partition limit by 500 write units per second. DynamoDB can throttle requests, which means it rejects them temporarily. The other partitions still have room.</p>
+          </figure>
+        </fieldset>
+        <p>Adaptive capacity can give a busy partition more throughput within the table and partition limits. A single item can still use at most 1,000 write units per second and 3,000 read units per second.</p>
+      </section>
+
+      <section class="card">
+        <h3>3. Spread writes when the data model allows it</h3>
+        <p>Suppose <code>ID_13</code> is a shop that receives 1,500 new order events per second. Store each order as a separate item. Use its order ID to choose a suffix and include that suffix in the partition key. This is <strong>write sharding</strong>.</p>
+        <figure class="dd-figure">
+          <figcaption>Three possible partition key values for the same shop</figcaption>
+          <ul class="dd-keys">
+            <li><code>ID_13#0</code></li>
+            <li><code>ID_13#1</code></li>
+            <li><code>ID_13#2</code></li>
+          </ul>
+          <p>With an even split, each key receives about 500 writes per second. DynamoDB hashes each full key, so these keys can use different partitions. Actual placement can vary.</p>
+        </figure>
+        <p>To list all orders for the shop, query each of the three keys and merge the results. For a single shared counter, using this pattern would create partial counters. The application would have to combine them.</p>
+        <p>For repeated reads of the same item, a cache such as DynamoDB Accelerator (DAX) can reduce read traffic if eventual consistency is acceptable. For temporary throttling, retry with exponential backoff so the delay grows between attempts.</p>
+      </section>
+
+      <section class="card">
+        <h3>4. Count capacity units before you compare rates</h3>
+        <ul class="dd-math">
+          <li><strong>Writes use 1 KB steps.</strong> Round each 4.5 KB item up to 5 KB. Six ordinary writes per second use <strong>6 × 5 = 30 WCUs</strong>.</li>
+          <li><strong>Single-item reads use 4 KB steps.</strong> A 6 KB item uses two steps. Ten strongly consistent reads per second use <strong>10 × 2 = 20 RCUs</strong>. The same rate with eventual consistency uses <strong>10 × 2 × 0.5 = 10 RCUs</strong>.</li>
         </ul>
-        <p>With an even split, each key receives about 500 writes per second. DynamoDB hashes each full key, so these keys can use different partitions. Actual placement can vary.</p>
-      </figure>
-      <p>To list all orders for the shop, query each of the three keys and merge the results. For a single shared counter, using this pattern would create partial counters. The application would have to combine them.</p>
-      <p>For repeated reads of the same item, a cache such as DynamoDB Accelerator (DAX) can reduce read traffic if eventual consistency is acceptable. For temporary throttling, retry with exponential backoff so the delay grows between attempts.</p>
-    </section>
+        <p>Eventual consistency is the default. A read can briefly return older data after a write succeeds. Use a strongly consistent read on the table when the application must see a prior successful write.</p>
+        <p>Provisioned mode bills for the throughput you reserve. On-demand mode bills for read and write requests and adjusts throughput as traffic changes. Either mode can throttle a hot partition. The cost difference depends on the workload.</p>
+        <p>An existing table can switch from provisioned to on-demand up to four times in a rolling 24-hour window. It can switch from on-demand to provisioned at any time.</p>
+      </section>
 
-    <section class="card">
-      <h3>4. Count capacity units before you compare rates</h3>
-      <ul class="dd-math">
-        <li><strong>Writes use 1 KB steps.</strong> Round each 4.5 KB item up to 5 KB. Six ordinary writes per second use <strong>6 × 5 = 30 WCUs</strong>.</li>
-        <li><strong>Single-item reads use 4 KB steps.</strong> A 6 KB item uses two steps. Ten strongly consistent reads per second use <strong>10 × 2 = 20 RCUs</strong>. The same rate with eventual consistency uses <strong>10 × 2 × 0.5 = 10 RCUs</strong>.</li>
-      </ul>
-      <p>Eventual consistency is the default. A read can briefly return older data after a write succeeds. Use a strongly consistent read on the table when the application must see a prior successful write.</p>
-      <p>Provisioned mode bills for the throughput you reserve. On-demand mode bills for read and write requests and adjusts throughput as traffic changes. Either mode can throttle a hot partition. The cost difference depends on the workload.</p>
-      <p>An existing table can switch from provisioned to on-demand up to four times in a rolling 24-hour window. It can switch from on-demand to provisioned at any time.</p>
-    </section>
-
-    <p class="study-source study-references">AWS documentation ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html">Partition routing</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html">Adaptive capacity</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html">Write sharding</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Read and write units</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html">Read consistency</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableCapacityMode.html">Capacity modes and billing</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html">DAX and read consistency</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.RetryAndBackoff">Retries and backoff</a> ·
-      <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-key-range-limit-exceeded-mitigation.html">Hot partition troubleshooting</a>
-    </p>
-  </article>
+      <p class="study-source study-references">AWS documentation ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html">Partition routing</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html">Adaptive capacity</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html">Write sharding</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Read and write units</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html">Read consistency</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableCapacityMode.html">Capacity modes and billing</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html">DAX and read consistency</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.RetryAndBackoff">Retries and backoff</a> ·
+        <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-key-range-limit-exceeded-mitigation.html">Hot partition troubleshooting</a>
+      </p>
+    </article>
+  </details>
 </template>
 
 </body>

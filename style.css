@@ -106,6 +106,7 @@ button, .button {
 }
 .study-day-number { color: var(--accent); font-size: .875rem; font-weight: 750; }
 .study-day-title {
+  margin: 0;
   font-size: clamp(1.35rem, 5vw, 1.9rem);
   line-height: 1.15;
   font-weight: 750;
@@ -264,7 +265,6 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
 table { border-collapse: collapse; width: 100%; }
 td, th { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid var(--border); }
 
-.deep-dive h2 { font-size: clamp(1.45rem, 5vw, 2rem); margin-block: 0 .55rem; }
 .deep-dive > p { margin-block: .55rem 1rem; }
 .deep-dive .card { padding: clamp(.85rem, 3vw, 1.25rem); }
 .dd-figure {
