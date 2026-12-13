@@ -1117,24 +1117,31 @@
       <p>A table can have capacity to spare while one partition is too busy. Follow an item from its key to its partition, then change the traffic pattern to see what causes throttling.</p>
 
       <section class="card">
-        <h3>1. Follow the partition key</h3>
-        <p>A <strong>partition</strong> holds part of a table's data. DynamoDB replicates that data for availability. A <strong>hash function</strong> is a rule that turns a partition key value into a number. The same input gives the same hash. DynamoDB uses that number to locate the data.</p>
+        <h3>1. Hash a key and choose a partition</h3>
+        <p>A <strong>hash algorithm</strong> is a set of steps that turns input, such as a customer ID, into a value called a <strong>hash</strong>. With the same algorithm and settings, the same input produces the same hash. A system can use that hash to choose where to store data and where to look for it later.</p>
         <figure class="dd-figure">
           <figcaption>Toy example with three partitions</figcaption>
-          <p>Take the number after <code>ID_</code> and find the remainder after dividing by 3. DynamoDB uses its own internal hash function and manages placement as the table grows.</p>
+          <ol class="dd-math">
+            <li><strong>Start with a key.</strong> Convert each character in <code>ID_13</code> to its standard ASCII number.</li>
+            <li><strong>Calculate the hash.</strong> Add the numbers. <code>73 + 68 + 95 + 49 + 51 = 336</code>.</li>
+            <li><strong>Choose a partition.</strong> Divide 336 by 3. The remainder is 0, so use partition 0. This remainder operation is called <strong>modulo</strong>.</li>
+          </ol>
           <div class="dd-table">
             <table>
-              <thead><tr><th scope="col">Partition key</th><th scope="col">Toy hash</th><th scope="col">Destination</th></tr></thead>
+              <thead><tr><th scope="col">Key</th><th scope="col">Toy hash</th><th scope="col">Hash modulo 3</th><th scope="col">Partition</th></tr></thead>
               <tbody>
-                <tr><th scope="row"><code>ID_13</code></th><td>13 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
-                <tr><th scope="row"><code>ID_14</code></th><td>14 ÷ 3 leaves 2</td><td>Partition 2</td></tr>
-                <tr><th scope="row"><code>ID_15</code></th><td>15 ÷ 3 leaves 0</td><td>Partition 0</td></tr>
-                <tr><th scope="row"><code>ID_16</code></th><td>16 ÷ 3 leaves 1</td><td>Partition 1</td></tr>
+                <tr><th scope="row"><code>ID_13</code></th><td>336</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row"><code>ID_14</code></th><td>337</td><td>1</td><td>1</td></tr>
+                <tr><th scope="row"><code>ID_15</code></th><td>338</td><td>2</td><td>2</td></tr>
+                <tr><th scope="row"><code>ID_16</code></th><td>339</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row"><code>ID_22</code></th><td>336</td><td>0</td><td>0</td></tr>
               </tbody>
             </table>
           </div>
+          <p><code>ID_13</code> and <code>ID_22</code> produce the same hash. That is a <strong>hash collision</strong>. <code>ID_16</code> produces a different hash and still goes to partition 0. All three are distinct keys. The system keeps the original keys so it can tell the items apart.</p>
         </figure>
-        <p>Different partition keys can land in the same partition. If the table also has a <strong>sort key</strong>, it identifies and orders items with the same partition key. For example, an order timestamp followed by an order ID can put one customer's orders in time order and tell apart orders with the same timestamp. The partition key is the input to the hash function.</p>
+        <p><strong>Why do this?</strong> On a write, the system uses the key to choose where the item belongs. On a read by key, it can calculate where to look without searching every partition. A good hash function helps spread different keys across partitions so they can handle work in parallel. Repeated requests for one key can still concentrate the workload.</p>
+        <p><strong>In DynamoDB</strong>, a partition holds part of a table's data. DynamoDB uses its own internal hash function on the partition key and manages placement as the table grows. If the table also has a <strong>sort key</strong>, it identifies and orders items within a partition key value. For example, a timestamp followed by an order ID puts one customer's orders in time order and distinguishes orders with the same timestamp.</p>
       </section>
 
       <section class="card">
@@ -1150,9 +1157,9 @@
             <figcaption>Each key gets 500 writes per second</figcaption>
             <p>Write units per second used / available</p>
             <dl class="dd-load">
-              <div><dt>Partition 0 · <code>ID_15</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
-              <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
-              <div><dt>Partition 2 · <code>ID_14</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+              <div><dt>Partition 0 · <code>ID_13</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+              <div><dt>Partition 1 · <code>ID_14</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
+              <div><dt>Partition 2 · <code>ID_15</code></dt><dd><span class="dd-bar dd-half" aria-hidden="true"></span>500 / 1,000</dd></div>
             </dl>
             <p>All three partitions can handle their share.</p>
           </figure>
@@ -1160,11 +1167,11 @@
             <figcaption>All 1,500 writes per second update the same item, <code>ID_13</code></figcaption>
             <p>Write units per second requested / available</p>
             <dl class="dd-load">
-              <div><dt>Partition 0</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
-              <div><dt>Partition 1 · <code>ID_13</code></dt><dd><span class="dd-bar dd-over" aria-hidden="true"></span>1,500 / 1,000 · over limit</dd></div>
+              <div><dt>Partition 0 · <code>ID_13</code></dt><dd><span class="dd-bar dd-over" aria-hidden="true"></span>1,500 / 1,000 · over limit</dd></div>
+              <div><dt>Partition 1</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
               <div><dt>Partition 2</dt><dd><span class="dd-bar" aria-hidden="true"></span>0 / 1,000</dd></div>
             </dl>
-            <p><code>ID_13</code> is the <strong>hot key</strong> because it gets most of the requests. Partition 1 is the <strong>hot partition</strong> because it receives that traffic. At this sustained rate, demand exceeds the partition limit by 500 write units per second. DynamoDB can throttle requests, which means it rejects them temporarily. The other partitions still have room.</p>
+            <p><code>ID_13</code> is the <strong>hot key</strong> because it gets most of the requests. Partition 0 is the <strong>hot partition</strong> because it receives that traffic. At this sustained rate, demand exceeds the partition limit by 500 write units per second. DynamoDB can throttle requests, which means it rejects them temporarily. The other partitions still have room.</p>
           </figure>
         </fieldset>
         <p>Adaptive capacity can give a busy partition more throughput within the table and partition limits. A single item can still use at most 1,000 write units per second and 3,000 read units per second.</p>
@@ -1197,7 +1204,35 @@
         <p>An existing table can switch from provisioned to on-demand up to four times in a rolling 24-hour window. It can switch from on-demand to provisioned at any time.</p>
       </section>
 
-      <p class="study-source study-references">AWS documentation ·
+      <section class="card">
+        <h3>5. Where else hashing is used</h3>
+        <p>Hashing also helps check whether a file changed. For example, you can calculate its SHA-256 hash and compare the result with a trusted hash from the publisher. A mismatch tells you the bytes differ. <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">NIST Secure Hash Standard</a></p>
+        <dl class="study-concepts">
+          <div class="study-concept">
+            <dt>Amazon Kinesis Data Streams</dt>
+            <dd>With partition-key routing, Kinesis uses MD5 to hash the record's key. Each shard covers a range of hash values. Kinesis sends the record to the shard for its hash value. <a href="https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecord.html">Kinesis PutRecord</a></dd>
+          </div>
+          <div class="study-concept">
+            <dt>Amazon Athena</dt>
+            <dd>If your order files in S3 are bucketed by customer ID, Athena can use that ID to read the matching group of files. A date prefix such as <code>event_date=2026-12-13/</code> groups orders by day so a date filter can skip other days. A dataset can use both layouts together. <a href="https://docs.aws.amazon.com/athena/latest/ug/ctas-partitioning-and-bucketing-what-is-bucketing.html">Athena bucketing</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/partitions.html">Date partitioning</a></dd>
+          </div>
+          <div class="study-concept">
+            <dt>Apache Kafka</dt>
+            <dd>With the default producer settings, a keyed event goes to a topic partition based on a hash of the key when the producer leaves the partition unspecified. <a href="https://kafka.apache.org/42/configuration/producer-configs/#partitioner.ignore.keys">Kafka producer settings</a></dd>
+          </div>
+          <div class="study-concept">
+            <dt>PostgreSQL</dt>
+            <dd>A table can use hash partitioning. PostgreSQL hashes the partition key and uses the remainder to select a partition, like the three-partition example. <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html">PostgreSQL table partitioning</a></dd>
+          </div>
+          <div class="study-concept">
+            <dt>Java HashMap</dt>
+            <dd>A program can use a hash to pick which group of entries to check for a key in memory. For example, a map from product IDs to names can quickly find the name for a given ID. <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html">Java HashMap</a></dd>
+          </div>
+        </dl>
+      </section>
+
+      <p class="study-source study-references">References ·
+        <a href="https://algs4.cs.princeton.edu/34hash/">Hash functions and lookups</a> ·
         <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html">Partition routing</a> ·
         <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html">Adaptive capacity</a> ·
         <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html">Write sharding</a> ·
