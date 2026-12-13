@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Interactive AWS Certified Data Engineer Associate practice exams.">
+  <meta name="description" content="Study dashboard for the AWS Certified Data Engineer Associate exam.">
   <title>DEA-C01 Study</title>
-  <link rel="stylesheet" href="style.css?v=review-4">
-  <script defer src="quiz.js?v=quiz-list-2"></script>
+  <link rel="stylesheet" href="style.css?v=study-notes-4">
+  <script defer src="quiz.js?v=exam-completion-1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -18,5 +18,1095 @@
     <div id="view"><p>Loading exams…</p></div>
     <noscript>Enable JavaScript to take exams and export your results.</noscript>
   </main>
+  <template id="study-notes">
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 1</span>
+      <span class="study-day-title">Data Engineering Fundamentals</span>
+      <small>17 videos · 1 h 24 min</small>
+    </summary>
+    <div class="study-videos">
+      <p class="study-source">Original review notes based on the Udemy video titles.</p>
+      <section class="study-group">
+        <h2>Data and architecture</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Intro: Data Engineering Fundamentals</span>
+            <small>1:14</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Pipeline</dt>
+              <dd>Moves data from a source to a place where people or applications can use it.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Start with the intended use</dt>
+              <dd>What will people do with the data? Use their needs to decide how fresh it must be, where to store it, and which checks to run.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Types of Data (Structured, Unstructured, Semi-Structured)</span>
+            <small>5:16</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Structured data</dt>
+              <dd>Structured data follows a set of fields and types. A sales table with a date and amount in each row is one example.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Semi-structured data</dt>
+              <dd>Semi-structured data has labels or other markers. JSON events can have named fields that vary from one event to the next.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Unstructured data</dt>
+              <dd>Unstructured data includes images, audio, and free text. You can still store structured metadata about each item.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Properties of Data (Volume / Velocity / Variety)</span>
+            <small>4:18</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Volume</dt>
+              <dd>How much data you have. Estimate how much arrives each day and how long you need to keep it.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Velocity</dt>
+              <dd>How fast data arrives. Compare the arrival rate with how soon users need the data.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Variety</dt>
+              <dd>The mix of sources, formats, and structures. List the rules you need to read and check each source.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Data Warehouses vs. Data Lakes (and Lakehouses)</span>
+            <small>10:20</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Data warehouse</dt>
+              <dd>A warehouse organizes data for analytical queries and reports.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Data lake</dt>
+              <dd>A data lake can keep raw and prepared data in object storage. A catalog helps users find and understand datasets.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Lakehouse</dt>
+              <dd>A lakehouse adds table features, such as consistent versions of a table, over files in object storage. Parquet describes how data is stored inside individual files.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>What is a "Data Mesh"?</span>
+            <small>3:05</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Ownership</dt>
+              <dd>In a data mesh, the team that knows a business area owns the datasets it shares. It defines what those datasets mean and how to use them.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Shared platform</dt>
+              <dd>A shared platform gives teams tools to publish and monitor data. Common rules cover access, quality, and documentation.</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+      <section class="study-group">
+        <h2>Pipelines and data design</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Managing and Orchestrating ETL Pipelines</span>
+            <small>5:01</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>ETL vs ELT</dt>
+              <dd>Identify the intended destination first. ETL transforms data before loading it there. ELT loads raw data there first and transforms it later.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Task order</dt>
+              <dd>An orchestrator starts tasks in order, waits for dependencies, and handles retries or alerts.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Safe retries</dt>
+              <dd>Make writes safe to retry. A stable event ID lets a job recognize an event it has already written.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Common Data Sources and Data Formats</span>
+            <small>8:51</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Data sources</dt>
+              <dd>Sources include databases, APIs, log files, and event streams. Change data capture records inserts, updates, and deletes over time.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>CSV and JSON</dt>
+              <dd>CSV works for flat rows. JSON can represent nested fields and lists.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Avro and Parquet</dt>
+              <dd>Avro is a record-oriented format that uses a schema. Parquet stores data by column, so a query can read only the columns it needs.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Quick Review of Data Modeling, Data Lineage, and Schema Evolution</span>
+            <small>6:04</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Star schema</dt>
+              <dd>Decide what one fact row represents before choosing measures. Use dimensions to group those measures by product, customer, or date.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Data lineage</dt>
+              <dd>Data lineage shows where data came from and which steps changed it. Use it to trace a bad value back to its source.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Schema evolution</dt>
+              <dd>Data structure can change over time. Check that existing readers can handle a change before you roll it out.</dd>
+            </div>
+          </dl>
+          <figure class="study-example">
+            <figcaption>Example · Sales</figcaption>
+            <dl>
+              <div><dt>Grain</dt><dd>One row per order line</dd></div>
+              <div><dt>Measure</dt><dd>Quantity sold</dd></div>
+              <div><dt>Dimension</dt><dd>Product category</dd></div>
+            </dl>
+          </figure>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Database Performance Optimization</span>
+            <small>2:50</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Partition pruning</dt>
+              <dd>Skip whole groups of data. A filter for one month can skip other month partitions.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Indexes</dt>
+              <dd>An index can speed up selective lookups within the data the query still needs to read. Indexes add storage and take work to update.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Query plan</dt>
+              <dd>Inspect the query plan to see where the database reads, joins, or sorts more data than expected.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Data Sampling Techniques</span>
+            <small>3:49</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Simple random sampling</dt>
+              <dd>In simple random sampling, each record has an equal chance of selection. A small sample may miss a rare group.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Stratified sampling</dt>
+              <dd>In stratified sampling, divide records into groups and sample each group. To keep the original proportions, take the same percentage from each group.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Systematic sampling</dt>
+              <dd>In systematic sampling, choose a random starting point, then take every nth record. Check for repeating patterns in the source order.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Data Skew Mechanisms</span>
+            <small>4:14</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Uneven partitions</dt>
+              <dd>Data skew occurs when some partitions receive much more work than others. One slow task can delay the whole stage.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Hot keys</dt>
+              <dd>A hot key is a value that appears very often. More workers may leave all records with that key in the same large partition.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Split the work</dt>
+              <dd>For a count, split the hot key into temporary groups. Count each group, then add the partial counts for the original key.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Data Validation and Profiling</span>
+            <small>3:28</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Profiling</dt>
+              <dd>Describe the data you have. Check missing values, distinct values, ranges, and common patterns.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Validation</dt>
+              <dd>Check the data against rules. For example, an order ID must be present and unique.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Failed checks</dt>
+              <dd>Record failed checks. Decide which failures should stop the pipeline and which rows can go to a separate location for review.</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+      <section class="study-group">
+        <h2>SQL and Git</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>SQL Review: Aggregations, Grouping, Sorting, Pivoting</span>
+            <small>9:54</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Filter rows or groups</dt>
+              <dd>Use <code>WHERE</code> to filter rows before grouping and <code>HAVING</code> to filter groups after aggregation.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Count rows or values</dt>
+              <dd><code>COUNT(*)</code> counts rows. <code>COUNT(column)</code> counts rows where the column has a non-null value.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Sort and pivot</dt>
+              <dd><code>ORDER BY</code> controls output order. A pivot turns values from rows into columns, such as one sales column per month.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>SQL JOIN types</span>
+            <small>4:54</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Join types</dt>
+              <dd>An inner join returns matches. A left join keeps every left row and fills unmatched right columns with nulls. A full outer join keeps unmatched rows from both sides.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Repeated matches</dt>
+              <dd>A join can multiply rows when a key matches more than once. Check whether each side has unique keys before summing the result.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Filter a left join</dt>
+              <dd>After a left join, a <code>WHERE</code> filter on a right column can remove unmatched rows. Put the condition in <code>ON</code> when it should only limit matches.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>SQL Regular Expressions (a quick intro)</span>
+            <small>4:22</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Pattern matching</dt>
+              <dd>A regular expression describes a text pattern. Use it to match, extract, or replace text.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Match an entire value</dt>
+              <dd>Use start and end anchors to check an entire value. For example, <code>^[0-9]{5}$</code> checks for exactly five digits.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>SQL engine differences</dt>
+              <dd>Function names and escaping rules vary across SQL engines. Test examples that should pass and examples that should fail.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>A note about SQL coding exercises.</span>
+            <small>0:21</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Define the output</dt>
+              <dd>Before you write the query, identify which columns to return and what one output row should represent.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Check edge cases</dt>
+              <dd>Check your answer with a few small examples, including a null value, a duplicate key, or a row with no match.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Git review: architecture and commands</span>
+            <small>6:10</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Stage and commit</dt>
+              <dd>Edit files in your working tree. Use <code>git add</code> to stage changes and <code>git commit</code> to record the staged changes in local history.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Review changes</dt>
+              <dd>Use <code>git status</code> to see what changed and <code>git diff --staged</code> to review what the next commit will contain.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Branches and remotes</dt>
+              <dd>A branch lets you develop changes separately. <code>git fetch</code> downloads updates from a remote and <code>git push</code> sends local commits to it.</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 2</span>
+      <span class="study-day-title">Amazon S3</span>
+      <small>27 videos · 1 h 32 min</small>
+    </summary>
+    <div class="study-videos">
+      <p class="study-source">Original review notes based on the Udemy video titles.</p>
+      <section class="study-group">
+        <h2>S3 setup and access</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Intro: Storage</span>
+            <small>1:35</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Object storage</dt>
+              <dd>S3 stores objects in buckets. It fits files such as logs, exports, and data lake files.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Storage choice</dt>
+              <dd>Start with what the application needs to do. It may read whole objects, need a shared file system, or need a disk attached to a server.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>[Important] AWS Console UI Update</span>
+            <small>1:14</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Find the resource</dt>
+              <dd>If a console screen differs from the video, use the service search. Check the bucket name and AWS Region before changing a setting.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Verify the setting</dt>
+              <dd>Reopen the resource after saving. Check that the setting you intended to change is active.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Set up an AWS Billing Alarm</span>
+            <small>1:42</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Estimated charges</dt>
+              <dd>Enable CloudWatch billing alerts in Billing Preferences. The EstimatedCharges metric is in US East (N. Virginia) and covers charges across Regions.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Threshold and notification</dt>
+              <dd>Choose a dollar threshold and confirm the notification subscription. The alarm tells you when estimated charges exceed the threshold.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3</span>
+            <small>5:30</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Buckets, objects, and keys</dt>
+              <dd>A bucket holds objects. An object contains data and metadata. Its key is the full name within the bucket.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Prefixes</dt>
+              <dd>In logs/2026/report.csv, logs/2026/ is a prefix. It lets you list or filter related keys.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Hands On</span>
+            <small>7:29</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Verify an upload</dt>
+              <dd>After uploading a file, check its key, size, and storage class in the object details.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Keep the bucket private</dt>
+              <dd>Use your authorized AWS identity to test upload and download. Keep Block Public Access enabled for the exercise.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>A note on S3 account regional namespaces</span>
+            <small>0:43</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Shared namespace</dt>
+              <dd>The shared namespace requires a general purpose bucket name that is unique across accounts and Regions within an AWS partition.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Account regional namespace</dt>
+              <dd>The name includes your account ID and Region. Only your account can create names in its account regional namespace.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Security - Bucket Policy</span>
+            <small>5:03</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Policy scope</dt>
+              <dd>A bucket policy names who can act, which actions they can take, and which bucket or objects those actions cover.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Bucket and object actions</dt>
+              <dd>Listing uses the bucket resource. Reading an object uses an object resource. Give each role only the actions and resources it needs.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Security - Bucket Policy - Hands On</span>
+            <small>3:16</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Use a narrow example</dt>
+              <dd>Give a test role read access to a sample prefix. Test a read inside that prefix and a read outside it.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Check effective access</dt>
+              <dd>A policy statement is one part of the decision. Check Block Public Access and any explicit denies when access differs from what you expect.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/">S3 overview</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html">Bucket namespaces</a> · <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html">CloudWatch billing alarms</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Versioning and replication</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Versioning</span>
+            <small>1:13</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Overwrites</dt>
+              <dd>In a versioned bucket, uploading to the same key creates a new version. Earlier versions remain available.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Deletes</dt>
+              <dd>A normal delete places a delete marker at the key. Deleting a specific version by ID permanently removes that version.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Versioning - Hands On</span>
+            <small>4:17</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Show versions</dt>
+              <dd>Upload two different files with the same key, then display the versions. Check which version a normal download returns.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Recover a deleted object</dt>
+              <dd>Delete the key, display its versions, and remove the current delete marker to reveal the previous version.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Replication</span>
+            <small>1:25</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Destination Region</dt>
+              <dd>Same-Region Replication copies to a bucket in the same AWS Region. Cross-Region Replication copies to a bucket in another Region.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>New and existing objects</dt>
+              <dd>Live replication handles new and updated objects that match the rule. Use S3 Batch Replication for objects already in the source bucket.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Replication - Notes</span>
+            <small>0:57</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Permissions and versioning</dt>
+              <dd>Enable versioning on both buckets. Give the S3 replication role the access it needs. Review key permissions for KMS-encrypted objects.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Replication status</dt>
+              <dd>Copying runs in the background. Check the source object's replication status before assuming the destination has the copy.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Replication - Hands On</span>
+            <small>6:29</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Set the rule scope</dt>
+              <dd>Select the source objects, destination bucket, and replication role. Use a test prefix to see which objects match.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Verify in both buckets</dt>
+              <dd>Upload a new object after enabling the rule. Compare the source status with the replica in the destination bucket.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>S3 Replication Time Control (RTC)</span>
+            <small>1:02</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Replication deadline</dt>
+              <dd>S3 RTC is for live replication with a predictable deadline. Its service agreement commits to replicating 99.9% of eligible objects within 15 minutes.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Track delays</dt>
+              <dd>Use replication metrics and late-replication events to identify objects that miss the threshold.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">S3 Versioning</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html">S3 Replication</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html">Replication Time Control</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Storage classes and lifecycle</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Storage Classes</span>
+            <small>6:12</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Access and cost</dt>
+              <dd>Compare access frequency, restore delay, availability across zones, and the total cost of storage and retrieval.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Archive retrieval</dt>
+              <dd>Glacier Instant Retrieval supports direct reads. Glacier Flexible Retrieval and Glacier Deep Archive require a restore first.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Changing access</dt>
+              <dd>S3 Intelligent-Tiering can move eligible objects between access tiers as usage changes.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Storage Classes - Hands On</span>
+            <small>3:37</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Check the object</dt>
+              <dd>Choose a storage class for a test upload. Open its details to verify the class. Different objects in one bucket can use different classes.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Compare small-file costs</dt>
+              <dd>For Standard-IA, account for the 128 KB minimum billable size and 30-day minimum billed duration in the class.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Express One Zone</span>
+            <small>1:50</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Latency</dt>
+              <dd>Express One Zone fits workloads that need fast access to S3 data near their compute.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Directory bucket</dt>
+              <dd>Express One Zone stores data in a directory bucket in one Availability Zone. Check that this placement fits the workload.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Lifecycle Rules</span>
+            <small>4:20</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Transition and expiration</dt>
+              <dd>A transition moves an object to a different storage class. Expiration removes objects or versions under the configured rule.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Current and older versions</dt>
+              <dd>Choose the action for the correct version type. In a versioned bucket, expiring the current version can create a delete marker. Older versions can still incur storage charges.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Eligibility and billing</dt>
+              <dd>A transition rule controls when objects qualify for a move. Once they enter the new class, its minimum billing rules apply.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Lifecycle Rules - Hands On</span>
+            <small>2:24</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Limit the scope</dt>
+              <dd>Use a test prefix or tag. Check the rule's filters, age, and whether it applies to current or older versions.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Unfinished uploads</dt>
+              <dd>Set an S3 Lifecycle rule to remove parts from uploads that are still unfinished after a set number of days.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">S3 storage classes</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html">Directory buckets</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html">Lifecycle transitions</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Events and performance</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Event Notifications</span>
+            <small>3:30</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Trigger a downstream task</dt>
+              <dd>Choose which changes to watch, such as object creation. Send events to a destination such as an SQS queue, Lambda function, SNS topic, or EventBridge.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Repeated events</dt>
+              <dd>S3 can send an event more than once. Design the consumer so that processing a repeat has the same effect as processing it once.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Event Notifications - Hands On</span>
+            <small>5:42</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Test the filter</dt>
+              <dd>Set a prefix or suffix filter and upload one matching object and one other object. Check that the expected notification arrives.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Avoid a loop</dt>
+              <dd>If a function writes output to the same bucket, use a different prefix so the output does not trigger the same function again.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Performance</span>
+            <small>4:53</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Multipart upload</dt>
+              <dd>Send parts in parallel for a large file. If a part fails, retry that part and then complete the upload.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Request throughput</dt>
+              <dd>When you need more request throughput, send requests in parallel and distribute reads or writes across prefixes.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Query performance</dt>
+              <dd>When Athena opens too many small files, combine them within each date partition. Keep the date layout so queries can skip other dates.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html">S3 Event Notifications</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html">Multipart upload</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html">S3 performance</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">Athena data layout</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Encryption and access points</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Encryption</span>
+            <small>8:05</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>In transit and at rest</dt>
+              <dd>Use HTTPS to protect data while it moves. Server-side encryption protects stored data.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>SSE-S3 and SSE-KMS</dt>
+              <dd>With SSE-S3, S3 manages the keys. With SSE-KMS, AWS KMS manages the keys and lets you control who can use them.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>About DSSE-KMS</span>
+            <small>0:19</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Two encryption layers</dt>
+              <dd>DSSE-KMS applies two independent layers of server-side encryption. Use it when the workload requires two layers.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Bucket Keys</dt>
+              <dd>S3 Bucket Keys can reduce KMS requests for SSE-KMS. DSSE-KMS does not support them.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Encryption - Hands On</span>
+            <small>4:54</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Check the resulting object</dt>
+              <dd>Upload a test object and check its encryption setting in the object details.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Check both permissions</dt>
+              <dd>For SSE-KMS, the caller needs permission for the S3 operation and the relevant use of the KMS key.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Default Encryption</span>
+            <small>1:20</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Bucket default</dt>
+              <dd>S3 encrypts new uploads by default with SSE-S3. Set a different default to apply SSE-KMS or DSSE-KMS to new uploads that use the bucket setting.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Existing objects</dt>
+              <dd>Changing the default leaves the encryption on existing objects as it was. Plan a separate copy or batch operation when they must use the new setting.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Access Points</span>
+            <small>3:34</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Named access endpoint</dt>
+              <dd>Give each application a named endpoint with permissions suited to its use of a shared bucket.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Access controls</dt>
+              <dd>The access point policy works with the bucket policy. You can also limit an access point to requests from a specific virtual private cloud (VPC).</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html">Default encryption</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html">SSE-KMS</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html">DSSE-KMS</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html">S3 Access Points</a></p>
+      </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 3</span>
+      <span class="study-day-title">S3 Tables, EBS, EFS, and AWS Backup</span>
+      <small>13 videos · 66 min</small>
+    </summary>
+    <div class="study-videos">
+      <p class="study-source">Original review notes based on the Udemy video titles.</p>
+      <section class="study-group">
+        <h2>S3 Tables and Storage Lens</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Tables: Introduction and the Apache Iceberg Table Format</span>
+            <small>4:56</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Iceberg and Parquet</dt>
+              <dd>Iceberg is a table format. Its metadata tells the query engine which files belong to the table. Parquet describes how data is stored inside an individual file.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Snapshots</dt>
+              <dd>Each snapshot records a version of the table. A query can keep reading one consistent version while another job commits changes. Time travel uses a snapshot that the table still retains.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Schema evolution</dt>
+              <dd>Iceberg can add or rename a column without rewriting the existing data files. Check that the query engine supports the change.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Tables: Table Buckets and Intelligent Tiering</span>
+            <small>5:25</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Table buckets</dt>
+              <dd>A table bucket holds managed Iceberg tables. A namespace groups related tables inside the bucket.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Automatic maintenance</dt>
+              <dd>Compaction combines small files. Snapshot expiration and cleanup remove old table state and files that the table no longer needs, according to its settings.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Intelligent-Tiering</dt>
+              <dd>Use this option when table access changes or is hard to predict. It adjusts storage tiers based on use. Automatic table maintenance continues across tiers.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Tables: Replicas and Security</span>
+            <small>3:13</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Read-only replicas</dt>
+              <dd>S3 Tables can replicate an Iceberg table to a different table bucket, including across Regions or accounts. Query the replica for local reads. Write changes to the source.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Permissions and encryption</dt>
+              <dd>Check access to the table, the permissions of the replication role, and any KMS key permissions. A replica can use a key in its destination Region.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 Tables - Hands On</span>
+            <small>6:51</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Locate the table</dt>
+              <dd>Review the table bucket, namespace, and table name. Check the AWS Region and the catalog connection before testing a query.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Run a small query</dt>
+              <dd>Inspect the table schema, then read a few rows. If the table is missing, check the catalog integration and your access to it.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon S3 - Storage Lens</span>
+            <small>5:38</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Usage and trends</dt>
+              <dd>Use the dashboard to track storage volume, object counts, and changes over time. Drill down to identify the buckets contributing most to growth.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Find an action</dt>
+              <dd>Check a bucket with high storage growth for old versions or missing lifecycle rules. Use the dashboard metrics to decide where to look first.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">References · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html">S3 Tables</a> · <a href="https://iceberg.apache.org/docs/latest/evolution/">Iceberg schema evolution</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">Table maintenance</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html">Intelligent-Tiering for tables</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.html">Table replication</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html">Replication permissions</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html">Storage Lens</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Block and file storage</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EBS</span>
+            <small>4:47</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Block storage</dt>
+              <dd>An EBS volume is a disk you attach to an EC2 instance in the same Availability Zone.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Volume choice</dt>
+              <dd>Check the required storage size, I/O operations per second (IOPS), and throughput. Many small reads and a stream of large reads can need different volume settings.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Snapshots</dt>
+              <dd>A snapshot records a point-in-time copy of the volume. You can use it to create a new volume.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EBS - Hands On</span>
+            <small>5:34</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Attach and mount</dt>
+              <dd>Create the volume in the instance's Availability Zone. After attaching it, identify the device in the operating system. Mount its file system to access files.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Check for existing data</dt>
+              <dd>Create a file system only on a new, empty volume. A volume restored from a snapshot can already contain a file system.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EBS Elastic Volumes</span>
+            <small>1:48</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Modify a volume</dt>
+              <dd>On supported volumes, adjust size, volume type, or performance without detaching the volume. Check which IOPS and throughput settings the selected type supports.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Use the new capacity</dt>
+              <dd>After growing the volume, extend the partition if needed and then extend the file system. Check the capacity the operating system reports.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EFS</span>
+            <small>5:18</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Shared file storage</dt>
+              <dd>Multiple clients can mount the same file system with NFS and read or write shared files. EFS storage grows and shrinks as files change.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Regional or One Zone</dt>
+              <dd>Regional EFS stores data across Availability Zones in a Region. One Zone stores it in one Availability Zone.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Throughput</dt>
+              <dd>Throughput is how much data the file system can move per second. Choose a throughput mode for the workload's demand.</dd>
+            </div>
+          </dl>
+          <table class="study-keywords">
+            <caption>DEA-C01 exam keywords</caption>
+            <thead>
+              <tr><th scope="col">Keywords</th><th scope="col">Answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Burst credits. Baseline throughput is proportional to the amount of data in EFS Standard storage.</td><td><strong>Bursting</strong></td></tr>
+              <tr><td>Set throughput independently of storage size. Predictable, sustained demand.</td><td><strong>Provisioned</strong></td></tr>
+              <tr><td>Unpredictable workloads. Throughput scales automatically. Throughput charges are based on data and metadata read or written.</td><td><strong>Elastic</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/efs/latest/ug/performance.html#throughput-modes">AWS docs for EFS throughput modes</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EFS - Hands On</span>
+            <small>13:05</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Connect to a mount target</dt>
+              <dd>For an EC2 mount over NFS, verify that the client can reach the mount target on TCP port 2049. Limit the mount target's security group to the intended clients.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Verify shared access</dt>
+              <dd>Mount the file system on two test clients. Write a file from one client and read it from the other.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>Amazon EFS vs. Amazon EBS</span>
+            <small>2:11</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Choose EFS for shared files</dt>
+              <dd>Use EFS when several Linux clients need a shared directory, including across Availability Zones with Regional EFS.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Choose EBS for a disk</dt>
+              <dd>Use EBS when an EC2 instance needs block storage, such as a boot volume or an application disk in its Availability Zone.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html">EBS volumes</a> · <a href="https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html">EBS Elastic Volumes</a> · <a href="https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html">EFS file systems</a> · <a href="https://docs.aws.amazon.com/efs/latest/ug/network-access.html">EFS mount target networking</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Backup and recovery</h2>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>AWS Backup</span>
+            <small>3:10</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Backup plan</dt>
+              <dd>A plan defines when backups run and how long they are kept. Assign supported resources to the plan.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Vault and recovery point</dt>
+              <dd>A vault holds backups. A recovery point is the backup you select when you restore data to a specific point in time.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">
+            <span>AWS Backup - Hands On</span>
+            <small>4:25</small>
+          </summary>
+          <dl class="study-concepts">
+            <div class="study-concept">
+              <dt>Verify the backup</dt>
+              <dd>Assign a test resource to the plan or start an on-demand backup. Check that the job succeeds and that the recovery point appears in the vault.</dd>
+            </div>
+            <div class="study-concept">
+              <dt>Test a restore</dt>
+              <dd>Select the recovery point, restore to a test resource, then check that the data can be read. AWS Backup can also run scheduled restore tests for supported resource types.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="study-source study-references">AWS docs · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html">AWS Backup plans</a> · <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup restore testing</a></p>
+      </section>
+    </div>
+  </details>
+</template>
+
 </body>
 </html>

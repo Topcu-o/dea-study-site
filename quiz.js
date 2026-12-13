@@ -58,22 +58,13 @@ function save() {
   }
 }
 
-function madridDate() {
-  const parts = new Intl.DateTimeFormat("en", {
-    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
-  }).formatToParts(new Date());
-  const get = type => parts.find(part => part.type === type).value;
-  return `${get("year")}-${get("month")}-${get("day")}`;
-}
-
 async function fetchJSON(url, options) {
   const response = await fetch(url, options);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
 
-function dashboard() {
-  const today = madridDate();
+function examList() {
   const groups = new Map([
     ["morning", "Morning review"], ["new", "New material"], ["evening", "Evening review"],
     ["previous", "Previous exams"], ["practice", "Practice exams"],
@@ -86,12 +77,13 @@ function dashboard() {
   const latest = new Map();
   for (const entry of entries) latest.set(entry.exam_id, Math.max(entry.version, latest.get(entry.exam_id) ?? 0));
   for (const entry of [...entries].reverse()) {
-    const future = entry.scheduled_date > today;
     const local = exam?.exam_id === entry.exam_id && exam.version === entry.version ? state : saved(entry);
-    const status = future ? "Future" : local?.result ? "Completed on this device" :
-      local ? "In progress on this device" : "Available";
-    const previous = entry.scheduled_date < today || entry.version !== latest.get(entry.exam_id);
-    const group = entry.type === "practice" ? "practice" : previous ? "previous" :
+    const submitted = Boolean(local?.result);
+    const imported = entry.completed === true;
+    const superseded = entry.version !== latest.get(entry.exam_id);
+    const status = submitted ? "Completed on this device" : imported ? "Result imported" :
+      superseded ? "Older version" : local ? "In progress on this device" : "Available";
+    const group = submitted || imported || superseded ? "previous" :
       entry.type === "cumulative" ? "morning" : entry.type;
     const card = el("article", undefined, "card");
     card.append(
@@ -101,19 +93,78 @@ function dashboard() {
     );
     const actions = el("div", undefined, "actions");
     actions.append(el("small", status));
-    if (!future) {
-      const label = local?.result ? "View results" : local ? "Resume" : "Start";
+    if (submitted || (!imported && (!superseded || local))) {
+      const label = submitted ? "View results" : local ? "Resume" : "Start";
       actions.append(button(label, () => openExam(entry), true));
     }
     card.append(actions);
     sections.get(group).append(card);
   }
   const visible = [...sections.values()].filter(section => section.children.length > 1);
-  setView(
-    el("h1", "Practice exams"),
+  return [
     el("p", "Progress is saved in this browser.", "muted"),
     ...(visible.length ? visible : [el("p", "No exams have been published yet.")]),
-  );
+  ];
+}
+
+function dashboard(examListFailed = false) {
+  const examContent = examListFailed
+    ? [el("p", "Could not load the exam list. Refresh and try again.", "error")]
+    : examList();
+  const notes = document.querySelector("#study-notes");
+  if (!notes) {
+    setView(el("h1", "Practice exams"), ...examContent);
+    return;
+  }
+
+  const tabList = el("div", undefined, "dashboard-tabs");
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Study dashboard");
+  const panels = [];
+  const tabs = [
+    ["practice-exams", "Practice exams", examContent],
+    ["notes", "Study notes", [notes.content.cloneNode(true)]],
+  ].map(([id, label, content], index) => {
+    const tab = button(label, () => selectTab(index));
+    tab.id = `${id}-tab`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", `${id}-panel`);
+    const panel = el("section");
+    panel.id = `${id}-panel`;
+    panel.tabIndex = 0;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.append(...content);
+    panels.push(panel);
+    return tab;
+  });
+
+  function selectTab(selected) {
+    tabs.forEach((tab, index) => {
+      const active = selected === index;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(active));
+      panels[index].hidden = !active;
+    });
+  }
+
+  tabList.addEventListener("keydown", event => {
+    const current = tabs.indexOf(event.target);
+    if (current === -1) return;
+    const next = {
+      ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+      ArrowRight: (current + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectTab(next);
+    tabs[next].focus();
+  });
+  tabList.append(...tabs);
+  selectTab(0);
+  setView(el("h1", "Study dashboard"), tabList, ...panels);
 }
 
 function blankAnswer() {
@@ -401,5 +452,5 @@ fetchJSON("manifest.json", { cache: "no-cache" }).then(manifest => {
   entries = manifest.exams;
   dashboard();
 }).catch(() => {
-  setView(el("h1", "Practice exams"), el("p", "Could not load the exam list. Refresh and try again.", "error"));
+  dashboard(true);
 });

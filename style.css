@@ -58,6 +58,137 @@ button, .button {
   text-decoration: none;
 }
 .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.dashboard-tabs { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
+.dashboard-tabs [aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.study-day {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.study-day-heading, .study-video-heading {
+  display: grid;
+  align-items: center;
+  list-style: none;
+}
+.study-day-heading::-webkit-details-marker, .study-video-heading::-webkit-details-marker {
+  display: none;
+}
+.study-day-heading::after, .study-video-heading::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  justify-self: center;
+  color: var(--accent);
+}
+.study-day[open] > .study-day-heading::after,
+.study-video[open] > .study-video-heading::after {
+  transform: rotate(225deg);
+}
+.study-day-heading {
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
+  gap: .35rem .65rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: linear-gradient(115deg, var(--selected), var(--surface));
+  border-radius: inherit;
+}
+.study-day-heading > * { grid-column: 1; }
+.study-day-heading::after { grid-area: 1 / 2 / span 3; }
+.study-day[open] > .study-day-heading {
+  border-radius: 1rem 1rem 0 0;
+  border-bottom: 1px solid var(--border);
+}
+.study-day-number { color: var(--accent); font-size: .875rem; font-weight: 750; }
+.study-day-title {
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.study-videos { padding: .8rem clamp(.75rem, 3vw, 1.25rem) 1.25rem; }
+.study-source { color: var(--muted); font-size: .9rem; }
+.study-references { line-height: 1.65; }
+.study-group { margin-top: 1.35rem; }
+.study-group h2 { margin: 0 0 .55rem; font-size: 1.05rem; }
+.study-video {
+  margin: 0 0 .4rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+}
+.study-video-heading {
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  gap: .55rem;
+  min-height: 3rem;
+  padding: .65rem .75rem;
+  border-radius: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.study-video-heading small { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-video[open] > .study-video-heading {
+  background: var(--selected);
+  border-radius: .65rem .65rem 0 0;
+}
+.study-concepts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem;
+  padding: .7rem;
+  margin: 0;
+}
+.study-concept {
+  background: var(--bg);
+  border-radius: .45rem;
+  padding: .65rem .75rem;
+  overflow-wrap: anywhere;
+}
+.study-concept dt { color: var(--accent); font-weight: 750; }
+.study-concept dd { margin: .25rem 0 0; font-size: .95rem; }
+.study-example {
+  margin: 0 .7rem .7rem;
+  padding: .65rem .75rem;
+  border-inline-start: .2rem solid var(--accent);
+  background: var(--selected);
+  border-radius: .35rem;
+}
+.study-example figcaption { font-weight: 750; }
+.study-example dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .45rem;
+  margin: .35rem 0 0;
+  font-size: .9rem;
+}
+.study-example dt { color: var(--muted); font-weight: 650; }
+.study-example dd { margin: 0; }
+.study-keywords {
+  width: calc(100% - 1.4rem);
+  margin: 0 .7rem;
+  background: var(--bg);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.study-keywords caption {
+  padding: .6rem .7rem;
+  border-radius: .45rem .45rem 0 0;
+  background: var(--selected);
+  color: var(--accent);
+  font-weight: 750;
+  text-align: start;
+}
+.study-keywords th, .study-keywords td { padding: .5rem .65rem; vertical-align: top; }
+.study-keywords th { color: var(--muted); }
+.study-keywords-source { margin: .45rem .7rem .75rem; }
+@media (hover: hover) {
+  .study-video-heading:hover { background: var(--selected); }
+}
 button:disabled { opacity: .55; cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 progress { width: 100%; accent-color: var(--accent); }
