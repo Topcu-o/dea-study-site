@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "exam_id": "morning-2026-12-14",
+  "version": 1,
+  "created_date": "2026-12-13",
+  "scheduled_date": "2026-12-14",
+  "type": "morning",
+  "title": "Morning review · Fundamentals and storage",
+  "topics": [
+    "Data engineering fundamentals",
+    "Amazon S3",
+    "Amazon EFS",
+    "AWS Backup"
+  ],
+  "duration_minutes": 15,
+  "questions": [
+    {
+      "id": "morning-2026-12-14-normalization-order",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "ELT vs ETL",
+      "difficulty": "medium",
+      "text": "A delivery company loads raw GPS events into its reporting warehouse. A SQL job later standardizes timestamps and writes a reporting table in the same warehouse. How should the company classify this pipeline relative to the warehouse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ETL, because the SQL job changes the timestamps.",
+          "explanation": "The presence of transformation cannot establish the order. The warehouse already has the raw data."
+        },
+        {
+          "id": "b",
+          "text": "ETL, because the prepared data goes into a separate table.",
+          "explanation": "Both tables are in the destination warehouse. Raw data reaches it before transformation."
+        },
+        {
+          "id": "c",
+          "text": "ELT, because the raw events reach the warehouse before the SQL job changes them.",
+          "explanation": "The pipeline extracts, loads, and then transforms."
+        },
+        {
+          "id": "d",
+          "text": "A load-only pipeline, because the raw events are kept.",
+          "explanation": "The SQL job still transforms the events into a separate reporting table."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "The warehouse receives the raw data first and transforms it later. That order is ELT.",
+      "docs": [
+        "https://aws.amazon.com/compare/the-difference-between-etl-and-elt/"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-shipment-fact",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Star schema",
+      "difficulty": "medium",
+      "text": "A warehouse team is designing the shipment fact table. Each fact row represents one shipment. The report groups shipments by carrier and destination city. Which two fields should the team store as measures in the shipment fact table? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carrier name.",
+          "explanation": "The report uses this to group shipments by carrier."
+        },
+        {
+          "id": "b",
+          "text": "Shipping charge for the shipment.",
+          "explanation": "The charge is a quantity recorded for each shipment."
+        },
+        {
+          "id": "c",
+          "text": "Destination city name.",
+          "explanation": "The report uses the city to group shipments."
+        },
+        {
+          "id": "d",
+          "text": "Weight of the shipment.",
+          "explanation": "The weight is a quantity recorded for each shipment."
+        },
+        {
+          "id": "e",
+          "text": "Warehouse identifier.",
+          "explanation": "The identifier links to a location. Adding identifiers has no meaning in the report."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "d"
+      ],
+      "explanation": "The table has one row per shipment. The charge and weight are quantities at that level. Carrier and city describe how the report groups the rows.",
+      "docs": []
+    },
+    {
+      "id": "morning-2026-12-14-table-metadata",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Lakehouse architecture",
+      "difficulty": "medium",
+      "text": "A team has Parquet files in a data lake. It now needs SQL users to read the same committed table version while files change. What should the team add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A table format that tracks which files belong to each committed version.",
+          "explanation": "Table metadata identifies the files in the chosen version."
+        },
+        {
+          "id": "b",
+          "text": "A different compression codec for each Parquet file.",
+          "explanation": "Compression changes file size. It has no record of table versions."
+        },
+        {
+          "id": "c",
+          "text": "A naming rule for each date prefix.",
+          "explanation": "A prefix helps organize keys. It has no record of which changes committed together."
+        },
+        {
+          "id": "d",
+          "text": "A regional copy of every individual file.",
+          "explanation": "Copying the files leaves the table version problem unsolved."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A table format tracks the files belonging to a committed table version. Parquet describes the data inside the files.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-independent-minimums",
+      "topic": "Amazon S3",
+      "subtopic": "Standard-IA billing",
+      "difficulty": "medium",
+      "text": "An S3 Standard-IA bucket holds two backup objects. Object X is smaller than the minimum billable size and stays longer than the minimum billed duration. Object Y is above the minimum billable size and is deleted before the minimum billed duration ends. Which billing rule adds a charge for each object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "X incurs only the duration charge. Y incurs only the size floor.",
+          "explanation": "X is below the size minimum, and Y is deleted early."
+        },
+        {
+          "id": "b",
+          "text": "Both incur both charges.",
+          "explanation": "Each object meets one of the two minimums."
+        },
+        {
+          "id": "c",
+          "text": "Neither incurs either charge.",
+          "explanation": "Each object falls below one of the two minimums."
+        },
+        {
+          "id": "d",
+          "text": "X incurs only the size floor. Y incurs only the duration charge.",
+          "explanation": "X is billed at the minimum size. Y incurs the rest of the minimum duration."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "The size floor and billed duration apply independently. X incurs the size floor. Y incurs the remaining minimum-duration charge.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-date-partition-predicate",
+      "topic": "Amazon S3",
+      "subtopic": "Athena file layout and partition pruning",
+      "difficulty": "medium",
+      "text": "An Athena table stores Parquet files in daily partitions. The table exposes a partition column named event_date. A report needs a few columns for one day. Which two changes help Athena skip data it does not need? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Filter on event_date for the requested day.",
+          "explanation": "Athena can use the partition column to skip other date partitions."
+        },
+        {
+          "id": "b",
+          "text": "Sort the final result by event timestamp.",
+          "explanation": "Sorting happens after reading the data."
+        },
+        {
+          "id": "c",
+          "text": "Select only the needed columns.",
+          "explanation": "Athena can skip unused columns in the Parquet files."
+        },
+        {
+          "id": "d",
+          "text": "Enable S3 Transfer Acceleration on the bucket.",
+          "explanation": "Transfer Acceleration does not change the partitions or columns the query reads."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Filter on the partition column so Athena can skip other dates. Select only the columns the report needs so Athena can skip other Parquet columns.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-steady-throughput",
+      "topic": "Amazon EFS",
+      "subtopic": "EFS throughput modes",
+      "difficulty": "medium",
+      "text": "A small EFS file system serves a steady stream of work every hour. The team knows the throughput it needs in advance and wants to set that level independently of the storage size. Which mode fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bursting throughput.",
+          "explanation": "The baseline depends on the amount of data stored in EFS Standard."
+        },
+        {
+          "id": "b",
+          "text": "Provisioned throughput.",
+          "explanation": "The team sets a known level independently of storage size."
+        },
+        {
+          "id": "c",
+          "text": "Elastic throughput.",
+          "explanation": "EFS adjusts this mode automatically in response to activity."
+        },
+        {
+          "id": "d",
+          "text": "General Purpose performance mode.",
+          "explanation": "This performance mode is separate from the throughput setting."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Provisioned throughput lets the team specify a level for sustained, predictable demand.",
+      "docs": [
+        "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-rename-column",
+      "topic": "Amazon S3",
+      "subtopic": "Iceberg schema evolution",
+      "difficulty": "medium",
+      "text": "An Iceberg table has years of Parquet data. The team must rename one column across the table and wants to keep all existing files in place. The query engine supports Iceberg schema changes. Which approach should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite all historical files with the new name.",
+          "explanation": "Rewriting changes the existing files, which the team wants to keep."
+        },
+        {
+          "id": "b",
+          "text": "Move the files into a prefix with the new column name.",
+          "explanation": "An S3 prefix names object keys. It has no effect on a column definition."
+        },
+        {
+          "id": "c",
+          "text": "Add a new unrelated column and leave the old values in the old column.",
+          "explanation": "The new column has a different identity. It does not rename the field or carry its old values."
+        },
+        {
+          "id": "d",
+          "text": "Rename the column in the Iceberg table schema.",
+          "explanation": "Iceberg keeps the field identity while changing the name in table metadata."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Use an Iceberg schema change. Iceberg uses a stable field identifier to associate the renamed field with data in existing files.",
+      "docs": [
+        "https://iceberg.apache.org/docs/latest/evolution/"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-backup-retention",
+      "topic": "AWS Backup",
+      "subtopic": "AWS Backup plans",
+      "difficulty": "medium",
+      "text": "A backup plan already covers all required EBS volumes and runs at the correct time every day. The team must now keep future backups for a different number of days. Which setting should the team change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resource assignment.",
+          "explanation": "This controls which volumes the plan covers."
+        },
+        {
+          "id": "b",
+          "text": "Start time for the backup rule.",
+          "explanation": "This controls when the job can start."
+        },
+        {
+          "id": "c",
+          "text": "Retention in the backup rule.",
+          "explanation": "This controls how long the recovery points from the rule are kept."
+        },
+        {
+          "id": "d",
+          "text": "Frequency of restore testing.",
+          "explanation": "That controls how often recovery is tested."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Update the retention in the backup rule. The rule controls how long future recovery points created by it are kept.",
+      "docs": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-existing-objects",
+      "topic": "Amazon S3",
+      "subtopic": "S3 default encryption",
+      "difficulty": "medium",
+      "text": "A bucket contains old objects encrypted with SSE-S3. The team changes its default encryption to SSE-KMS. New uploads rely on the bucket default. An audit requires the old objects to use SSE-KMS as well. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the new default to encrypt all old objects.",
+          "explanation": "The new default does not change existing objects."
+        },
+        {
+          "id": "b",
+          "text": "Copy the old objects with SSE-KMS, using S3 Batch Operations if needed.",
+          "explanation": "A copy operation writes the objects using the chosen encryption."
+        },
+        {
+          "id": "c",
+          "text": "Add an S3 Lifecycle transition to a different storage class.",
+          "explanation": "A storage-class transition preserves the object’s existing encryption."
+        },
+        {
+          "id": "d",
+          "text": "Replace the keys in the access policy.",
+          "explanation": "Permissions can change access, but cannot re-encrypt the stored object."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "The new default applies to new uploads that use it. Re-encrypt the existing objects with a copy operation.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-14-hot-region",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Data skew and stragglers",
+      "difficulty": "medium",
+      "text": "A job counts purchases by region. One region contains most of the records. The task for that region finishes much later than all other tasks. Which change spreads the counting work while preserving one final count per region?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split records for the busy region into temporary groups. Count each group, then add its counts for the region.",
+          "explanation": "The large group can be counted in parallel and recombined exactly."
+        },
+        {
+          "id": "b",
+          "text": "Add workers and keep assigning every record for one region to the same task.",
+          "explanation": "One task still receives all records for the busy region."
+        },
+        {
+          "id": "c",
+          "text": "Drop records from the busy region until each task has equal work.",
+          "explanation": "The final count would omit purchases."
+        },
+        {
+          "id": "d",
+          "text": "Keep only the highest temporary count for each region.",
+          "explanation": "The largest partial count omits records assigned to the other groups."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Split the hot region into temporary groups for the first count, then combine the partial counts for that region.",
+      "docs": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html"
+      ]
+    }
+  ]
+}

@@ -28,6 +28,39 @@
       "duration_minutes": 12,
       "question_count": 8,
       "url": "exams/review-2026-12-12-day-1-2.v1.json"
+    },
+    {
+      "exam_id": "day-3-storage-2026-12-13",
+      "version": 1,
+      "title": "Day 3 revision · Storage",
+      "scheduled_date": "2026-12-13",
+      "type": "evening",
+      "topics": [
+        "Amazon S3",
+        "Amazon EBS",
+        "Amazon EFS",
+        "AWS Backup",
+        "Storage architecture"
+      ],
+      "duration_minutes": 24,
+      "question_count": 15,
+      "url": "exams/day-3-storage-2026-12-13.v1.json"
+    },
+    {
+      "exam_id": "morning-2026-12-14",
+      "version": 1,
+      "title": "Morning review · Fundamentals and storage",
+      "scheduled_date": "2026-12-14",
+      "type": "morning",
+      "topics": [
+        "Data engineering fundamentals",
+        "Amazon S3",
+        "Amazon EFS",
+        "AWS Backup"
+      ],
+      "duration_minutes": 15,
+      "question_count": 10,
+      "url": "exams/morning-2026-12-14.v1.json"
     }
   ]
 }

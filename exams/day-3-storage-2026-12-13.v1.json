@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "exam_id": "day-3-storage-2026-12-13",
+  "version": 1,
+  "created_date": "2026-12-13",
+  "scheduled_date": "2026-12-13",
+  "type": "evening",
+  "title": "Day 3 revision · Storage",
+  "topics": [
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon EFS",
+    "AWS Backup",
+    "Storage architecture"
+  ],
+  "duration_minutes": 24,
+  "questions": [
+    {
+      "id": "day-3-storage-2026-12-13-consistent-read",
+      "topic": "Amazon S3",
+      "subtopic": "Iceberg snapshots",
+      "difficulty": "medium",
+      "text": "A monthly report runs several queries against one Iceberg table. An ingestion job will add rows during the report. Every query must see the same version of the table. Which approach meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run each query against the latest version.",
+          "explanation": "The latest version can change between queries."
+        },
+        {
+          "id": "b",
+          "text": "Choose a snapshot at the start and use it for all report queries.",
+          "explanation": "The snapshot identifies the table version to read throughout the report."
+        },
+        {
+          "id": "c",
+          "text": "Use the same column list for every query.",
+          "explanation": "The same columns can contain different rows after a new commit."
+        },
+        {
+          "id": "d",
+          "text": "Run compaction just before each query.",
+          "explanation": "Compaction rewrites data files. An ingestion job can still commit between queries."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Choose a retained snapshot and read that snapshot for the whole report.",
+      "docs": [
+        "https://iceberg.apache.org/docs/latest/spark-queries/"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-compact-tables",
+      "topic": "Amazon S3",
+      "subtopic": "S3 Tables maintenance",
+      "difficulty": "medium",
+      "text": "An S3 table receives frequent small writes. Queries now spend extra time opening thousands of files. The team wants to keep the rows and reduce the number of files. Which maintenance feature addresses the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snapshot expiration.",
+          "explanation": "This limits retained table history."
+        },
+        {
+          "id": "b",
+          "text": "Table replication.",
+          "explanation": "This copies the table to another destination."
+        },
+        {
+          "id": "c",
+          "text": "Intelligent-Tiering.",
+          "explanation": "This changes the storage tier based on access."
+        },
+        {
+          "id": "d",
+          "text": "Compaction.",
+          "explanation": "This combines data files so that queries have fewer files to open."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Compaction combines small data files into fewer, larger files.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-table-tiering",
+      "topic": "Amazon S3",
+      "subtopic": "S3 Tables Intelligent-Tiering",
+      "difficulty": "medium",
+      "text": "A company stores research data in S3 table buckets. Access to individual data files is hard to predict. The company wants S3 to move data between storage tiers as access changes. What should the company choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Intelligent-Tiering for the tables.",
+          "explanation": "S3 adjusts storage tiers based on use."
+        },
+        {
+          "id": "b",
+          "text": "A shorter snapshot retention period for every table.",
+          "explanation": "This removes older versions according to the retention settings."
+        },
+        {
+          "id": "c",
+          "text": "A replica in a second table bucket.",
+          "explanation": "A replica creates a separate copy and additional storage."
+        },
+        {
+          "id": "d",
+          "text": "A larger target file size for compaction.",
+          "explanation": "This changes the size and number of files."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Choose Intelligent-Tiering when the access pattern can change.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-read-replica",
+      "topic": "Amazon S3",
+      "subtopic": "S3 Tables replication",
+      "difficulty": "medium",
+      "text": "Analysts in another AWS Region need to query a copy of an S3 Iceberg table. All writes will continue in the source Region. The copy must use a KMS key in the destination Region. Which two actions meet the requirements? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send writes to the replica to keep it current.",
+          "explanation": "An S3 Tables replica is read-only while replication is active."
+        },
+        {
+          "id": "b",
+          "text": "Configure S3 Tables replication to a destination table bucket.",
+          "explanation": "The service keeps a read-only table replica at the destination."
+        },
+        {
+          "id": "c",
+          "text": "Configure destination encryption and grant the replication role access to the destination KMS key.",
+          "explanation": "The role needs permission to use the destination key for SSE-KMS."
+        },
+        {
+          "id": "d",
+          "text": "Run object replication on an unrelated general purpose bucket.",
+          "explanation": "The source table is in a table bucket, outside the scope of a rule on another bucket."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "c"
+      ],
+      "explanation": "Use S3 Tables replication for a read-only destination. Grant the replication role access to the destination KMS key.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-tables.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-table-discovery",
+      "topic": "Amazon S3",
+      "subtopic": "S3 Tables catalog integration",
+      "difficulty": "medium",
+      "text": "An engineer creates an Iceberg table in an S3 table bucket. The team wants AWS query engines to discover the tables in that bucket through the central catalog. Which step should the engineer take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy each table to a CSV file.",
+          "explanation": "A CSV copy is a separate dataset without the Iceberg table metadata."
+        },
+        {
+          "id": "b",
+          "text": "Set up S3 Storage Lens for the table bucket.",
+          "explanation": "Storage Lens reports metrics about tables and files."
+        },
+        {
+          "id": "c",
+          "text": "Integrate the table bucket with AWS Glue Data Catalog.",
+          "explanation": "The integration makes the tables available to supported AWS analytics services through the catalog."
+        },
+        {
+          "id": "d",
+          "text": "Turn on replication for each table.",
+          "explanation": "Replication creates copies in destination table buckets."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Integrate the table bucket with AWS Glue Data Catalog to make its tables available to supported AWS analytics services.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-storage-growth",
+      "topic": "Amazon S3",
+      "subtopic": "S3 Storage Lens",
+      "difficulty": "medium",
+      "text": "A company wants a daily view of S3 storage volume and object counts across its AWS accounts. It needs to find which buckets contribute most to storage growth. Which tool should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Storage Lens.",
+          "explanation": "It aggregates storage metrics and supports drilling down by bucket."
+        },
+        {
+          "id": "b",
+          "text": "S3 Event Notifications.",
+          "explanation": "This sends individual messages for configured events."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Replication rule.",
+          "explanation": "Replication copies matching data to a destination."
+        },
+        {
+          "id": "d",
+          "text": "An S3 Lifecycle rule.",
+          "explanation": "Lifecycle rules apply actions such as expiration or transition to matching objects."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Use Storage Lens for storage trends and bucket-level metrics.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-attach-volume",
+      "topic": "Amazon EBS",
+      "subtopic": "EBS Availability Zone",
+      "difficulty": "medium",
+      "text": "An EC2 instance needs a new data disk. An empty EBS volume already exists in another Availability Zone in the same Region. Which action lets the engineer attach a disk to the instance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach the existing volume by its volume ID.",
+          "explanation": "The existing volume is in a different Availability Zone."
+        },
+        {
+          "id": "b",
+          "text": "Change the existing volume to a faster type, then attach it.",
+          "explanation": "Changing the volume type keeps its location."
+        },
+        {
+          "id": "c",
+          "text": "Give the instance role access to the existing volume, then attach it.",
+          "explanation": "Permissions cannot change the zone of the volume."
+        },
+        {
+          "id": "d",
+          "text": "Create the data volume in the instance's Availability Zone and attach it.",
+          "explanation": "The new volume and instance are in the same Availability Zone."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "An EBS volume attaches to an instance in the same Availability Zone.",
+      "docs": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-grow-filesystem",
+      "topic": "Amazon EBS",
+      "subtopic": "EBS Elastic Volumes",
+      "difficulty": "medium",
+      "text": "An engineer increases an attached Linux EBS volume from 100 GiB to 200 GiB. Linux sees the larger disk. The partition and its mounted file system still report 100 GiB. Which two actions make the extra space usable? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Extend the partition to use the extra disk space.",
+          "explanation": "The file system sits on that partition and needs the partition to be larger."
+        },
+        {
+          "id": "b",
+          "text": "Increase the volume’s provisioned IOPS.",
+          "explanation": "IOPS affects the rate of operations rather than storage capacity."
+        },
+        {
+          "id": "c",
+          "text": "Extend the file system to use the larger partition.",
+          "explanation": "The operating system can then allocate files in the new space."
+        },
+        {
+          "id": "d",
+          "text": "Create another EBS snapshot.",
+          "explanation": "A snapshot records a backup and leaves the partition and file system sizes as they were."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "explanation": "After growing the EBS volume, grow the partition and then the file system.",
+      "docs": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-burst-credits",
+      "topic": "Amazon EFS",
+      "subtopic": "EFS throughput modes",
+      "difficulty": "medium",
+      "text": "An EFS file system earns credits during idle periods and spends them when traffic exceeds its baseline. The baseline rises as the amount of data in EFS Standard storage grows. Which throughput mode is in use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic throughput.",
+          "explanation": "Elastic throughput adjusts to demand and uses metered reads and writes."
+        },
+        {
+          "id": "b",
+          "text": "Provisioned throughput.",
+          "explanation": "The team specifies a throughput level independently of file system size."
+        },
+        {
+          "id": "c",
+          "text": "Bursting throughput.",
+          "explanation": "Bursting uses a storage-based baseline and credits for traffic above that baseline."
+        },
+        {
+          "id": "d",
+          "text": "General Purpose performance mode.",
+          "explanation": "General Purpose is a performance mode. EFS configures throughput separately."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Bursting throughput uses a storage-based baseline and earns credits when usage is below it.",
+      "docs": [
+        "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-unpredictable-traffic",
+      "topic": "Amazon EFS",
+      "subtopic": "EFS throughput modes",
+      "difficulty": "medium",
+      "text": "A research team shares files through EFS. Traffic is quiet most of the month, then spikes at times the team cannot predict. The team wants throughput to adjust automatically and throughput charges to follow the data it reads and writes. Which mode fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Provisioned throughput.",
+          "explanation": "The team sets a throughput level in advance."
+        },
+        {
+          "id": "b",
+          "text": "Elastic throughput.",
+          "explanation": "EFS adjusts to traffic and meters the data and metadata that clients read or write."
+        },
+        {
+          "id": "c",
+          "text": "Bursting throughput.",
+          "explanation": "The storage-based baseline and available credits determine throughput."
+        },
+        {
+          "id": "d",
+          "text": "Max I/O performance mode.",
+          "explanation": "Max I/O is a performance mode. EFS configures throughput separately."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Elastic throughput adjusts to unpredictable demand and meters read and write activity.",
+      "docs": [
+        "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-plan-and-assignment",
+      "topic": "AWS Backup",
+      "subtopic": "AWS Backup plans",
+      "difficulty": "medium",
+      "text": "A team has an AWS Backup vault. It must back up a set of EBS volumes every day and keep the backups for 14 days. Which two steps implement this policy? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a backup plan with a daily rule and 14-day retention.",
+          "explanation": "The backup rule sets the frequency and retention."
+        },
+        {
+          "id": "b",
+          "text": "Create a restore testing plan with a 14-day schedule.",
+          "explanation": "A restore testing plan uses existing backups for tests."
+        },
+        {
+          "id": "c",
+          "text": "Create a vault for the recovery points.",
+          "explanation": "A vault holds recovery points. A backup plan sets the schedule."
+        },
+        {
+          "id": "d",
+          "text": "Assign the EBS volumes to the backup plan.",
+          "explanation": "Resource assignment tells AWS Backup which volumes the plan covers."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Set the schedule and retention in a backup plan, then assign the volumes to it.",
+      "docs": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/about-backup-plans.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-restore-evidence",
+      "topic": "AWS Backup",
+      "subtopic": "AWS Backup restore testing",
+      "difficulty": "medium",
+      "text": "The backup jobs for a file system succeed every night. An auditor asks for evidence that the team can recover files from a backup. Which action gives the strongest evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count the recovery points in the vault.",
+          "explanation": "The count shows that backups exist."
+        },
+        {
+          "id": "b",
+          "text": "Increase the retention period.",
+          "explanation": "Longer retention keeps backups available for more time."
+        },
+        {
+          "id": "c",
+          "text": "Restore a recovery point to a test resource and verify that the recovered files can be read.",
+          "explanation": "This checks recovery and the usability of the recovered files."
+        },
+        {
+          "id": "d",
+          "text": "Start another backup and wait for it to finish.",
+          "explanation": "A new backup provides evidence of backup completion."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "A test restore lets the team check that the recovered data is usable.",
+      "docs": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-shared-directory",
+      "topic": "Storage architecture",
+      "subtopic": "EFS vs EBS",
+      "difficulty": "medium",
+      "text": "Linux EC2 workers in two Availability Zones need to mount the same directory. Files written by one worker must be visible to the other workers through the same file system. Which design fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each worker an EBS volume restored from the same snapshot.",
+          "explanation": "Each volume has a separate file system. Later writes stay on that volume."
+        },
+        {
+          "id": "b",
+          "text": "Mount a Regional EFS file system from the workers.",
+          "explanation": "Regional EFS provides shared file access through NFS."
+        },
+        {
+          "id": "c",
+          "text": "Attach a single EBS volume across the two zones.",
+          "explanation": "EBS volume attachment is limited to one Availability Zone."
+        },
+        {
+          "id": "d",
+          "text": "Store files as objects and read them only through the S3 API.",
+          "explanation": "The application requires a shared mounted file system."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Regional EFS provides shared NFS access across Availability Zones.",
+      "docs": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-recover-disk",
+      "topic": "Storage architecture",
+      "subtopic": "EBS snapshot recovery",
+      "difficulty": "medium",
+      "text": "A database ran on one EC2 instance and stored its data on an EBS volume. The team needs to recover from yesterday’s snapshot into a replacement instance in another Availability Zone in the same Region. Which storage action should it take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create an EBS volume from the snapshot in the replacement instance’s zone and attach it.",
+          "explanation": "The new volume has the restored blocks and can attach in that zone."
+        },
+        {
+          "id": "b",
+          "text": "Attach the old EBS volume in the first zone to the replacement instance.",
+          "explanation": "An instance cannot attach an EBS volume in a different zone."
+        },
+        {
+          "id": "c",
+          "text": "Mount an empty Regional EFS file system.",
+          "explanation": "An empty file system contains none of the restored database blocks."
+        },
+        {
+          "id": "d",
+          "text": "Attach the snapshot directly as an EC2 volume.",
+          "explanation": "An EBS volume created from the snapshot is needed for attachment."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Restore the snapshot as a volume in the Availability Zone of the replacement instance.",
+      "docs": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-ebs.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html"
+      ]
+    },
+    {
+      "id": "day-3-storage-2026-12-13-choose-managed-tables",
+      "topic": "Storage architecture",
+      "subtopic": "Managed Iceberg architecture",
+      "difficulty": "medium",
+      "text": "A team needs to query tables in S3. It needs table versions and wants AWS to run table maintenance such as compaction and snapshot cleanup. Which design meets both goals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a general purpose bucket of CSV files and run each query directly against the files.",
+          "explanation": "CSV files alone provide no table version history or managed table maintenance."
+        },
+        {
+          "id": "b",
+          "text": "Use an EBS volume with a directory of Parquet files.",
+          "explanation": "Block storage can hold the files. It supplies neither table versions nor table maintenance."
+        },
+        {
+          "id": "c",
+          "text": "Use a general purpose bucket of Parquet files and set an object expiration rule.",
+          "explanation": "An object expiration rule deletes objects by policy. It does not manage table snapshots."
+        },
+        {
+          "id": "d",
+          "text": "Use managed Iceberg tables in an S3 table bucket and query them with a supported engine.",
+          "explanation": "S3 Tables provides Iceberg table versions and automatic maintenance."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "S3 Tables supplies Iceberg table versions and runs automatic table maintenance.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html"
+      ]
+    }
+  ]
+}
