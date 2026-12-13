@@ -1567,7 +1567,7 @@
 
           <section class="card">
             <h3>4. See how the index can throttle table writes</h3>
-            <p>Your application writes to the base table. DynamoDB then maintains the index entries. If the GSI cannot process its share of the updates, DynamoDB can slow incoming writes to the base table. AWS calls this <strong>GSI back pressure</strong>.</p>
+            <p>Your application writes to the base table. DynamoDB then updates the GSI. In provisioned mode, each GSI has its own read and write capacity. If a GSI cannot keep up with updates, DynamoDB can throttle writes to the base table even when the table has spare write capacity. AWS calls this <strong>GSI back pressure</strong>.</p>
             <figure class="dd-figure">
               <figcaption>Example with provisioned capacity</figcaption>
               <ol class="dd-math">
@@ -1586,8 +1586,8 @@
                 <dd><code>IndexWriteKeyRangeThroughputExceeded</code> points to an overloaded index partition. Many different users can write game 118 at once, so a healthy spread of user IDs on the table can still produce a hot game ID on the index. Review the index key design. This can happen in either capacity mode.</dd>
               </div>
               <div class="study-concept">
-                <dt>LSI updates use the table's capacity</dt>
-                <dd>Table writes and LSI updates draw from the same write capacity. LSI work still adds to the table's load.</dd>
+                <dt>LSI reads and updates use the table's capacity</dt>
+                <dd>Reads from an LSI use the base table's read capacity units (RCUs). Writes that update the LSI also use the base table's write capacity units (WCUs).</dd>
               </div>
             </dl>
           </section>
