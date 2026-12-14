@@ -1397,13 +1397,25 @@
           <p class="study-source study-keywords-source"><a href="https://redis.io/docs/latest/develop/data-types/">Redis data types</a> · <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/related-services-choose-between-memorydb-and-redis.html">ElastiCache and MemoryDB</a></p>
         </details>
         <details class="study-video">
-          <summary class="study-video-heading">DocumentDB, Neptune, and Timestream</summary>
+          <summary class="study-video-heading">DocumentDB and Timestream</summary>
           <dl class="study-concepts">
             <div class="study-concept"><dt>DocumentDB</dt><dd>Run MongoDB-compatible queries on JSON-like documents, such as finding products by a field inside their specifications.</dd></div>
-            <div class="study-concept"><dt>Neptune</dt><dd>Follow relationships in a graph, such as finding accounts connected through shared devices.</dd></div>
             <div class="study-concept"><dt>Timestream</dt><dd>Query time-series data, such as the average temperature in five-minute windows.</dd></div>
           </dl>
-          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html">DocumentDB</a> · <a href="https://docs.aws.amazon.com/neptune/latest/userguide/">Neptune</a> · <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html">Timestream</a></p>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html">DocumentDB</a> · <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html">Timestream</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-4-neptune">Amazon Neptune and graph databases</summary>
+          <figure class="study-example">
+            <figcaption>Find accounts that used the same device</figcaption>
+            <p><strong>Account A</strong> → used → <strong>Device 17</strong> ← used ← <strong>Account B</strong></p>
+          </figure>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Nodes and edges</dt><dd>Nodes are things, such as accounts or devices. Edges are links, such as “used.” Neptune is a managed graph database made to follow those links.</dd></div>
+            <div class="study-concept"><dt>When to use it</dt><dd>Find linked accounts for fraud detection, friends of friends in a social network, product recommendations, or connections between facts in a knowledge graph.</dd></div>
+            <div class="study-concept"><dt>Availability</dt><dd>Neptune Database replicates shared storage across three Availability Zones. A cluster has one writer and can have up to 15 read replicas that can also take over during a failure.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/neptune/latest/userguide/">Neptune overview</a> · <a href="https://docs.aws.amazon.com/neptune/latest/userguide/feature-overview-storage.html">Neptune storage</a> · <a href="https://docs.aws.amazon.com/neptune/latest/userguide/feature-overview-db-clusters.html">Neptune clusters</a></p>
         </details>
       </section>
     </div>
