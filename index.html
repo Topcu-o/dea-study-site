@@ -1403,10 +1403,17 @@
         </div>
       </details>
       <details class="study-video">
+        <summary class="study-video-heading">Which Aurora endpoint should the app use?</summary>
+        <div class="study-videos">
+          <p>Use the <strong>writer endpoint</strong> for writes. Its hostname stays the same after failover and points new connections to the new writer. Use the <strong>reader endpoint</strong> for reports. It spreads new connections across available replicas. All queries on one connection run on the same instance. With zero replicas, the reader endpoint connects to the writer.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html">Writer endpoint</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html">Reader endpoint</a></p>
+        </div>
+      </details>
+      <details class="study-video">
         <summary class="study-video-heading">Does Aurora automatically add 15 readers?</summary>
         <div class="study-videos">
-          <p>15 is the maximum. Aurora grows storage as data grows. Add readers yourself or configure Aurora Auto Scaling. Readers add read capacity. Replica lag is how late a change appears on a reader. Failover time measures how long the switch takes.</p>
-          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">Aurora storage</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html">Reader Auto Scaling</a></p>
+          <p>15 is the maximum. Add readers yourself or configure Aurora Auto Scaling to adjust their number. The writer and readers use the same storage. Aurora replicates that storage across Availability Zones, repairs it automatically, and grows it as data grows. Replica lag is how late a change appears on a reader. Failover time measures how long the switch takes.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html">Aurora storage</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html">Reader Auto Scaling</a></p>
         </div>
       </details>
       <details class="study-video">
