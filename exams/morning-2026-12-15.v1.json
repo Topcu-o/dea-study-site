@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "exam_id": "morning-2026-12-15",
+  "version": 1,
+  "created_date": "2026-12-15",
+  "scheduled_date": "2026-12-15",
+  "type": "morning",
+  "title": "Morning review · Fundamentals, storage, and databases",
+  "topics": [
+    "Data engineering fundamentals",
+    "Amazon S3",
+    "Amazon DynamoDB",
+    "Amazon RDS"
+  ],
+  "duration_minutes": 15,
+  "questions": [
+    {
+      "id": "morning-2026-12-15-conversion-order",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "ELT vs ETL",
+      "difficulty": "medium",
+      "text": "A finance pipeline reads records from a vendor. A job converts amounts to a common currency and removes test records before loading the output into the reporting warehouse. The warehouse receives only the prepared rows. How should the team classify the pipeline relative to the warehouse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ELT, because the vendor files already contain data.",
+          "explanation": "The order of work relative to the warehouse determines the label."
+        },
+        {
+          "id": "b",
+          "text": "ELT, because a separate job changes the rows.",
+          "explanation": "The rows are changed before they enter the warehouse."
+        },
+        {
+          "id": "c",
+          "text": "ETL, because the job extracts and transforms the rows before loading them.",
+          "explanation": "The destination receives prepared rows after transformation."
+        },
+        {
+          "id": "d",
+          "text": "Load only, because the warehouse receives one dataset.",
+          "explanation": "Currency conversion and removing test records are transformations."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Identify the destination, then decide when the rows are transformed. Transformation before loading into it is ETL.",
+      "docs": [
+        "https://aws.amazon.com/compare/the-difference-between-etl-and-elt/"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-store-fact",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Star schema",
+      "difficulty": "medium",
+      "text": "In a retail star schema, each sale line has a revenue amount and a store ID. Analysts group revenue by region. A store manager also wants to filter by store name. Where should the team keep the store name and region?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them in a store dimension linked by store ID.",
+          "explanation": "The dimension holds descriptive fields for grouping and filtering."
+        },
+        {
+          "id": "b",
+          "text": "Keep them as measures in the sale-line fact table.",
+          "explanation": "Measures express quantities like the revenue amount."
+        },
+        {
+          "id": "c",
+          "text": "Keep them in a date dimension linked by the sale date.",
+          "explanation": "Store name and region describe the store rather than the date."
+        },
+        {
+          "id": "d",
+          "text": "Replace the fact table with one row per region.",
+          "explanation": "That loses the sale-line detail and the ability to report for individual stores."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A store dimension supplies the store attributes. The fact table keeps the revenue and a key to the matching store.",
+      "docs": [
+        "https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/data-lake-for-growth-scale/data-lake-for-growth-scale.pdf#page=67"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-lakehouse-capabilities",
+      "topic": "Data engineering fundamentals",
+      "subtopic": "Lakehouse architecture",
+      "difficulty": "medium",
+      "text": "Two analytics teams use different engines. They want to keep their shared data in object storage and access the same managed tables with consistent snapshots. Which design best fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a separate warehouse copy for each engine and refresh both nightly.",
+          "explanation": "This introduces separate copies whose updates can be out of sync."
+        },
+        {
+          "id": "b",
+          "text": "Keep flat files in a folder and give each engine access to the folder.",
+          "explanation": "Shared files alone provide no table snapshot that both engines can use."
+        },
+        {
+          "id": "c",
+          "text": "Use an operational key-value database as the main reporting layer.",
+          "explanation": "That shifts the workload away from the requested shared object storage and snapshot model."
+        },
+        {
+          "id": "d",
+          "text": "Use a compatible table format and shared catalog on the object storage.",
+          "explanation": "The table layer tracks snapshots and the catalog helps both engines find the same tables."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "A lakehouse can add table management and shared metadata to the object storage that the query engines use.",
+      "docs": [
+        "https://aws.amazon.com/what-is/data-lakehouse/"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-short-retention",
+      "topic": "Amazon S3",
+      "subtopic": "Standard-IA billing",
+      "difficulty": "medium",
+      "text": "A team writes 256 KB files directly to S3 Standard-IA and deletes each file after 10 days. Ignore all charges other than storage. What should the team include in its estimate for each object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 days of storage because the object is deleted on day 10.",
+          "explanation": "Standard-IA has a 30-day minimum billed duration."
+        },
+        {
+          "id": "b",
+          "text": "30 days of storage for a 256 KB object.",
+          "explanation": "The object is larger than the minimum billable size and is deleted before the minimum billed duration."
+        },
+        {
+          "id": "c",
+          "text": "30 days of storage for a 128 KB object.",
+          "explanation": "128 KB is a minimum billable size, not the billable size for a larger object."
+        },
+        {
+          "id": "d",
+          "text": "No storage charges after deletion for this class, so the estimate can omit the minimum duration.",
+          "explanation": "Deleting early still results in a charge for the remaining minimum duration."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Standard-IA has a 30-day minimum billed duration. The 256 KB object exceeds its 128 KB minimum billable size.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-month-files",
+      "topic": "Amazon S3",
+      "subtopic": "Athena file layout and partition pruning",
+      "difficulty": "medium",
+      "text": "Athena queries filter on an event month column. The S3 dataset contains thousands of tiny CSV files in one flat layout. Which two changes reduce the amount of data read and the number of files opened? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partition the table by event month and use that column in the filter.",
+          "explanation": "Athena can skip partitions for other months."
+        },
+        {
+          "id": "b",
+          "text": "Create a separate S3 bucket for each report while keeping identical copies of the files.",
+          "explanation": "Copies do not improve filtering or reduce files opened per report."
+        },
+        {
+          "id": "c",
+          "text": "Combine small files within each month into larger Parquet files.",
+          "explanation": "Compaction reduces file openings. Parquet can also let Athena read only needed columns."
+        },
+        {
+          "id": "d",
+          "text": "Add random suffixes to file names while keeping the files the same size.",
+          "explanation": "The file names do not add a month partition or reduce the number of files."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Match partitions to query filters and keep file sizes large enough to reduce small-file overhead.",
+      "docs": [
+        "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-hot-index",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "GSI write throttling",
+      "difficulty": "medium",
+      "text": "A DynamoDB table spreads writes across many customer IDs. Its global secondary index groups updates by region. One region gets most updates. The index has spare total write capacity, but the error names the index and says that its key range throughput is exceeded. What should the team investigate first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether projected attributes can be read with strong consistency on the index.",
+          "explanation": "Read consistency does not determine the index partition that receives each write."
+        },
+        {
+          "id": "b",
+          "text": "Whether the base table’s customer IDs are too short.",
+          "explanation": "Key length does not explain the error naming the region index."
+        },
+        {
+          "id": "c",
+          "text": "Whether writes to one region value overload an index partition.",
+          "explanation": "The index has its own key distribution. One busy value can overload a partition while total capacity remains available."
+        },
+        {
+          "id": "d",
+          "text": "Whether requests need a larger read capacity setting on the table.",
+          "explanation": "The error is about writes to an index partition."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Check how writes distribute across the GSI partition key values. A hot index partition can slow writes to the table.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gsi-throttling.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-lock-cycle",
+      "topic": "Amazon RDS",
+      "subtopic": "Shared and exclusive locks",
+      "difficulty": "medium",
+      "text": "Transaction A locks an invoice row and then requests a lock on a payment row. Transaction B already holds the payment row lock and requests a lock on the same invoice row. What describes this situation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An ordinary wait where only A needs a lock held by B.",
+          "explanation": "Both transactions need a lock held by the other."
+        },
+        {
+          "id": "b",
+          "text": "A case where both transactions can proceed by committing their current statements.",
+          "explanation": "Each transaction is waiting for the other to release a lock."
+        },
+        {
+          "id": "c",
+          "text": "A lock shared by both transactions on the same row.",
+          "explanation": "The example describes two resources and two conflicting lock requests."
+        },
+        {
+          "id": "d",
+          "text": "A deadlock because the transactions wait for each other in a cycle.",
+          "explanation": "The cycle prevents either transaction from completing without intervention."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "A deadlock requires a cycle of waits. InnoDB can resolve it by rolling back one transaction.",
+      "docs": [
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-standby-reports",
+      "topic": "Amazon RDS",
+      "subtopic": "RDS Multi-AZ deployments",
+      "difficulty": "medium",
+      "text": "A team already runs an RDS Multi-AZ DB instance deployment. It wants to offload reports and requires two readable standbys that can take over if the writer fails. Which change provides that setup for a supported engine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an RDS Multi-AZ DB cluster.",
+          "explanation": "This deployment provides one writer and two readable standbys that can be promoted."
+        },
+        {
+          "id": "b",
+          "text": "Keep the Multi-AZ DB instance and send reporting connections to its standby.",
+          "explanation": "That standby is reserved for failover."
+        },
+        {
+          "id": "c",
+          "text": "Use a Single-AZ DB instance and increase its size.",
+          "explanation": "A larger instance does not provide either standby."
+        },
+        {
+          "id": "d",
+          "text": "Keep the Multi-AZ DB instance and increase its backup frequency.",
+          "explanation": "Backup frequency does not enable read traffic on a standby."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "The deployment type matters. A Multi-AZ DB cluster has two readable standbys.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-multipart-incomplete",
+      "topic": "Amazon S3",
+      "subtopic": "Multipart retry and cleanup",
+      "difficulty": "easy",
+      "text": "An S3 bucket has unfinished multipart uploads from jobs that stopped several days ago. The team wants to delete only the uploaded parts from future abandoned uploads after a set number of days. What should it configure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expire all completed objects after that number of days.",
+          "explanation": "Object expiration targets completed objects and risks deleting valid data."
+        },
+        {
+          "id": "b",
+          "text": "Add a lifecycle rule to abort incomplete multipart uploads after that number of days.",
+          "explanation": "The rule removes parts that belong to uploads that never completed."
+        },
+        {
+          "id": "c",
+          "text": "Enable versioning to convert the loose parts into previous object versions.",
+          "explanation": "Parts in an unfinished upload are not previous object versions."
+        },
+        {
+          "id": "d",
+          "text": "Move completed objects to a lower-cost storage class after that number of days.",
+          "explanation": "A transition action affects completed objects, not unfinished parts."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Use the dedicated lifecycle action for incomplete multipart uploads.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+      ]
+    },
+    {
+      "id": "morning-2026-12-15-cloudwatch-encryption",
+      "topic": "Amazon S3",
+      "subtopic": "S3 default encryption",
+      "difficulty": "easy",
+      "text": "A bucket has older objects encrypted with SSE-S3. The team changes default encryption to SSE-KMS. It then uploads a file without specifying an encryption setting. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new file uses SSE-KMS. The older objects keep their existing encryption.",
+          "explanation": "Default encryption applies when S3 writes an object. A settings change does not rewrite existing objects."
+        },
+        {
+          "id": "b",
+          "text": "The new file and all older objects switch immediately to SSE-KMS.",
+          "explanation": "Changing a default does not re-encrypt stored data."
+        },
+        {
+          "id": "c",
+          "text": "The new file uses SSE-S3 until the uploader changes its request.",
+          "explanation": "The bucket’s SSE-KMS default applies when the request does not override it."
+        },
+        {
+          "id": "d",
+          "text": "S3 rejects the upload because the request lacks an encryption setting.",
+          "explanation": "S3 can apply the configured bucket default without an explicit encryption setting in the upload."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "The default protects new writes. Re-encrypting existing objects requires a separate operation.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html"
+      ]
+    }
+  ]
+}

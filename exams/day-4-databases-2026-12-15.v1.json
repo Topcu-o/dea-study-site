@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "exam_id": "day-4-databases-2026-12-15",
+  "version": 1,
+  "created_date": "2026-12-15",
+  "scheduled_date": "2026-12-15",
+  "type": "evening",
+  "title": "Day 4 revision · Databases",
+  "topics": [
+    "Amazon DynamoDB",
+    "Amazon RDS",
+    "Amazon Aurora",
+    "Amazon Keyspaces",
+    "Amazon Neptune",
+    "Database architecture"
+  ],
+  "duration_minutes": 25,
+  "questions": [
+    {
+      "id": "day-4-databases-2026-12-15-key-range",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "Partition and sort keys",
+      "difficulty": "medium",
+      "text": "A store keeps one item per order. Its busiest request lists orders for one customer within a date range. Each customer can place more than one order at the same time. Which key design supports that request and keeps orders distinct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use customer ID as the only key.",
+          "explanation": "A second order for the customer would have the same key."
+        },
+        {
+          "id": "b",
+          "text": "Use customer ID as the partition key and order time followed by order ID as the sort key.",
+          "explanation": "The partition key selects the customer. The sort key supports the time range and distinguishes orders with the same time."
+        },
+        {
+          "id": "c",
+          "text": "Use order ID as the partition key and customer ID as the sort key.",
+          "explanation": "A query would need to know an order ID to select the partition key."
+        },
+        {
+          "id": "d",
+          "text": "Use order date as the partition key and order ID as the sort key.",
+          "explanation": "A date key groups orders by day across customers. It does not select a single customer."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "A DynamoDB query can select one customer and a range of sort key values. Encode timestamps in sortable order and append the order ID.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-empty-page",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "Query and pagination",
+      "difficulty": "medium",
+      "text": "A DynamoDB query has a filter. One response returns no items and includes a LastEvaluatedKey. The application needs all items that match. What should it do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "End the query because the page has no matching items.",
+          "explanation": "The filter can remove every item from a page while more data remains."
+        },
+        {
+          "id": "b",
+          "text": "Run the same request again from the beginning with a higher limit.",
+          "explanation": "This repeats earlier work and does not reliably continue from the current page."
+        },
+        {
+          "id": "c",
+          "text": "Pass the returned key as ExclusiveStartKey in the next query.",
+          "explanation": "That starts the next page after the last item DynamoDB evaluated."
+        },
+        {
+          "id": "d",
+          "text": "Pass the key values to GetItem and add that item to the results.",
+          "explanation": "The key identifies a page boundary. That item may have failed the filter."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Continue until DynamoDB stops returning LastEvaluatedKey. A page may be empty because DynamoDB applies the filter after reading it.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-index-pressure",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "GSI write throttling",
+      "difficulty": "medium",
+      "text": "Writes to a DynamoDB table start failing. Its provisioned write capacity has room. The throttling reason is IndexWriteProvisionedThroughputExceeded, and the error names a global secondary index. Which change addresses the cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase the write capacity of the named index.",
+          "explanation": "The index has too few provisioned write units to keep up with changes."
+        },
+        {
+          "id": "b",
+          "text": "Increase the read capacity of the named index.",
+          "explanation": "The evidence points to index writes."
+        },
+        {
+          "id": "c",
+          "text": "Increase only the write capacity of the base table.",
+          "explanation": "The base table already has spare write capacity. The index is the bottleneck."
+        },
+        {
+          "id": "d",
+          "text": "Send strongly consistent reads to the index.",
+          "explanation": "A GSI supports eventually consistent reads. Read consistency would not fix a write capacity shortage."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A GSI can throttle writes to the base table when it cannot keep up with its own updates.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gsi-throttling.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-same-partition-index",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "Local secondary indexes",
+      "difficulty": "hard",
+      "text": "A new table will group orders by customer ID and sort them by order ID. Support staff also need to query one customer’s orders by shipment time with strongly consistent reads. Data for any one customer stays well within the item collection limit. Which two statements describe a design that meets the requirements? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a GSI that uses customer ID and shipment time. Request strong consistency on the GSI.",
+          "explanation": "A GSI cannot provide strongly consistent reads."
+        },
+        {
+          "id": "b",
+          "text": "Create an LSI with customer ID as its partition key and shipment time as its sort key.",
+          "explanation": "The LSI keeps the table partition key and provides a second sort key with support for strong consistency."
+        },
+        {
+          "id": "c",
+          "text": "Set separate provisioned throughput for the LSI.",
+          "explanation": "The LSI uses the base table’s capacity."
+        },
+        {
+          "id": "d",
+          "text": "Budget for the LSI’s reads and index updates in the table’s capacity.",
+          "explanation": "Reads use table read capacity and index updates add to table write capacity."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Create the LSI with the table. Both the table and the LSI use the table’s read and write capacity.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-bulk-retry",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "Batch write retries",
+      "difficulty": "easy",
+      "text": "An import sends a batch of DynamoDB puts through the low-level API. The response includes UnprocessedItems. Which action finishes the import without repeating successful work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resend the entire original batch at once.",
+          "explanation": "This repeats completed operations and adds unnecessary write traffic."
+        },
+        {
+          "id": "b",
+          "text": "Treat the response as complete and log the returned entries.",
+          "explanation": "The returned items still need to be written."
+        },
+        {
+          "id": "c",
+          "text": "Wait, then retry only the returned items. Increase the wait if retries continue.",
+          "explanation": "Exponential backoff reduces pressure while the import retries the remaining items."
+        },
+        {
+          "id": "d",
+          "text": "Split the original batch and retry only the first half.",
+          "explanation": "The unprocessed entries can come from either half of the original batch."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "Use UnprocessedItems to identify work that remains. Retry that work with exponential backoff.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-stream-image",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "DynamoDB Streams",
+      "difficulty": "medium",
+      "text": "A fulfillment service must send a message when an order changes from pending to shipped. An update can also change the delivery address or another field. The event handler must compare the old and new status without reading the table. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read a stream that records only item keys.",
+          "explanation": "The keys identify the order but provide no status values."
+        },
+        {
+          "id": "b",
+          "text": "Read a stream that records only the old item.",
+          "explanation": "The old image gives the prior status. The new status is unavailable in the event."
+        },
+        {
+          "id": "c",
+          "text": "Read a stream that records only the new item.",
+          "explanation": "The new image cannot show whether the status changed."
+        },
+        {
+          "id": "d",
+          "text": "Read a stream that records both the old and new item images.",
+          "explanation": "The handler can compare the two status values in the same event."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Configure the stream to include both item images so the handler can identify the status transition.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-cache-consistency",
+      "topic": "Amazon DynamoDB",
+      "subtopic": "DAX and read consistency",
+      "difficulty": "medium",
+      "text": "A site reads a public catalog many times and can tolerate briefly stale catalog data. A stock check must show the latest completed write. The team wants DAX to serve cached catalog reads. Which two statements are correct? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send eventually consistent catalog reads through DAX.",
+          "explanation": "DAX can cache eventually consistent reads and serve repeated requests."
+        },
+        {
+          "id": "b",
+          "text": "Ask DAX to serve the latest stock value from its eventually consistent cache.",
+          "explanation": "An eventually consistent response can omit a recent change."
+        },
+        {
+          "id": "c",
+          "text": "Request a strongly consistent stock read. DAX forwards it to DynamoDB.",
+          "explanation": "DAX passes strongly consistent reads through to DynamoDB without caching their responses."
+        },
+        {
+          "id": "d",
+          "text": "Set a longer cache expiration to make the stock check strongly consistent.",
+          "explanation": "A longer cache lifetime does not change the consistency of a read."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "explanation": "The two reads have different consistency needs. Cache the catalog reads and request strong consistency for the stock check on the base table.",
+      "docs": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-lock-read",
+      "topic": "Amazon RDS",
+      "subtopic": "Shared and exclusive locks",
+      "difficulty": "medium",
+      "text": "A transaction on RDS for MySQL uses InnoDB. It locks one inventory row with SELECT FOR UPDATE before deciding whether to reserve the last unit. A second transaction at READ COMMITTED issues a plain SELECT on that row. What happens while the first transaction holds the lock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plain SELECT waits until the first transaction commits in all cases.",
+          "explanation": "Under READ COMMITTED, a plain SELECT is a nonlocking consistent read."
+        },
+        {
+          "id": "b",
+          "text": "The plain SELECT can read the row’s committed version.",
+          "explanation": "A consistent read can use the committed version while a locking read or write would conflict."
+        },
+        {
+          "id": "c",
+          "text": "The plain SELECT reads any uncommitted changes made by the first transaction.",
+          "explanation": "READ COMMITTED prevents reads of another transaction’s uncommitted changes."
+        },
+        {
+          "id": "d",
+          "text": "The plain SELECT gets an exclusive lock of its own before it can read.",
+          "explanation": "The plain SELECT does not request a locking read."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "FOR UPDATE reserves rows for changes. A plain SELECT at READ COMMITTED can still see the committed snapshot.",
+      "docs": [
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html",
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-backup-window",
+      "topic": "Amazon RDS",
+      "subtopic": "Backup windows and monitoring",
+      "difficulty": "easy",
+      "text": "An RDS database serves customers around the clock. The team sees some slow writes during automated backups and wants to move its backup window. Which CloudWatch measurement should it use to choose the new window?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the hour with the lowest average ReplicaLag.",
+          "explanation": "Replica lag measures how far a replica is behind its source. It is not the recommended backup scheduling signal."
+        },
+        {
+          "id": "b",
+          "text": "Use the hour with the lowest free storage.",
+          "explanation": "Low free storage does not indicate low write activity."
+        },
+        {
+          "id": "c",
+          "text": "Use the hour with the lowest WriteIOPS across typical days.",
+          "explanation": "This identifies a daily period with fewer write operations."
+        },
+        {
+          "id": "d",
+          "text": "Use the hour with the lowest database connection count.",
+          "explanation": "A few connections can still do a great deal of writing."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "AWS recommends scheduling automated backups during the daily low in write IOPS.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-report-endpoints",
+      "topic": "Amazon Aurora",
+      "subtopic": "Reader and writer endpoints",
+      "difficulty": "medium",
+      "text": "An Aurora cluster has one writer and three readers. A dashboard runs many reporting queries. The application must keep its writes on the writer and let Aurora distribute new reporting connections. Which setup meets both requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send writes and reporting connections to the writer endpoint.",
+          "explanation": "This sends the reporting workload to the writer."
+        },
+        {
+          "id": "b",
+          "text": "Send writes to the reader endpoint and reports to the writer endpoint.",
+          "explanation": "With replicas present the reader endpoint connects to readers and does not serve the application’s writes."
+        },
+        {
+          "id": "c",
+          "text": "Send writes to the writer endpoint and all reports to one reader’s instance endpoint.",
+          "explanation": "This sends all reports to the same reader instead of using Aurora’s built-in connection balancing."
+        },
+        {
+          "id": "d",
+          "text": "Send writes to the writer endpoint and open reporting connections through the reader endpoint.",
+          "explanation": "Aurora sends new reporting connections to available readers. Each connection stays on its assigned instance."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Use the writer endpoint for writes and the reader endpoint to balance new read connections across replicas.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-restore-cql",
+      "topic": "Amazon Keyspaces",
+      "subtopic": "Point-in-time recovery",
+      "difficulty": "medium",
+      "text": "A service stores Cassandra-compatible data in Amazon Keyspaces. A faulty job changed a table yesterday. Point-in-time recovery was already enabled. The team must inspect the table as it was just before the job and leave the current table available. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use point-in-time recovery to restore the earlier state to a new table.",
+          "explanation": "Keyspaces restores the selected timestamp to a new table and leaves the original in place."
+        },
+        {
+          "id": "b",
+          "text": "Use point-in-time recovery to overwrite the current table in place.",
+          "explanation": "Point-in-time recovery creates a new table."
+        },
+        {
+          "id": "c",
+          "text": "Enable provisioned auto scaling to recover the earlier item values.",
+          "explanation": "Capacity settings change throughput and cannot undo item changes."
+        },
+        {
+          "id": "d",
+          "text": "Change the consistency setting on CQL reads to get yesterday’s values.",
+          "explanation": "Read consistency does not restore a historical table state."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Choose the timestamp just before the change and restore to a separate table.",
+      "docs": [
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/PointInTimeRecovery_HowItWorks.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-graph-language",
+      "topic": "Amazon Neptune",
+      "subtopic": "Neptune graph query languages",
+      "difficulty": "easy",
+      "text": "A team stores its application’s data in Neptune as a property graph. Users must query links such as which accounts used the same device. Which two languages can query that graph model in Neptune? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "SPARQL.",
+          "explanation": "Neptune uses SPARQL for RDF graphs."
+        },
+        {
+          "id": "b",
+          "text": "openCypher.",
+          "explanation": "Neptune supports openCypher on property graphs."
+        },
+        {
+          "id": "c",
+          "text": "CQL.",
+          "explanation": "Cassandra Query Language is used with Cassandra and Keyspaces."
+        },
+        {
+          "id": "d",
+          "text": "Gremlin.",
+          "explanation": "Neptune supports Gremlin traversals on property graphs."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Gremlin and openCypher query property graphs. SPARQL queries Neptune’s RDF data.",
+      "docs": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/get-started-access-graph.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-document-migration",
+      "topic": "Database architecture",
+      "subtopic": "DocumentDB and MongoDB compatibility",
+      "difficulty": "medium",
+      "text": "A catalog already uses MongoDB drivers and queries products by nested fields. The team wants a managed AWS database with MongoDB API compatibility and can check the specific features it uses before migrating. Which service is the best fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB.",
+          "explanation": "It can store nested attributes and uses its own keys and APIs. It does not supply MongoDB API compatibility."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Aurora MySQL.",
+          "explanation": "Aurora MySQL supports the MySQL interface."
+        },
+        {
+          "id": "c",
+          "text": "Amazon DocumentDB.",
+          "explanation": "This managed document database supports MongoDB APIs. Check feature compatibility before migrating."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Keyspaces.",
+          "explanation": "Keyspaces provides Cassandra API and CQL compatibility."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "DocumentDB is the managed choice here because keeping the MongoDB interface is a requirement.",
+      "docs": [
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-cache-primary",
+      "topic": "Database architecture",
+      "subtopic": "MemoryDB and ElastiCache",
+      "difficulty": "medium",
+      "text": "A game uses PostgreSQL as the source for product data and wants a cache for repeated catalog reads. It also needs a Redis OSS-compatible primary database for leaderboard scores that must survive a node failure. Which two choices fit these roles? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use ElastiCache in front of PostgreSQL for product data.",
+          "explanation": "ElastiCache can keep a fast copy while PostgreSQL remains the source."
+        },
+        {
+          "id": "b",
+          "text": "Use DynamoDB Accelerator in front of PostgreSQL for product data.",
+          "explanation": "DAX serves DynamoDB workloads. It does not act as a cache for PostgreSQL."
+        },
+        {
+          "id": "c",
+          "text": "Use MemoryDB as the primary database for the leaderboard.",
+          "explanation": "MemoryDB supports Redis OSS data structures and a durable log across Availability Zones."
+        },
+        {
+          "id": "d",
+          "text": "Use Aurora MySQL as the Redis OSS endpoint for the leaderboard.",
+          "explanation": "Aurora MySQL exposes a relational MySQL interface."
+        }
+      ],
+      "selection": "multiple",
+      "required_selections": 2,
+      "correct_answers": [
+        "a",
+        "c"
+      ],
+      "explanation": "Keep the catalog cache separate from its source. Use MemoryDB for the durable Redis OSS-compatible leaderboard.",
+      "docs": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/related-services-choose-between-memorydb-and-redis.html",
+        "https://docs.aws.amazon.com/memorydb/latest/devguide/servicename-feature-overview.html"
+      ]
+    },
+    {
+      "id": "day-4-databases-2026-12-15-choose-time-series",
+      "topic": "Database architecture",
+      "subtopic": "Time-series analytics",
+      "difficulty": "medium",
+      "text": "Two teams share an AWS account that already uses Timestream for LiveAnalytics. One team needs to calculate five-minute averages across millions of timestamped sensor readings. The other needs to follow links between accounts and shared devices for fraud investigations. Which pair best fits these tasks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use Timestream for LiveAnalytics for averages and Neptune for the account links.",
+          "explanation": "Timestream is designed for time-series analysis. Neptune is designed to follow relationships."
+        },
+        {
+          "id": "b",
+          "text": "Use Neptune for averages and Timestream for LiveAnalytics for the account links.",
+          "explanation": "This reverses the workload each service is designed to handle."
+        },
+        {
+          "id": "c",
+          "text": "Use DocumentDB for averages and Keyspaces for the account links.",
+          "explanation": "Document queries and Cassandra-compatible keyed lookups are less direct fits for these workloads."
+        },
+        {
+          "id": "d",
+          "text": "Use MemoryDB for averages and Aurora for the account links.",
+          "explanation": "Neither choice is the purpose-built service for the stated access pattern."
+        }
+      ],
+      "selection": "single",
+      "required_selections": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Look at how each team queries the data. Use the time-series database for time windows and the graph database for connected accounts.",
+      "docs": [
+        "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/"
+      ]
+    }
+  ]
+}

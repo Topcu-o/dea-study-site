@@ -61,6 +61,40 @@
       "duration_minutes": 15,
       "question_count": 10,
       "url": "exams/morning-2026-12-14.v1.json"
+    },
+    {
+      "exam_id": "day-4-databases-2026-12-15",
+      "version": 1,
+      "title": "Day 4 revision · Databases",
+      "scheduled_date": "2026-12-15",
+      "type": "evening",
+      "topics": [
+        "Amazon DynamoDB",
+        "Amazon RDS",
+        "Amazon Aurora",
+        "Amazon Keyspaces",
+        "Amazon Neptune",
+        "Database architecture"
+      ],
+      "duration_minutes": 25,
+      "question_count": 15,
+      "url": "exams/day-4-databases-2026-12-15.v1.json"
+    },
+    {
+      "exam_id": "morning-2026-12-15",
+      "version": 1,
+      "title": "Morning review · Fundamentals, storage, and databases",
+      "scheduled_date": "2026-12-15",
+      "type": "morning",
+      "topics": [
+        "Data engineering fundamentals",
+        "Amazon S3",
+        "Amazon DynamoDB",
+        "Amazon RDS"
+      ],
+      "duration_minutes": 15,
+      "question_count": 10,
+      "url": "exams/morning-2026-12-15.v1.json"
     }
   ]
 }
