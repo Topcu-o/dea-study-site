@@ -1469,6 +1469,21 @@
           <p class="study-source"><a href="https://duckdb.org/overview/">DuckDB overview</a></p>
         </div>
       </details>
+      <details class="study-video">
+        <summary class="study-video-heading">What are MongoDB and Amazon DocumentDB?</summary>
+        <div class="study-videos">
+          <p>MongoDB is a NoSQL database that stores JSON-like records, called documents, in collections. A product document can hold nested fields and lists, such as a <code>specs</code> object and a <code>colors</code> list. MongoDB can query and index fields inside the document.</p>
+          <p>Amazon DocumentDB is AWS’s managed database engine with MongoDB API compatibility. Check that it supports the features your app uses. A DocumentDB cluster replicates storage across three Availability Zones and grows storage automatically in 10 GB increments.</p>
+          <p class="study-source"><a href="https://www.mongodb.com/docs/manual/core/document/">MongoDB documents</a> · <a href="https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html">DocumentDB compatibility</a> · <a href="https://docs.aws.amazon.com/documentdb/latest/devguide/upgrade-docdb.html">DocumentDB storage</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Why choose DocumentDB if DynamoDB also stores documents?</summary>
+        <div class="study-videos">
+          <p>Look at how the app queries its data. <strong>DocumentDB</strong> fits an app that uses MongoDB drivers and queries fields in documents, such as finding products by color and a nested screen size. <strong>DynamoDB</strong> fits known access patterns, such as getting a product by ID or listing a customer’s recent orders. Design keys and indexes around those requests. Both are NoSQL.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html">DocumentDB compatibility</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html">DynamoDB data modeling</a></p>
+        </div>
+      </details>
     </div>
   </details>
 
