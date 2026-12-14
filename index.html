@@ -1352,6 +1352,121 @@
 <template id="deep-dives" data-dashboard-tab="DD">
   <details class="study-day">
     <summary class="study-day-heading">
+      <h2 id="dd-rds-aurora" class="study-day-title">RDS and Aurora quick cards</h2>
+    </summary>
+    <div class="study-videos">
+      <p class="study-source">Say the answer, then open the card. Start with locks and failover. AWS explicitly lists lock management for RDS and Redshift. <a href="https://docs.aws.amazon.com/pdfs/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.pdf#page=12">DEA-C01 exam guide, skill 2.1.6</a></p>
+
+      <h3>Locks</h3>
+      <details class="study-video">
+        <summary class="study-video-heading">What do shared and exclusive row locks allow?</summary>
+        <div class="study-videos">
+          <p>In MySQL InnoDB, <code>FOR SHARE</code> lets other transactions read and take shared locks on the same rows. Changes to those rows wait. <code>FOR UPDATE</code> makes conflicting writes and locking reads wait. A plain <code>SELECT</code> can usually read a committed snapshot. Commit or roll back to release the locks.</p>
+          <p class="study-source"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html">MySQL locking reads</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Why lock a whole Redshift table?</summary>
+        <div class="study-videos">
+          <p>Use a short table lock when a change needs sole access to the whole table, such as a planned table swap while another job could load it. Redshift’s explicit <code>LOCK</code> blocks other transactions’ reads and writes until the locking transaction ends.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/r_LOCK.html">Redshift LOCK</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">When does a lock wait become a deadlock?</summary>
+        <div class="study-videos">
+          <p>A deadlock is a cycle. A holds row 1 and waits for row 2. B holds row 2 and waits for row 1. InnoDB can roll back one transaction to break the cycle. If only B waits for A, that is an ordinary lock wait.</p>
+          <p class="study-source"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html">MySQL deadlocks</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">How does this relate to a Python lock?</summary>
+        <div class="study-videos">
+          <p>If two workers both check and then append an ID, protect the whole sequence. Use a shared <code>threading.Lock</code> for threads, an <code>asyncio.Lock</code> for tasks on one event loop, or a shared process lock or file lock for separate processes. The database enforces SQL locks across database clients.</p>
+          <p class="study-source"><a href="https://docs.python.org/3/library/threading.html#lock-objects">Python thread locks</a> · <a href="https://docs.python.org/3/library/asyncio-sync.html#lock">Async locks</a> · <a href="https://docs.python.org/3/library/multiprocessing.html#multiprocessing.Lock">Process locks</a></p>
+        </div>
+      </details>
+
+      <h3>Failover and replicas</h3>
+      <details class="study-video">
+        <summary class="study-video-heading">What do high availability, failover, and promotion mean?</summary>
+        <div class="study-videos">
+          <p>High availability (HA) means keeping downtime short. Failover is the switch when the writer fails. Promotion makes a reader the new writer. Aurora can do this automatically when a healthy reader is available. AWS says it often takes less than 30 seconds. The application reconnects through the writer endpoint.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html">Aurora high availability</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html">Writer endpoint</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Which Multi-AZ deployments serve reads from standbys?</summary>
+        <div class="study-videos">
+          <p>An <strong>RDS Multi-AZ DB instance</strong> has one standby reserved for failover. An <strong>RDS Multi-AZ DB cluster</strong> has two standbys that serve reads and can take over. In an <strong>Aurora cluster</strong>, one writer and up to 15 readers share storage. A healthy reader can take over.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">RDS Multi-AZ options</a> · <a href="https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-faq-availability-and-durability.html">Aurora replicas</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Does Aurora automatically add 15 readers?</summary>
+        <div class="study-videos">
+          <p>15 is the maximum. Aurora grows storage as data grows. Add readers yourself or configure Aurora Auto Scaling. Readers add read capacity. Replica lag is how late a change appears on a reader. Failover time measures how long the switch takes.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">Aurora storage</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html">Reader Auto Scaling</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Why does a short DNS TTL help after RDS failover?</summary>
+        <div class="study-videos">
+          <p>DNS time to live (TTL) is how long the app can reuse a cached address. After failover, the same database hostname can point to a new IP address. AWS recommends a client DNS cache TTL under 30 seconds. The app still has to reconnect. Test that it can.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html">RDS best practices</a></p>
+        </div>
+      </details>
+
+      <h3>Performance and maintenance</h3>
+      <details class="study-video">
+        <summary class="study-video-heading">What do IOPS, throughput, and latency measure?</summary>
+        <div class="study-videos">
+          <p>IOPS counts read and write operations per second. Throughput measures bytes per second. Latency measures time per operation. At 1,000 operations per second and 4 KiB per operation, throughput is about 4 MiB/s. Use IOPS for many small requests and throughput for large transfers.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html">Amazon EBS I/O</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">What should I check in CloudWatch for RDS?</summary>
+        <div class="study-videos">
+          <p>Watch CPU, free memory, free storage, disk I/O, and replica lag where applicable. Use the daily low in <code>WriteIOPS</code> to pick the backup window. Check storage and instance I/O capacity if reads, writes, or recovery are slow. General Purpose SSD and Provisioned IOPS SSD are storage choices.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html">RDS best practices</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Which index does PostgreSQL plan to use?</summary>
+        <div class="study-videos">
+          <p><code>EXPLAIN</code> shows the chosen plan. <code>Index Scan</code> names an index. <code>Seq Scan</code> reads the table and can be cheaper when many rows match. A bitmap scan collects row locations, then reads table pages. Use <code>\d orders</code> in <code>psql</code> to list the table’s indexes. <code>EXPLAIN ANALYZE</code> runs the query and measures it.</p>
+          <p class="study-source"><a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL EXPLAIN</a> · <a href="https://www.postgresql.org/docs/current/app-psql.html">psql commands</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">What does PostgreSQL autovacuum do?</summary>
+        <div class="study-videos">
+          <p>It runs <code>VACUUM</code> to make space from old row versions reusable and <code>ANALYZE</code> to refresh query planner statistics. Keep it on for normal use. If it slows a bulk load, AWS describes pausing it for the target table, then re-enabling it. Keep backups and Multi-AZ in production to preserve recovery and failover.</p>
+          <p class="study-source"><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html">PostgreSQL maintenance</a> · <a href="https://aws.amazon.com/blogs/database/optimized-bulk-loading-in-amazon-rds-for-postgresql/">AWS bulk loading guidance</a></p>
+        </div>
+      </details>
+
+      <h3>Database engine basics</h3>
+      <details class="study-video">
+        <summary class="study-video-heading">How do RDS, Aurora, MySQL, and MariaDB fit together?</summary>
+        <div class="study-videos">
+          <p>RDS manages engines such as MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, and Oracle Database. Aurora is AWS’s engine with MySQL-compatible and PostgreSQL-compatible editions. Oracle maintains MySQL Community Edition and releases it as open source. MariaDB is a separate open-source fork. PostgreSQL is community-developed. Open-source releases remain usable under their licenses if future releases change.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html">Amazon RDS</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html">Aurora compatibility</a> · <a href="https://dev.mysql.com/downloads/mysql/">MySQL Community Edition</a> · <a href="https://mariadb.org/en/">MariaDB</a> · <a href="https://www.postgresql.org/about/">PostgreSQL</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">When would I use DuckDB instead of MySQL or MariaDB?</summary>
+        <div class="study-videos">
+          <p>Use DuckDB for local analytics (OLAP), such as totaling a year of orders directly from Parquet. DuckDB runs inside your application and can save tables in a database file. Use MySQL or MariaDB for live transactions (OLTP), such as many clients placing orders and updating inventory throughout the day.</p>
+          <p class="study-source"><a href="https://duckdb.org/overview/">DuckDB overview</a></p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <details class="study-day">
+    <summary class="study-day-heading">
       <h2 id="dd-dynamodb" class="study-day-title">DynamoDB</h2>
     </summary>
     <div class="study-videos">
