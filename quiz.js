@@ -5,7 +5,7 @@ const notice = document.querySelector("#notice");
 let entries = [];
 let exam;
 let state;
-let busy = false;
+let routeRequest = 0;
 
 function el(tag, text, className) {
   const item = document.createElement(tag);
@@ -96,7 +96,10 @@ function examList() {
     actions.append(el("small", status));
     if (shared || submitted || (!imported && (!superseded || local))) {
       const label = shared || submitted ? "View results" : local ? "Resume" : "Start";
-      actions.append(button(label, () => openExam(entry), true));
+      actions.append(button(label, () => {
+        history.pushState({ studyExam: key(entry) }, "");
+        renderRoute();
+      }, true));
     }
     card.append(actions);
     sections.get(group).append(card);
@@ -183,12 +186,24 @@ function newState() {
   };
 }
 
-async function openExam(entry) {
-  if (busy) return;
-  busy = true;
+function returnToDashboard() {
+  if (history.state?.studyExam) history.back();
+  else dashboard();
+}
+
+async function renderRoute() {
+  const request = ++routeRequest;
+  const entry = entries.find(item => key(item) === history.state?.studyExam);
+  if (!entry) {
+    dashboard();
+    return;
+  }
+  const back = button("Back to dashboard", returnToDashboard);
+  setView(el("h1", entry.title), back, el("p", "Loading exam…", "muted"));
   try {
     const current = exam?.exam_id === entry.exam_id && exam.version === entry.version ? state : null;
     const fetched = await fetchJSON(entry.url);
+    if (request !== routeRequest) return;
     if (fetched.schema_version !== 1 || fetched.exam_id !== entry.exam_id || fetched.version !== entry.version) {
       throw new Error("The exam does not match the dashboard.");
     }
@@ -202,9 +217,9 @@ async function openExam(entry) {
       save();
     }
   } catch {
+    if (request !== routeRequest) return;
+    setView(el("h1", entry.title), back);
     message("Could not open this exam. Refresh and try again.", true);
-  } finally {
-    busy = false;
   }
 }
 
@@ -443,6 +458,7 @@ function renderResults(result, shared = false) {
   for (const concept of concepts) conceptList.append(el("li", concept));
   setView(
     el("h1", exam.title),
+    button("Back to dashboard", returnToDashboard),
     el("p", `${correct}/${total} · ${(100 * correct / total).toFixed(1)}%`, "score"),
     el("p", `${correct} correct · ${total - correct - incompleteCount} incorrect · ${incompleteCount} incomplete · ${guessed} guessed`),
     ...resultActions,
@@ -456,13 +472,15 @@ function renderResults(result, shared = false) {
 document.querySelector("#home").addEventListener("click", event => {
   if (!entries.length) return;
   event.preventDefault();
-  dashboard();
+  returnToDashboard();
 });
+
+window.addEventListener("popstate", () => renderRoute());
 
 fetchJSON("manifest.json", { cache: "no-cache" }).then(manifest => {
   if (manifest.schema_version !== 1) throw new Error("Unsupported manifest version");
   entries = manifest.exams;
-  dashboard();
+  renderRoute();
 }).catch(() => {
   dashboard(true);
 });
