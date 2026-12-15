@@ -1421,6 +1421,49 @@
       </section>
     </div>
   </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 5</span>
+      <span class="study-day-title">Amazon Redshift</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Redshift intro and architecture</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-5-redshift-warehouse">What Redshift is for</summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Managed SQL data warehouse</dt><dd>Use Redshift for online analytical processing (OLAP), such as reporting yearly sales by region. For online transaction processing (OLTP), an operational database such as Amazon RDS can record individual orders and inventory changes.</dd></div>
+            <div class="study-concept"><dt>Columnar storage</dt><dd>Store values from the same column together. A sales report can read the date, region, and amount columns and skip the other columns. Similar values also compress well.</dd></div>
+            <div class="study-concept"><dt>Massively parallel processing (MPP)</dt><dd>Split a query across workers so they can process different parts of the data at the same time. A business intelligence tool can submit the query over JDBC or ODBC.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/c_redshift_system_overview.html">Redshift architecture</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/configuring-connections.html">Connect to Redshift</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-5-redshift-query-path">How a provisioned cluster runs a query</summary>
+          <figure class="study-example">
+            <figcaption>A report asks for total sales by region</figcaption>
+            <p><strong>SQL client</strong> → <strong>Leader node builds the plan</strong> → <strong>Compute nodes run their steps in parallel</strong> → <strong>Leader node combines results and returns them</strong></p>
+          </figure>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Leader node</dt><dd>Receives SQL from the client, plans the query, and coordinates the work. It combines partial results when the plan calls for it.</dd></div>
+            <div class="study-concept"><dt>Compute nodes</dt><dd>Run the assigned steps, exchange data when the plan requires it, and send results back to the leader.</dd></div>
+            <div class="study-concept"><dt>Slices</dt><dd>Each compute node is divided into slices. Each slice uses part of the node’s resources to process a share of the work. If one slice gets most of the rows, it can delay the whole query.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html">Leader nodes, compute nodes, and slices</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/query-best-practices-redshift/data-warehouse-arch-components.html">How a query runs</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="day-5-redshift-storage-operations">Storage, S3 queries, and operations</summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Managed storage</dt><dd>RG and RA3 clusters keep warehouse data in Redshift Managed Storage. Compute and managed storage can scale independently.</dd></div>
+            <div class="study-concept"><dt>Spectrum</dt><dd>Query supported files in S3 through an external table. The files stay in S3. For example, join archived sales in S3 to a region table in Redshift.</dd></div>
+            <div class="study-concept"><dt>Scaling</dt><dd>Resize a provisioned cluster to change its baseline capacity. Redshift Serverless adjusts compute capacity as workload changes.</dd></div>
+            <div class="study-concept"><dt>Monitoring and recovery</dt><dd>Use CloudWatch for cluster metrics and Redshift query history to investigate slow queries. Use snapshots to restore data.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Provisioned clusters</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/c-spectrum-overview.html">Spectrum</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-capacity.html">Serverless capacity</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/metrics.html">Monitoring</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html">Snapshots</a></p>
+        </details>
+      </section>
+    </div>
+  </details>
 </template>
 
 <template id="deep-dives" data-dashboard-tab="DD">
