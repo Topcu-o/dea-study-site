@@ -80,10 +80,11 @@ function examList() {
     const local = exam?.exam_id === entry.exam_id && exam.version === entry.version ? state : saved(entry);
     const submitted = Boolean(local?.result);
     const imported = entry.completed === true;
+    const shared = Boolean(entry.review);
     const superseded = entry.version !== latest.get(entry.exam_id);
-    const status = submitted ? "Completed on this device" : imported ? "Result imported" :
+    const status = shared ? "Completed" : submitted ? "Completed on this device" : imported ? "Result imported" :
       superseded ? "Older version" : local ? "In progress on this device" : "Available";
-    const group = submitted || imported || superseded ? "previous" :
+    const group = shared || submitted || imported || superseded ? "previous" :
       entry.type === "cumulative" ? "morning" : entry.type;
     const card = el("article", undefined, "card");
     card.append(
@@ -93,8 +94,8 @@ function examList() {
     );
     const actions = el("div", undefined, "actions");
     actions.append(el("small", status));
-    if (submitted || (!imported && (!superseded || local))) {
-      const label = submitted ? "View results" : local ? "Resume" : "Start";
+    if (shared || submitted || (!imported && (!superseded || local))) {
+      const label = shared || submitted ? "View results" : local ? "Resume" : "Start";
       actions.append(button(label, () => openExam(entry), true));
     }
     card.append(actions);
@@ -102,7 +103,7 @@ function examList() {
   }
   const visible = [...sections.values()].filter(section => section.children.length > 1);
   return [
-    el("p", "Progress is saved in this browser.", "muted"),
+    el("p", "In-progress answers are saved in this browser. Published reviews appear on every device.", "muted"),
     ...(visible.length ? visible : [el("p", "No exams have been published yet.")]),
   ];
 }
@@ -192,9 +193,11 @@ async function openExam(entry) {
       throw new Error("The exam does not match the dashboard.");
     }
     exam = fetched;
-    state = current || saved(entry) || newState();
-    if (state.result) renderResults();
+    state = current || saved(entry);
+    if (entry.review) renderResults(entry.review, true);
+    else if (state?.result) renderResults(state.result);
     else {
+      state ??= newState();
       renderQuestion();
       save();
     }
@@ -323,7 +326,7 @@ function renderSubmit() {
       unanswered: missing.map(question => question.id),
       comments: state.comments,
     };
-    renderResults();
+    renderResults(state.result);
     save();
   }, true));
   setView(el("h1", "Review & submit"), el("p", `${exam.questions.length - missing.length} of ${exam.questions.length} answered.`), list, commentLabel, actions);
@@ -360,14 +363,8 @@ function reviewAnswers(question, answer) {
   return [correct, others];
 }
 
-function renderResults() {
-  const result = state.result;
+function resultExport(result) {
   const payload = JSON.stringify(result, null, 2);
-  const grades = exam.questions.map(question => gradeQuestion(question, result.answers[question.id]));
-  const correct = grades.filter(Boolean).length;
-  const incompleteCount = result.unanswered.length;
-  const guessed = exam.questions.filter(question => !result.unanswered.includes(question.id) && result.answers[question.id].guessed).length;
-  const total = grades.length;
   const details = el("details");
   details.append(el("summary", "Show result JSON"));
   const fallback = el("textarea");
@@ -393,6 +390,18 @@ function renderResults() {
   // A data URL avoids an object URL expiring while Safari handles a download.
   download.href = `data:application/json;charset=utf-8,${encodeURIComponent(payload)}`;
   actions.append(download);
+  return [el("p", "Export your results for Codex to import.", "muted"), actions, details];
+}
+
+function renderResults(result, shared = false) {
+  const grades = exam.questions.map(question => gradeQuestion(question, result.answers[question.id]));
+  const correct = grades.filter(Boolean).length;
+  const incompleteCount = result.unanswered.length;
+  const guessed = exam.questions.filter(question => !result.unanswered.includes(question.id) && result.answers[question.id].guessed).length;
+  const total = grades.length;
+  const resultActions = shared
+    ? state?.result ? [button("View this device’s results", () => renderResults(state.result))] : []
+    : resultExport(result);
   const topicTable = el("table");
   const header = topicTable.createTHead().insertRow();
   header.append(el("th", "Topic"), el("th", "Correct"), el("th", "Guessed"));
@@ -436,8 +445,8 @@ function renderResults() {
     el("h1", exam.title),
     el("p", `${correct}/${total} · ${(100 * correct / total).toFixed(1)}%`, "score"),
     el("p", `${correct} correct · ${total - correct - incompleteCount} incorrect · ${incompleteCount} incomplete · ${guessed} guessed`),
-    el("p", "Export your results for Codex to import.", "muted"),
-    actions, details,
+    ...resultActions,
+    ...(result.comments ? [el("h2", "Comments"), el("p", result.comments)] : []),
     el("h2", "Performance by topic"), topicTable,
     ...(concepts.size ? [el("h2", "Concepts to review"), conceptList] : []),
     el("h2", "Answers and explanations"), ...answers,

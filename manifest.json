@@ -44,7 +44,122 @@
       ],
       "duration_minutes": 24,
       "question_count": 15,
-      "url": "exams/day-3-storage-2026-12-13.v1.json"
+      "url": "exams/day-3-storage-2026-12-13.v1.json",
+      "review": {
+        "answers": {
+          "day-3-storage-2026-12-13-consistent-read": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-compact-tables": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-table-tiering": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-read-replica": {
+            "selected": [
+              "c",
+              "b"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-3-storage-2026-12-13-table-discovery": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-3-storage-2026-12-13-storage-growth": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-attach-volume": {
+            "selected": [
+              "d"
+            ],
+            "guessed": true,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-grow-filesystem": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-3-storage-2026-12-13-burst-credits": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-unpredictable-traffic": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-plan-and-assignment": {
+            "selected": [
+              "a",
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-restore-evidence": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-shared-directory": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-3-storage-2026-12-13-recover-disk": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-3-storage-2026-12-13-choose-managed-tables": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": true
+          }
+        },
+        "unanswered": [
+          "day-3-storage-2026-12-13-grow-filesystem"
+        ],
+        "comments": "Q 15 isnt it called s3 tables if its managed by aws"
+      }
     },
     {
       "exam_id": "morning-2026-12-14",
