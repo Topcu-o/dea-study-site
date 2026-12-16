@@ -334,7 +334,122 @@
       ],
       "duration_minutes": 25,
       "question_count": 15,
-      "url": "exams/day-4-databases-2026-12-15.v1.json"
+      "url": "exams/day-4-databases-2026-12-15.v1.json",
+      "review": {
+        "answers": {
+          "day-4-databases-2026-12-15-key-range": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-4-databases-2026-12-15-empty-page": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-index-pressure": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-same-partition-index": {
+            "selected": [
+              "b",
+              "d"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-4-databases-2026-12-15-bulk-retry": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-stream-image": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-cache-consistency": {
+            "selected": [
+              "c",
+              "a"
+            ],
+            "guessed": true,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-lock-read": {
+            "selected": [
+              "a"
+            ],
+            "guessed": true,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-backup-window": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-report-endpoints": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-restore-cql": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-graph-language": {
+            "selected": [
+              "b",
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-document-migration": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "day-4-databases-2026-12-15-cache-primary": {
+            "selected": [
+              "c",
+              "a"
+            ],
+            "guessed": false,
+            "flagged": true
+          },
+          "day-4-databases-2026-12-15-choose-time-series": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false
+          }
+        },
+        "unanswered": [],
+        "comments": "Q1 indont get it what system is this its not dynamodb it has pk sk as primary amd sort key but yours say prtitiom key and sort key\n\nQ4 why did you mention strongly consistent read at all\nAlso what do you mean by Data for any one customer stays well within the item collection limit.\n\nQ5 wtf you mean low level An import sends a batch of DynamoDB puts through the low-level API\n\nQ7 remind me of dax what is being tested here\nQ8 what is even read commitwd and do i need to know innodb? I guess commitred makes sure to wait after the lock? This wansy in my study. For read means it allows others to read this was in stufy material\n\nQ9 serves customers around the clock meaningv\n\nQ12 would i ever be asked such memorization question in exam about this?\n\nQ15 didnt you already answer 1. Part of wuestion in the question??\n"
+      }
     },
     {
       "exam_id": "morning-2026-12-15",
