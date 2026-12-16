@@ -1466,6 +1466,150 @@
   </details>
 </template>
 
+<template id="review-notes" data-dashboard-tab="Review notes">
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 1</span>
+      <span class="study-day-title">Data engineering fundamentals</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Data pipelines</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>ETL and ELT</dt><dd>First name the destination. ETL transforms the data before loading it into that destination. ELT loads the raw data there first and transforms it later.</dd></div>
+          <div class="study-concept"><dt>Change data capture</dt><dd>Change data capture (CDC) records inserts, updates, and deletes as they happen. You can use CDC as the input to an ETL or ELT pipeline.</dd></div>
+          <div class="study-concept"><dt>Data skew and stragglers</dt><dd>If one key has far more records than the others, the worker processing that key can finish last and delay the whole stage. Adding workers can leave the overloaded group unchanged.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html">AWS DMS change data capture</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html">AWS Glue guidance on skew</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Data modeling</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Star schema</dt><dd>Start with what one fact row represents. For example, one row per order line lets you calculate product sales by day. If you store only daily totals, you cannot recover individual order lines from those totals.</dd></div>
+          <div class="study-concept"><dt>Lakehouse layers</dt><dd>S3 holds the files. Parquet defines how data is stored inside each file. A table format such as Iceberg can track snapshots and schema changes across the files.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 2</span>
+      <span class="study-day-title">Amazon S3 and Athena</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Storage classes and lifecycle</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Standard-IA charges</dt><dd>Standard-IA has a 128 KB minimum billable object size and a 30-day minimum billed duration in the class. These affect the bill. A lifecycle rule can make an object eligible for transition on day zero.</dd></div>
+          <div class="study-concept"><dt>Access and restore</dt><dd>Standard-IA gives immediate access. With Glacier Flexible Retrieval, start a restore before reading the object, even if you choose expedited retrieval.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">S3 storage classes</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html">S3 lifecycle transitions</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/07/s3-removes-30-day-transitions-standard-ia-one-zone-ia/">AWS transition update</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Athena file layout</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Partitions and small files</dt><dd>A date filter can let Athena skip unrelated partitions. Compact many tiny files into larger Parquet files to reduce file-handling overhead. Parquet also lets Athena read the columns it needs.</dd></div>
+          <div class="study-concept"><dt>CREATE TABLE AS SELECT</dt><dd>In Athena, CTAS creates a table and writes query results to S3. For example, use it to create a Parquet copy of a CSV dataset.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">Athena data optimization</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/ctas.html">Athena CTAS</a></p>
+      </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 3</span>
+      <span class="study-day-title">Storage and backup</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Amazon EBS</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Resize a Linux volume</dt><dd>After increasing the EBS volume size, check the Linux partition. If the partition still has its old size, extend it first. Then extend the file system to use the extra space.</dd></div>
+          <div class="study-concept"><dt>Recover in another Availability Zone</dt><dd>An EBS volume and its EC2 instance must be in the same Availability Zone. For recovery in a different zone in the same Region, create a new volume there from your snapshot and attach it.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html">Extend a Linux file system</a> · <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html">Create an EBS volume</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Amazon S3 Tables</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Table buckets and Iceberg</dt><dd>Amazon S3 Tables is the AWS feature. A table bucket holds the tables. Apache Iceberg is the table format. S3 handles table maintenance.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html">Amazon S3 Tables</a></p>
+      </section>
+    </div>
+  </details>
+  <details class="study-day" open>
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 4</span>
+      <span class="study-day-title">Databases</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Amazon DynamoDB</h2>
+        <details class="study-video" open>
+          <summary class="study-video-heading">Primary keys and secondary indexes</summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Partition key and sort key</dt><dd>Together, they form a composite primary key. Use customer ID to group orders. Use order time followed by order ID to query a date range and distinguish orders placed at the same time.</dd></div>
+            <div class="study-concept"><dt>LSI or GSI for shipment time?</dt><dd>Both index types can use customer ID and shipment time. Choose an LSI for a new table when support staff need strongly consistent results and the data fits the LSI limit. A GSI can reuse customer ID or use a different partition key.</dd></div>
+            <div class="study-concept"><dt>When to use a GSI</dt><dd>Use a GSI when a short delay is acceptable and you need to add the index to an existing table, avoid imposing the LSI size limit, or give the index its own provisioned capacity. An LSI must be created with the table and shares its capacity.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html">DynamoDB keys</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html">Compare secondary indexes</a> · <a href="https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/perf_data_implement_strategies_to_improve_query_performance.html">Well-Architected query guidance</a></p>
+        </details>
+        <details class="study-video" open>
+          <summary class="study-video-heading">Item size, projections, and capacity</summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>400 KB per item</dt><dd>One item can be up to 400 KB, including all attribute names and values.</dd></div>
+            <div class="study-concept"><dt>10 GB for one partition key value</dt><dd>On a table with an LSI, add all of one customer's orders and their entries in all LSIs. If the orders total 8 GB and the index entries total 2 GB, that customer has reached the limit. Other customers have separate limits.</dd></div>
+            <div class="study-concept"><dt>Why index entries can be smaller</dt><dd>A projection controls which extra fields the index stores. For example, keep only the required keys and order status. A full projection copies every field and can take up about as much space as the original items.</dd></div>
+            <div class="study-concept"><dt>4 KB reads and 1 KB writes</dt><dd>These are capacity steps. Reading one 6 KB item rounds up to 8 KB and uses 2 read units with strong consistency or 1 read unit with eventual consistency. A standard 1.6 KB write rounds up to 2 KB and uses 2 write units.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html">DynamoDB limits</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html">LSI projections and limits</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html">Read and write capacity</a></p>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading">DAX and batch writes</summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>DynamoDB Accelerator (DAX)</dt><dd>Cache catalog reads that can tolerate slightly old data. For a stock check that must reflect completed writes, request a strongly consistent read. DAX forwards it to DynamoDB and skips caching the response.</dd></div>
+            <div class="study-concept"><dt>Batch write retries</dt><dd><code>BatchWriteItem</code> submits several writes in one call. If the response includes <code>UnprocessedItems</code>, wait and retry only those entries. Increase the wait if they keep failing.</dd></div>
+          </dl>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html">DAX consistency</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html">BatchWriteItem</a></p>
+        </details>
+      </section>
+      <section class="study-group">
+        <h2>Amazon RDS for MySQL</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Plain reads and locking reads</dt><dd>In InnoDB at <code>READ COMMITTED</code>, a plain <code>SELECT</code> can see the last committed version while another transaction holds a <code>SELECT ... FOR UPDATE</code> lock on the row. A competing update or locking read can wait.</dd></div>
+          <div class="study-concept"><dt>Backup window for a 24-hour service</dt><dd>Check CloudWatch <code>WriteIOPS</code> on typical days. Schedule backups during the daily period with the fewest storage writes per second.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL transaction isolation</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html">RDS backup guidance</a></p>
+      </section>
+      <section class="study-group">
+        <h2>Purpose-built databases</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>ElastiCache and MemoryDB</dt><dd>Use ElastiCache for a fast copy of a catalog that PostgreSQL owns. Use MemoryDB for an in-memory Redis OSS-compatible primary database, such as a leaderboard that needs durable scores.</dd></div>
+          <div class="study-concept"><dt>Neptune and Timestream</dt><dd>Use Neptune to follow links between accounts and devices. Use a time-series database such as Timestream to calculate five-minute sensor averages. In Neptune, Gremlin and openCypher query property graphs. SPARQL queries RDF graphs.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/related-services-choose-between-memorydb-and-redis.html">Compare ElastiCache and MemoryDB</a> · <a href="https://docs.aws.amazon.com/neptune/latest/userguide/get-started-access-graph.html">Neptune query languages</a> · <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html">Timestream for LiveAnalytics</a></p>
+      </section>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
+      <span class="study-day-number">Day 5</span>
+      <span class="study-day-title">Amazon Redshift</span>
+    </summary>
+    <div class="study-videos">
+      <section class="study-group">
+        <h2>Query execution</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>Leader, compute nodes, and slices</dt><dd>For <code>SELECT SUM(amount) FROM sales</code>, the leader plans the query. Slices inside the compute nodes sum their assigned data in parallel. The leader combines the partial sums and returns the total.</dd></div>
+          <div class="study-concept"><dt>What the compiled code does</dt><dd>Redshift can generate C++ for a part of the plan and compile it into an object file (<code>.o</code>) for the engine to use. It can reuse cached code or start with pre-built operations while it compiles optimized code in the background.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/query-lifecycle-redshift/query-processing.html">Query execution diagram</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/c-query-performance.html">Code compilation and caching</a></p>
+      </section>
+    </div>
+  </details>
+</template>
+
 <template id="deep-dives" data-dashboard-tab="DD">
   <details class="study-day">
     <summary class="study-day-heading">
