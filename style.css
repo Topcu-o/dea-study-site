@@ -216,6 +216,7 @@ summary { cursor: pointer; min-height: 2.75rem; display: list-item; padding-bloc
 .score { font-size: 2rem; font-weight: 750; }
 .review-links { padding-left: 1.35rem; }
 .review-question { font-weight: 650; }
+.feedback-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .review-correct, .review-others { margin-block: 1rem; }
 .review-correct {
   background: var(--selected);

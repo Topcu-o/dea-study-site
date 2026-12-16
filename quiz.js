@@ -291,6 +291,15 @@ function renderQuestion() {
     toggle("Guessed or uncertain", answer.guessed, checked => { answer.guessed = checked; save(); }),
     toggle("Flag for review", answer.flagged, checked => { answer.flagged = checked; save(); }),
   );
+  const feedbackLabel = el("label", "Feedback on this question (optional)");
+  const feedbackInput = el("textarea");
+  feedbackInput.value = answer.feedback ?? "";
+  feedbackInput.addEventListener("input", () => {
+    if (feedbackInput.value) answer.feedback = feedbackInput.value;
+    else delete answer.feedback;
+    save();
+  });
+  feedbackLabel.append(feedbackInput);
   function go(index) {
     state.index = index;
     renderQuestion();
@@ -303,7 +312,7 @@ function renderQuestion() {
   navigation.append(previous);
   if (!last) navigation.append(button("Review", renderSubmit));
   navigation.append(last ? button("Review & submit", renderSubmit, true) : button("Next", () => go(state.index + 1), true));
-  setView(title, indicator, progress, options, marks, navigation);
+  setView(title, indicator, progress, options, marks, feedbackLabel, navigation);
 }
 
 function renderSubmit() {
@@ -315,6 +324,7 @@ function renderSubmit() {
     const labels = [incomplete(question) ? "incomplete" : "answered"];
     if (answer.flagged) labels.push("flagged");
     if (answer.guessed) labels.push("uncertain");
+    if (answer.feedback?.trim()) labels.push("feedback added");
     row.append(button(`Question ${index + 1} · ${labels.join(", ")}`, () => {
       state.index = index;
       renderQuestion();
@@ -322,11 +332,6 @@ function renderSubmit() {
     }));
     list.append(row);
   });
-  const commentLabel = el("label", "Comments (optional)");
-  const input = el("textarea");
-  input.value = state.comments;
-  input.addEventListener("input", () => { state.comments = input.value; save(); });
-  commentLabel.append(input);
   const actions = el("div", undefined, "actions toolbar");
   actions.append(button("Back to exam", renderQuestion), button("Submit exam", () => {
     if (missing.length && !window.confirm(`Submit with ${missing.length} incomplete question(s)?`)) return;
@@ -339,12 +344,18 @@ function renderSubmit() {
       submitted_at: new Date().toISOString(),
       answers: state.answers,
       unanswered: missing.map(question => question.id),
-      comments: state.comments,
+      ...(state.comments ? { comments: state.comments } : {}),
     };
     renderResults(state.result);
     save();
   }, true));
-  setView(el("h1", "Review & submit"), el("p", `${exam.questions.length - missing.length} of ${exam.questions.length} answered.`), list, commentLabel, actions);
+  setView(
+    el("h1", "Review & submit"),
+    el("p", `${exam.questions.length - missing.length} of ${exam.questions.length} answered.`),
+    list,
+    ...(state.comments ? [el("h2", "Saved exam comments"), el("p", state.comments, "feedback-text")] : []),
+    actions,
+  );
 }
 
 function gradeQuestion(question, answer) {
@@ -441,6 +452,7 @@ function renderResults(result, shared = false) {
     card.append(
       el("h3", `${index + 1}. ${status}${answer.guessed ? " · uncertain" : ""}${answer.flagged ? " · flagged" : ""}`),
       el("p", question.text, "review-question"),
+      ...(answer.feedback?.trim() ? [el("h4", "Your feedback"), el("p", answer.feedback, "feedback-text")] : []),
       ...reviewAnswers(question, answer),
     );
     if (!answer.selected.length) card.append(el("p", "You left this question blank.", "muted"));
@@ -462,7 +474,7 @@ function renderResults(result, shared = false) {
     el("p", `${correct}/${total} · ${(100 * correct / total).toFixed(1)}%`, "score"),
     el("p", `${correct} correct · ${total - correct - incompleteCount} incorrect · ${incompleteCount} incomplete · ${guessed} guessed`),
     ...resultActions,
-    ...(result.comments ? [el("h2", "Comments"), el("p", result.comments)] : []),
+    ...(result.comments ? [el("h2", "Comments"), el("p", result.comments, "feedback-text")] : []),
     el("h2", "Performance by topic"), topicTable,
     ...(concepts.size ? [el("h2", "Concepts to review"), conceptList] : []),
     el("h2", "Answers and explanations"), ...answers,
