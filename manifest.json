@@ -465,7 +465,88 @@
       ],
       "duration_minutes": 15,
       "question_count": 10,
-      "url": "exams/morning-2026-12-15.v1.json"
+      "url": "exams/morning-2026-12-15.v1.json",
+      "review": {
+        "answers": {
+          "morning-2026-12-15-conversion-order": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "morning-2026-12-15-store-fact": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false,
+            "feedback": "What does b mean here\nHow does it work if when your data is partitioned by store id but you want to query by storr name in terms of efficiency etc if i map them from another table is it still efficient"
+          },
+          "morning-2026-12-15-lakehouse-capabilities": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false,
+            "feedback": "What is this q testing"
+          },
+          "morning-2026-12-15-short-retention": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": true,
+            "feedback": "Pretty bas question design bcs a and d are smae so i know answer is not a and d \nWill this exam test me on such memorization thing if ia standard is charging minimum duration??? Research internet"
+          },
+          "morning-2026-12-15-month-files": {
+            "selected": [
+              "a",
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "morning-2026-12-15-hot-index": {
+            "selected": [
+              "c"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "morning-2026-12-15-lock-cycle": {
+            "selected": [
+              "d"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "morning-2026-12-15-standby-reports": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false,
+            "feedback": "Not sure what this quewtion is trying to teach"
+          },
+          "morning-2026-12-15-multipart-incomplete": {
+            "selected": [
+              "b"
+            ],
+            "guessed": false,
+            "flagged": false
+          },
+          "morning-2026-12-15-cloudwatch-encryption": {
+            "selected": [
+              "a"
+            ],
+            "guessed": false,
+            "flagged": false,
+            "feedback": "What this q is testing"
+          }
+        },
+        "unanswered": []
+      }
     }
   ]
 }

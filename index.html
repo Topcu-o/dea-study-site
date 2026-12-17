@@ -1486,8 +1486,10 @@
         <h2>Data modeling</h2>
         <dl class="study-concepts">
           <div class="study-concept"><dt>Star schema</dt><dd>Start with what one fact row represents. For example, one row per order line lets you calculate product sales by day. If you store only daily totals, you cannot recover individual order lines from those totals.</dd></div>
-          <div class="study-concept"><dt>Lakehouse layers</dt><dd>S3 holds the files. Parquet defines how data is stored inside each file. A table format such as Iceberg can track snapshots and schema changes across the files.</dd></div>
+          <div class="study-concept"><dt>Store attributes and sales measures</dt><dd>Each sale line stores a store ID and a revenue amount. Revenue is a measure you can add up. The store dimension supplies the store name and region when you join on the store ID.</dd></div>
+          <div class="study-concept"><dt>Lakehouse layers</dt><dd>S3 holds the files. Parquet defines how data is stored inside each file. Iceberg tracks the files that belong to each committed table version. A shared catalog such as AWS Glue Data Catalog helps compatible engines find the same table.</dd></div>
         </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction-to-apache-iceberg-on-aws.html">Apache Iceberg on AWS</a></p>
       </section>
     </div>
   </details>
@@ -1501,17 +1503,26 @@
         <h2>Storage classes and lifecycle</h2>
         <dl class="study-concepts">
           <div class="study-concept"><dt>Standard-IA charges</dt><dd>Standard-IA has a 128 KB minimum billable object size and a 30-day minimum billed duration in the class. These affect the bill. A lifecycle rule can make an object eligible for transition on day zero.</dd></div>
+          <div class="study-concept"><dt>Short retention</dt><dd>Delete a 256 KB object after 10 days in Standard-IA and the storage bill covers the 10 days plus the remaining 20 days. Include that charge when you compare storage classes for short-lived data.</dd></div>
           <div class="study-concept"><dt>Access and restore</dt><dd>Standard-IA gives immediate access. With Glacier Flexible Retrieval, start a restore before reading the object, even if you choose expedited retrieval.</dd></div>
         </dl>
-        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">S3 storage classes</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html">S3 lifecycle transitions</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/07/s3-removes-30-day-transitions-standard-ia-one-zone-ia/">AWS transition update</a></p>
+        <p class="study-source study-keywords-source"><a href="https://aws.amazon.com/s3/pricing/">S3 pricing</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">S3 storage classes</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html">S3 lifecycle transitions</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/07/s3-removes-30-day-transitions-standard-ia-one-zone-ia/">AWS transition update</a></p>
       </section>
       <section class="study-group">
         <h2>Athena file layout</h2>
         <dl class="study-concepts">
           <div class="study-concept"><dt>Partitions and small files</dt><dd>A date filter can let Athena skip unrelated partitions. Compact many tiny files into larger Parquet files to reduce file-handling overhead. Parquet also lets Athena read the columns it needs.</dd></div>
+          <div class="study-concept"><dt>Filter a partitioned fact table by store name</dt><dd>Look up the name in the store dimension and filter the sales table on the matching store IDs. If you use a single join, Athena can sometimes use the matching IDs to skip unrelated partitions at run time. Check the query plan and compare bytes scanned.</dd></div>
           <div class="study-concept"><dt>CREATE TABLE AS SELECT</dt><dd>In Athena, CTAS creates a table and writes query results to S3. For example, use it to create a Parquet copy of a CSV dataset.</dd></div>
         </dl>
-        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">Athena data optimization</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/ctas.html">Athena CTAS</a></p>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">Athena data optimization</a> · <a href="https://aws.amazon.com/blogs/big-data/top-10-performance-tuning-tips-for-amazon-athena/">Athena tuning tips</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/ctas.html">Athena CTAS</a></p>
+      </section>
+      <section class="study-group">
+        <h2>S3 default encryption</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>New uploads and stored objects</dt><dd>After you change the bucket default from SSE-S3 to SSE-KMS, new uploads without an encryption setting use SSE-KMS. Existing objects retain their encryption. To apply SSE-KMS to those objects, copy them with the required encryption setting.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html">S3 default encryption</a></p>
       </section>
     </div>
   </details>
@@ -1573,6 +1584,13 @@
           </dl>
           <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html">DAX consistency</a> · <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html">BatchWriteItem</a></p>
         </details>
+      </section>
+      <section class="study-group">
+        <h2>Amazon RDS Multi-AZ deployments</h2>
+        <dl class="study-concepts">
+          <div class="study-concept"><dt>DB instance and DB cluster</dt><dd>A Multi-AZ DB instance has one standby for failover. A Multi-AZ DB cluster has one writer and two readable standbys that can take over if the writer fails. Use the cluster reader endpoint for reports.</dd></div>
+        </dl>
+        <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">RDS Multi-AZ deployment types</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts-connection-management.html">RDS cluster endpoints</a></p>
       </section>
       <section class="study-group">
         <h2>Amazon RDS for MySQL</h2>
