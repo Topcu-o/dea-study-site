@@ -635,6 +635,22 @@
               <dd>S3 Intelligent-Tiering can move eligible objects between access tiers as usage changes.</dd>
             </div>
           </dl>
+          <table class="study-keywords">
+            <caption>S3 storage billing minimums</caption>
+            <thead>
+              <tr><th scope="col">Storage class</th><th scope="col">Minimum duration</th><th scope="col">Minimum billable size</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Standard-IA and One Zone-IA</th><td>30 days</td><td>128 KB</td></tr>
+              <tr><th scope="row">Glacier Instant Retrieval</th><td>90 days</td><td>128 KB</td></tr>
+              <tr><th scope="row">Glacier Flexible Retrieval</th><td>90 days</td><td>None*</td></tr>
+              <tr><th scope="row">Glacier Deep Archive</th><td>180 days</td><td>None*</td></tr>
+              <tr><th scope="row">Standard, Intelligent-Tiering, Express One Zone, and Reduced Redundancy</th><td>None</td><td>None</td></tr>
+            </tbody>
+          </table>
+          <p class="study-keywords-source">* Each archived object adds 40 KB of billable metadata. S3 bills 8 KB at the Standard rate and 32 KB at the archive rate. This also applies to the two optional Intelligent-Tiering archive tiers.</p>
+          <p class="study-keywords-source">Intelligent-Tiering objects under 128 KB stay in Frequent Access. By default, S3 Lifecycle also skips transitions for objects under 128 KB. A size filter can override the Lifecycle default.</p>
+          <p class="study-source study-keywords-source"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-compare">S3 storage classes</a> · <a href="https://aws.amazon.com/s3/pricing/">S3 pricing</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html">S3 Lifecycle transitions</a></p>
         </details>
         <details class="study-video">
           <summary class="study-video-heading">
