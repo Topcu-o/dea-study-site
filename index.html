@@ -1690,6 +1690,21 @@
           <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/c_load_compression_hidden_cols.html">Narrow tables</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_Loading_tables_auto_compress.html">Automatic compression</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/cross-region-snapshot-copy.html">Snapshot copy</a> · <a href="https://aws.amazon.com/blogs/big-data/join-amazon-redshift-and-amazon-rds-postgresql-with-dblink/">PostgreSQL dblink</a></p>
         </div>
       </details>
+      <details class="study-video">
+        <summary class="study-video-heading">What does VACUUM do after a DELETE?</summary>
+        <div class="study-videos">
+          <p>After a delete commits, new queries no longer see the deleted rows. The rows still occupy space in storage blocks. A vacuum can pack the remaining rows together and reclaim space. Redshift runs delete cleanup automatically in the background.</p>
+          <p>For a manual vacuum, choose the mode for the job.</p>
+          <ul>
+            <li><code>DELETE ONLY</code> reclaims space.</li>
+            <li><code>SORT ONLY</code> restores sort order to help queries skip blocks.</li>
+            <li><code>FULL</code> handles both jobs. It is the default.</li>
+            <li><code>REINDEX</code> analyzes the values in an interleaved sort key, then runs a full vacuum.</li>
+            <li><code>RECLUSTER</code> sorts unsorted portions and leaves them separate from the already sorted portion.</li>
+          </ul>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/r_VACUUM_command.html">Redshift VACUUM</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html">Automatic vacuum and sorting</a></p>
+        </div>
+      </details>
     </div>
   </details>
   <details class="study-day">
