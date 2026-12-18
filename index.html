@@ -1647,6 +1647,53 @@
 <template id="deep-dives" data-dashboard-tab="DD">
   <details class="study-day">
     <summary class="study-day-heading">
+      <h2 id="dd-redshift-data-flows" class="study-day-title">Redshift data flows</h2>
+    </summary>
+    <div class="study-videos">
+      <details class="study-video" open>
+        <summary class="study-video-heading">Load, export, or move data inside Redshift</summary>
+        <div class="study-videos">
+          <ul>
+            <li>Use <strong><code>COPY</code></strong> to bulk load S3 files into an existing table in parallel. Give Redshift an IAM role with read access. Use an S3 prefix for matching files or an optional JSON manifest for an exact list.</li>
+            <li>Use <strong><code>UNLOAD</code></strong> to write the result of a <code>SELECT</code> to S3 files. Give Redshift an IAM role with write access.</li>
+            <li>For data already in Redshift, <strong><code>INSERT INTO ... SELECT</code></strong> adds rows to an existing table. <strong><code>CREATE TABLE AS SELECT</code></strong> creates a new table and stores the query result in it.</li>
+          </ul>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/t_loading-tables-from-s3.html">COPY from S3</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html">UNLOAD</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_TABLE_AS.html">Create table as</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Choose automatic ingestion by source</summary>
+        <div class="study-videos">
+          <ul>
+            <li>Use <strong>S3 event integration and an auto-copy job</strong> to load new files as they arrive in S3.</li>
+            <li>Use <strong>Aurora zero-ETL</strong> to replicate table changes to Redshift in near real time.</li>
+            <li>Use <strong>Redshift streaming ingestion</strong> to read events from Kinesis Data Streams or Amazon MSK directly into a materialized view. The view stores the result in Redshift.</li>
+          </ul>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/loading-data-copy-job.html">S3 auto-copy</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.html">Aurora zero-ETL</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion.html">Streaming ingestion</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Keep S3 transfers on a private path</summary>
+        <div class="study-videos">
+          <p>Enhanced VPC routing sends <code>COPY</code> and <code>UNLOAD</code> traffic through your VPC. For private transfers to S3 in the same AWS Region, add an S3 gateway endpoint and configure the route tables and permissions.</p>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html">Enhanced VPC routing</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-working-with-endpoints.html">VPC endpoints</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">Other lecture terms at a glance</summary>
+        <div class="study-videos">
+          <ul>
+            <li>A <strong>single <code>COPY</code> transaction</strong> helps compress hidden columns when loading a table with many rows and few columns. <code>COMPUPDATE</code> can choose column compression when loading an empty table.</li>
+            <li>To use your own KMS key for a provisioned cluster’s <strong>cross-Region snapshot copy</strong>, create a grant in the destination Region. Select the grant when you enable copies in the source Region.</li>
+            <li><strong><code>dblink</code></strong> is a PostgreSQL extension that can issue a query to Redshift from PostgreSQL.</li>
+          </ul>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/c_load_compression_hidden_cols.html">Narrow tables</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_Loading_tables_auto_compress.html">Automatic compression</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/cross-region-snapshot-copy.html">Snapshot copy</a> · <a href="https://aws.amazon.com/blogs/big-data/join-amazon-redshift-and-amazon-rds-postgresql-with-dblink/">PostgreSQL dblink</a></p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="study-day">
+    <summary class="study-day-heading">
       <h2 id="dd-rds-aurora" class="study-day-title">RDS and Aurora quick cards</h2>
     </summary>
     <div class="study-videos">
