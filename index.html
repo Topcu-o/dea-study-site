@@ -1691,9 +1691,10 @@
         </div>
       </details>
       <details class="study-video">
-        <summary class="study-video-heading">What does VACUUM do after a DELETE?</summary>
+        <summary class="study-video-heading">When does a table need VACUUM?</summary>
         <div class="study-videos">
-          <p>After a delete commits, new queries no longer see the deleted rows. The rows still occupy space in storage blocks. A vacuum can pack the remaining rows together and reclaim space. Redshift runs delete cleanup automatically in the background.</p>
+          <p>Suppose you delete a year of sales. Reports stop showing those sales after the delete commits. The deleted data still takes up space. A vacuum packs the remaining data into fewer blocks when possible and frees space.</p>
+          <p>Redshift normally reclaims space and sorts data in the background. Run a manual vacuum on the affected table if you need space back sooner after a large delete or if a large out-of-order load slows reports that filter on the sort key. For slow scans, check <code>vacuum_sort_benefit</code> in <code>SVV_TABLE_INFO</code>.</p>
           <p>For a manual vacuum, choose the mode for the job.</p>
           <ul>
             <li><code>DELETE ONLY</code> reclaims space.</li>
@@ -1703,6 +1704,17 @@
             <li><code>RECLUSTER</code> sorts unsorted portions and leaves them separate from the already sorted portion.</li>
           </ul>
           <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/r_VACUUM_command.html">Redshift VACUUM</a> · <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html">Automatic vacuum and sorting</a></p>
+        </div>
+      </details>
+      <details class="study-video">
+        <summary class="study-video-heading">How small is too small for Redshift?</summary>
+        <div class="study-videos">
+          <p>AWS gives no universal cutoff in rows or GB. Judge the workload by what queries do, how often they run, and how much data they scan.</p>
+          <ul>
+            <li>A 50 MB order database with frequent single-row lookups and updates fits RDS or Aurora. For occasional SQL on a 50 MB file already in S3, Athena can be simpler.</li>
+            <li>A 50 KB store lookup table fits inside a Redshift data warehouse when reports join it to years of sales. Redshift can also run smaller analytics workloads in Serverless.</li>
+          </ul>
+          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/welcome.html">Redshift overview</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-capacity.html">Serverless capacity</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/what-is.html">Athena overview</a></p>
         </div>
       </details>
     </div>
