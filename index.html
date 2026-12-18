@@ -1709,12 +1709,12 @@
       <details class="study-video">
         <summary class="study-video-heading">How small is too small for Redshift?</summary>
         <div class="study-videos">
-          <p>AWS gives no universal cutoff in rows or GB. Judge the workload by what queries do, how often they run, and how much data they scan.</p>
+          <p>Hundreds of GB can be modest for a data warehouse. AWS describes 100 GB as relatively small in one Redshift analytics benchmark. Use that as a point of reference. Choose a service based on what queries do and how often they run.</p>
           <ul>
-            <li>A 50 MB order database with frequent single-row lookups and updates fits RDS or Aurora. For occasional SQL on a 50 MB file already in S3, Athena can be simpler.</li>
-            <li>A 50 KB store lookup table fits inside a Redshift data warehouse when reports join it to years of sales. Redshift can also run smaller analytics workloads in Serverless.</li>
+            <li>Redshift can fit 500 GB of sales data that backs daily dashboards with repeated joins and summaries.</li>
+            <li>Athena can be simpler for occasional queries on 500 GB of Parquet already stored in S3, especially when filters let it read only a fraction of the data.</li>
           </ul>
-          <p class="study-source"><a href="https://docs.aws.amazon.com/redshift/latest/dg/welcome.html">Redshift overview</a> · <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-capacity.html">Serverless capacity</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/what-is.html">Athena overview</a></p>
+          <p class="study-source"><a href="https://aws.amazon.com/blogs/big-data/amazon-redshift-delivers-faster-performance-for-bi-dashboards-and-real-time-analytics/">AWS 100 GB Redshift benchmark</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">Athena scan optimization</a></p>
         </div>
       </details>
     </div>
