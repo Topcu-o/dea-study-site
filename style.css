@@ -323,3 +323,19 @@ td, th { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid var(
 .dd-keys li { background: var(--selected); padding: .25rem .55rem; border-radius: .35rem; }
 .dd-math { padding-inline-start: 1.3rem; }
 .dd-math li + li { margin-top: .45rem; }
+
+.study-group.takeaways { margin-top: .25rem; }
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+}
+.takeaway-grid article {
+  padding: .9rem;
+  background: var(--selected);
+  border-radius: .7rem;
+  overflow-wrap: anywhere;
+}
+.takeaway-grid h3 { margin: 0 0 .25rem; font-size: .9rem; color: var(--muted); }
+.takeaway-grid a { color: var(--accent); font-weight: 750; }
+.takeaway-grid p { margin: .4rem 0 0; font-size: .95rem; }

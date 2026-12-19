@@ -1443,6 +1443,46 @@
       <span class="study-day-title">Amazon Redshift</span>
     </summary>
     <div class="study-videos">
+      <section class="study-group takeaways">
+        <h2>Quick takeaways</h2>
+        <div class="takeaway-grid">
+          <article>
+            <h3>More compute every night</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html">Resize the cluster</a>
+            <p>Use elastic resize if it supports the target size. Otherwise, use classic resize. Schedule the change for a predictable batch job.</p>
+          </article>
+          <article>
+            <h3>More history, same daily workload</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">RA3 managed storage</a>
+            <p>Size compute for the queries. Managed storage grows separately as you keep more years of sales data.</p>
+          </article>
+          <article>
+            <h3>Another Region needs live sales</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html">Producer → datashare → consumer</a>
+            <p>The producer chooses which objects to share. The consumer queries live data with its own compute. Skip the nightly export.</p>
+          </article>
+          <article>
+            <h3>Predict which customers will leave</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/dg/machine_learning.html">Training rows → model → prediction</a>
+            <p>Use <code>CREATE MODEL</code> in Redshift ML to train with SageMaker AI. Call the prediction function in SQL for new customers.</p>
+          </article>
+          <article>
+            <h3>Analyst can connect but cannot read</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html">Schema → table</a>
+            <p>Check <code>USAGE</code> on the schema and <code>SELECT</code> on the table. Grant only the access the analyst needs.</p>
+          </article>
+          <article>
+            <h3>Where do Serverless settings go?</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-workgroup-namespace.html">Namespace or workgroup?</a>
+            <p><strong>Namespace</strong> → databases and users.<br><strong>Workgroup</strong> → compute capacity and network settings.</p>
+          </article>
+          <article>
+            <h3>Dashboard repeats the same totals</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html">Query → stored totals → refresh</a>
+            <p>A materialized view saves the result. If sales arrive at noon and the last refresh was at 11, the view can still show the morning totals. Refresh after the load.</p>
+          </article>
+        </div>
+      </section>
       <section class="study-group">
         <h2>Redshift intro and architecture</h2>
         <details class="study-video">
