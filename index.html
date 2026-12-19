@@ -1444,46 +1444,55 @@
     </summary>
     <div class="study-videos">
       <section class="study-group takeaways">
-        <h2>Quick takeaways</h2>
-        <div class="takeaway-grid">
-          <article>
-            <h3>More compute every night</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html">Resize the cluster</a>
-            <p>Use elastic resize if it supports the target size. Otherwise, use classic resize. Schedule the change for a predictable batch job.</p>
-          </article>
-          <article>
-            <h3>Why choose RA3?</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Compute and storage scale independently</a>
-            <p><strong>More history</strong> → grow managed storage.<br><strong>More query work</strong> → size compute for the load.</p>
-            <p>Keep five years of sales instead of one. If reports still scan only yesterday’s sales, you can keep the same node count within storage limits.</p>
-          </article>
-          <article>
-            <h3>Another Region needs live sales</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html">Producer → datashare → consumer</a>
-            <p>The producer chooses which objects to share. The consumer queries live data with its own compute.</p>
-            <p><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-datasharing.html">Supported on both sides</a> → RA3, RG and Redshift Serverless. Sharing can cross accounts and Regions.</p>
-          </article>
-          <article>
-            <h3>Predict which customers will leave</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/dg/machine_learning.html">Training rows → model → prediction</a>
-            <p>Use <code>CREATE MODEL</code> in Redshift ML to train with SageMaker AI. Call the prediction function in SQL for new customers.</p>
-          </article>
-          <article>
-            <h3>Analyst can connect but cannot read</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html">Schema → table</a>
-            <p>Check <code>USAGE</code> on the schema and <code>SELECT</code> on the table. Grant only the access the analyst needs.</p>
-          </article>
-          <article>
-            <h3>Where do Serverless settings go?</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-workgroup-namespace.html">Namespace or workgroup?</a>
-            <p><strong>Namespace</strong> → databases and users.<br><strong>Workgroup</strong> → compute capacity and network settings.</p>
-          </article>
-          <article>
-            <h3>Dashboard repeats the same totals</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html">Query → stored totals → refresh</a>
-            <p>A materialized view saves the result. If sales arrive at noon and the last refresh was at 11, the view can still show the morning totals. Refresh after the load.</p>
-          </article>
-        </div>
+        <h2>Video takeaways</h2>
+        <details class="study-video">
+          <summary class="study-video-heading" id="redshift-video-98"><span>98 · RA3, data sharing and Redshift ML</span><small>6 cards</small></summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>RA3 • Key idea</dt><dd>Compute ↔ query demand<br>Managed storage ↔ data size<br><strong>Scale independently</strong></dd></div>
+            <div class="study-concept"><dt>Live sharing</dt><dd>Producer → consumer<br>Across Regions or accounts<br><strong>No copy to maintain</strong></dd></div>
+            <div class="study-concept"><dt>Data lake export</dt><dd>Query → UNLOAD → S3<br>Parquet → compact files<br>Read with Athena or Spectrum</dd></div>
+            <div class="study-concept"><dt>Spatial data</dt><dd>Maps → GEOMETRY or GEOGRAPHY</dd></div>
+            <div class="study-concept"><dt>Redshift ML</dt><dd>CREATE MODEL → training data in S3 → SageMaker Autopilot → SQL predictions</dd></div>
+            <div class="study-concept"><dt>ML costs</dt><dd>SageMaker training + S3 storage</dd></div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading" id="redshift-video-100"><span>100 · Redshift Serverless</span><small>6 cards</small></summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>When to use it</dt><dd>Ad hoc queries • dev • test<br>Variable demand → automatic scaling</dd></div>
+            <div class="study-concept"><dt>Compute bill</dt><dd>Redshift Processing Units (RPUs)<br>RPU-hours, metered by the second<br>+ storage fees</dd></div>
+            <div class="study-concept"><dt>Capacity controls</dt><dd>Base → starting capacity<br>Max → scaling ceiling</dd></div>
+            <div class="study-concept"><dt>Connect</dt><dd>Endpoint → JDBC or ODBC<br>Console → query editor</dd></div>
+            <div class="study-concept"><dt>Recover data</dt><dd>Snapshots • recovery points</dd></div>
+            <div class="study-concept"><dt>Monitor</dt><dd>CloudWatch → metrics<br>SYS_QUERY_HISTORY → queries<br>SYS_LOAD_HISTORY → loads<br>SYS_SERVERLESS_USAGE → usage</dd></div>
+          </dl>
+        </details>
+        <details class="study-video">
+          <summary class="study-video-heading"><span>Supplementary AWS notes</span><small>Extra</small></summary>
+          <p class="study-example">Two updates to video 98. <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-datasharing.html">Data sharing</a> supports RA3, RG and Serverless. For <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html">partitioned exports</a>, specify <code>PARTITION BY</code>.</p>
+          <div class="takeaway-grid">
+            <article>
+              <h3>More compute every night</h3>
+              <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/resizing-cluster.html">Resize the cluster</a>
+              <p>Use elastic resize if it supports the target size. Otherwise, use classic resize. Schedule the change for a predictable batch job.</p>
+            </article>
+            <article>
+              <h3>Analyst can connect but cannot read</h3>
+              <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html">Schema → table</a>
+              <p>Check <code>USAGE</code> on the schema and <code>SELECT</code> on the table. Grant only the access the analyst needs.</p>
+            </article>
+            <article>
+              <h3>Where do Serverless settings go?</h3>
+              <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-workgroup-namespace.html">Namespace or workgroup?</a>
+              <p><strong>Namespace</strong> → databases and users.<br><strong>Workgroup</strong> → compute capacity and network settings.</p>
+            </article>
+            <article>
+              <h3>Dashboard repeats the same totals</h3>
+              <a href="https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html">Query → stored totals → refresh</a>
+              <p>A materialized view saves the result. If sales arrive at noon and the last refresh was at 11, the view can still show the morning totals. Refresh after the load.</p>
+            </article>
+          </div>
+        </details>
       </section>
       <section class="study-group">
         <h2>Redshift intro and architecture</h2>
