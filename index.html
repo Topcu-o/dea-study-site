@@ -1481,6 +1481,19 @@
           </dl>
         </details>
         <details class="study-video">
+          <summary class="study-video-heading" id="redshift-video-104"><span>104 · Redshift federated queries</span><small>8 cards</small></summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Federated query</dt><dd>Redshift SQL → live database<br><strong>Read only</strong> · No prior import</dd></div>
+            <div class="study-concept"><dt>Where is the data?</dt><dd>RDS or Aurora → PostgreSQL or MySQL<br>S3 files → Redshift Spectrum</dd></div>
+            <div class="study-concept"><dt>Network path</dt><dd>Allow database traffic in security groups.<br>VPC peering → no overlapping IP ranges</dd></div>
+            <div class="study-concept"><dt>Database login</dt><dd>Redshift IAM role → Secrets Manager → database credentials</dd></div>
+            <div class="study-concept"><dt>Map the remote schema</dt><dd><code>CREATE EXTERNAL SCHEMA</code><br>Endpoint + IAM role + secret ARN<br>List → <code>SVV_EXTERNAL_SCHEMAS</code></dd></div>
+            <div class="study-concept"><dt>Count remote rows</dt><dd><code>SELECT COUNT(*) FROM apg.lineitem</code><br>apg → schema · lineitem → table</dd></div>
+            <div class="study-concept"><dt>Filter at the source</dt><dd>Remote filters → fewer rows sent<br>Extra database load → possible cost</dd></div>
+            <div class="study-concept"><dt>Exam tip · Is data copied?</dt><dd><a href="https://docs.aws.amazon.com/redshift/latest/dg/federated-overview.html">Federation</a> → query the source<br><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html">Zero-ETL integration</a> → replicate into Redshift</dd></div>
+          </dl>
+        </details>
+        <details class="study-video">
           <summary class="study-video-heading"><span>Supplementary AWS notes</span><small>Extra</small></summary>
           <p class="study-example">Two updates to video 98. <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-datasharing.html">Data sharing</a> supports RA3, RG and Serverless. For <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html">partitioned exports</a>, specify <code>PARTITION BY</code>.</p>
           <div class="takeaway-grid">
