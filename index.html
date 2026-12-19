@@ -1452,14 +1452,16 @@
             <p>Use elastic resize if it supports the target size. Otherwise, use classic resize. Schedule the change for a predictable batch job.</p>
           </article>
           <article>
-            <h3>More history, same daily workload</h3>
-            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">RA3 managed storage</a>
-            <p>Size compute for the queries. Managed storage grows separately as you keep more years of sales data.</p>
+            <h3>Why choose RA3?</h3>
+            <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Compute and storage scale independently</a>
+            <p><strong>More history</strong> → grow managed storage.<br><strong>More query work</strong> → size compute for the load.</p>
+            <p>Keep five years of sales instead of one. If reports still scan only yesterday’s sales, you can keep the same node count within storage limits.</p>
           </article>
           <article>
             <h3>Another Region needs live sales</h3>
             <a href="https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html">Producer → datashare → consumer</a>
-            <p>The producer chooses which objects to share. The consumer queries live data with its own compute. Skip the nightly export.</p>
+            <p>The producer chooses which objects to share. The consumer queries live data with its own compute.</p>
+            <p><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-datasharing.html">Supported on both sides</a> → RA3, RG and Redshift Serverless. Sharing can cross accounts and Regions.</p>
           </article>
           <article>
             <h3>Predict which customers will leave</h3>
