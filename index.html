@@ -1494,6 +1494,17 @@
           </dl>
         </details>
         <details class="study-video">
+          <summary class="study-video-heading" id="redshift-video-105"><span>105 · Redshift system tables and views</span><small>6 cards</small></summary>
+          <dl class="study-concepts">
+            <div class="study-concept"><dt>Monitor queries and workloads</dt><dd><a href="https://docs.aws.amazon.com/redshift/latest/dg/cm_chap_system-tables.html">SYS views</a> → provisioned clusters and Serverless workgroups</dd></div>
+            <div class="study-concept"><dt>Now or earlier?</dt><dd>STV → current snapshot in memory<br>STL → history from logs on disk</dd></div>
+            <div class="study-concept"><dt>Database objects</dt><dd>SVV → metadata, such as table names and column types</dd></div>
+            <div class="study-concept"><dt>Which clusters ran queries?</dt><dd>SVL → main cluster<br>SVCS → main cluster and extra clusters for concurrency scaling</dd></div>
+            <div class="study-concept"><dt>Queries from the past 24 hours</dt><dd>Join <code>STL_QUERY</code> and <code>SVL_QLOG</code> on <code>query</code> → filter by start time.<br><code>DATEDIFF</code> from start to finish → elapsed time</dd></div>
+            <div class="study-concept"><dt>Exam tip · Waiting or running?</dt><dd><a href="https://docs.aws.amazon.com/redshift/latest/dg/SYS_QUERY_HISTORY.html">SYS_QUERY_HISTORY</a> shows status and timings in microseconds.<br><code>queue_time</code> → waiting for resources<br><code>execution_time</code> → running<br><code>elapsed_time</code> → total</dd></div>
+          </dl>
+        </details>
+        <details class="study-video">
           <summary class="study-video-heading"><span>Supplementary AWS notes</span><small>Extra</small></summary>
           <p class="study-example">Two updates to video 98. <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-datasharing.html">Data sharing</a> supports RA3, RG and Serverless. For <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html">partitioned exports</a>, specify <code>PARTITION BY</code>.</p>
           <div class="takeaway-grid">
