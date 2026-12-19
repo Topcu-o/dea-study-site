@@ -1468,14 +1468,16 @@
           </dl>
         </details>
         <details class="study-video">
-          <summary class="study-video-heading" id="redshift-video-103"><span>103 · Redshift Lambda UDFs</span><small>6 cards</small></summary>
+          <summary class="study-video-heading" id="redshift-video-103"><span>103 · Redshift Lambda UDFs</span><small>8 cards</small></summary>
           <dl class="study-concepts">
-            <div class="study-concept"><dt>User-defined function (UDF)</dt><dd>SQL → Lambda → SQL result<br>Use for AI or location services</dd></div>
+            <div class="study-concept"><dt>User-defined function (UDF)</dt><dd>A custom function you create and call by name in SQL.</dd></div>
+            <div class="study-concept"><dt>Lambda UDF</dt><dd>SQL → Lambda runs your code → result<br>Use for AI or location services<br><code>SELECT lambda_multiply(8, 8)</code> → 64</dd></div>
             <div class="study-concept"><dt>Register the UDF</dt><dd><code>CREATE EXTERNAL FUNCTION</code><br>Inputs → return type<br>Lambda name + IAM role</dd></div>
             <div class="study-concept"><dt>Who can create it?</dt><dd>Database user needs<br><code>USAGE ON LANGUAGE EXFUNC</code></dd></div>
             <div class="study-concept"><dt>Who can call Lambda?</dt><dd>Redshift IAM role needs<br><code>lambda:InvokeFunction</code></dd></div>
             <div class="study-concept"><dt>JSON batch</dt><dd>4 input rows → 4 results<br>Keep the same order</dd></div>
             <div class="study-concept"><dt>Another AWS account</dt><dd>Same Region → chain IAM roles</dd></div>
+            <div class="study-concept"><dt>Exam tip · Run an existing UDF</dt><dd>SQL user → <code>EXECUTE</code> on the function<br>Redshift role → <code>lambda:InvokeFunction</code></dd></div>
           </dl>
         </details>
         <details class="study-video">
